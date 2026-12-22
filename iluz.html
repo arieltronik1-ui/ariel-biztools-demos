@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#0f4c81" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="נדב אילוז איטום" />
+  <title>נדב אילוז איטום ובידוד — הדגמה חיה להצעות מחיר, מעקב ותעודות אחריות</title>
+  <meta name="description" content="הצעת מחיר מפורטת מהגג ב-20 שניות, מעקב ועדי בתים ותיקוני חורף, ותעודת אחריות רשמית + לינק לדירוג בגוגל בלחיצה." />
+  <meta property="og:title" content="נדב אילוז איטום ובידוד — הדגמה חיה (3 ימי ניסיון)" />
+  <meta property="og:description" content="הצעת מחיר מפורטת מהגג ב-20 שניות, תזכורת לוועדי בתים שלא חזרו, ותעודת אחריות רשמית + דירוג בגוגל בקליק." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f4f6f9;
+      --card: #ffffff;
+      --border: #dfe5ee;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --primary: #0f4c81;
+      --primary-foreground: #ffffff;
+      --accent: #d97706;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    body {
+      direction: rtl;
+      font-family: "Heebo", Arial, Helvetica, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+    }
+    .hero-card {
+      background: linear-gradient(135deg, #eef5fc 0%, #ffffff 65%);
+    }
+    .explain-box {
+      background: #eef5fc;
+      border: 1px solid #bfd7ee;
+    }
+    .trial-banner {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+    }
+    .tab-active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(15, 76, 129, 0.22);
+    }
+    .tab-inactive {
+      background-color: var(--card);
+      color: var(--foreground);
+      border-color: var(--border);
+    }
+    .tab-inactive:hover {
+      border-color: var(--primary);
+    }
+    .badge-inspect {
+      background-color: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fcd34d;
+    }
+    .badge-quoted {
+      background-color: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #7dd3fc;
+    }
+    .badge-active {
+      background-color: #dbeafe;
+      color: #1d4ed8;
+      border: 1px solid #93c5fd;
+    }
+    .badge-done {
+      background-color: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+    .badge-urgent {
+      background-color: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+    }
+    .badge-seasonal {
+      background-color: #ffedd5;
+      color: #c2410c;
+      border: 1px solid #fdba74;
+    }
+    .wa-btn {
+      background-color: #16a34a;
+      color: #ffffff;
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+    .wa-btn:hover {
+      background-color: #15803d;
+      transform: translateY(-1px);
+    }
+    .cert-btn {
+      background-color: #0f4c81;
+      color: #ffffff;
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+    .cert-btn:hover {
+      background-color: #0b3a63;
+      transform: translateY(-1px);
+    }
+    .card-elevated {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card-elevated:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+    }
+    .step-pill-done {
+      background-color: #dcfce7;
+      color: #15803d;
+      border-color: #86efac;
+    }
+    .step-pill-current {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    .step-pill-todo {
+      background-color: #f8fafc;
+      color: #64748b;
+      border-color: #e2e8f0;
+    }
+    .modal-backdrop {
+      background-color: rgba(15, 23, 42, 0.64);
+      backdrop-filter: blur(3px);
+    }
+    .tour-highlight {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+    }
+    .cert-frame {
+      border: 2px solid #0f4c81;
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 28%);
+    }
+
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #warrantyPrintable, #warrantyPrintable * {
+        visibility: visible !important;
+      }
+      #warrantyPrintable {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 24px !important;
+        background: #ffffff !important;
+        border: 2px solid #0f4c81 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased m-0 p-0">
+  <div id="appShell" class="max-w-4xl mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+    <!-- Trial Status Strip -->
+    <div id="trialBanner" class="trial-banner rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="trialDaysBadge" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#d97706] text-white font-bold shrink-0">3</span>
+        <span id="trialBannerText" class="text-[var(--foreground)] font-medium">
+          תקופת התנסות חינמית פתוחה ל-3 ימים — אפשר לבקש כל שינוי או התאמה שתרצה
+        </span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="toggleGuidesBtn" type="button"
+          class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-[var(--border)] text-[var(--foreground)] cursor-pointer">
+          הסברים במסך: פעיל
+        </button>
+        <button id="startTourBtn" type="button"
+          class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[var(--primary)] text-white cursor-pointer">
+          סיור מודרך (30 שניות)
+        </button>
+      </div>
+    </div>
+
+    <!-- Branded Hero Header -->
+    <header class="hero-card border border-[var(--border)] rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+      <div class="flex items-center gap-3.5 min-w-0">
+        <div class="w-12 h-12 rounded-xl bg-[var(--primary)] text-white flex items-center justify-center shrink-0 shadow-sm">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M12 8c-1.5 2-2.5 3.3-2.5 4.7a2.5 2.5 0 0 0 5 0C14.5 11.3 13.5 10 12 8z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 id="bizTitle" class="text-lg sm:text-2xl font-extrabold tracking-tight text-[var(--foreground)]">נדב אילוז איטום ובידוד</h1>
+            <span class="text-xs px-2.5 py-0.5 rounded-full badge-active font-semibold">הכלי האישי שלך מהגג</span>
+          </div>
+          <p id="bizSubtitle" class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+            יריעות ביטומניות, זיפות, מרפסות ובידוד • בית שמש ופריסה ארצית • 055-996-9554
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="openSettingsBtn" type="button"
+          class="text-xs font-medium px-3 py-2 rounded-lg border border-[var(--border)] bg-white text-[var(--foreground)] hover:opacity-85 cursor-pointer">
+          הגדרות
+        </button>
+        <button id="quickAddBtn" type="button"
+          class="text-xs sm:text-sm font-bold px-4 py-2 rounded-lg bg-[var(--primary)] text-white hover:opacity-90 cursor-pointer shadow-sm">
+          + הצעת מחיר חדשה מהגג
+        </button>
+      </div>
+    </header>
+
+    <!-- Plain-Hebrew 3-Pillar Value Explainer -->
+    <section id="welcomeGuide" class="guide-block bg-white border border-[var(--border)] rounded-2xl p-4 space-y-3 shadow-sm">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-[var(--foreground)]">מה בדיוק הכלי הזה פותר לך ביומיום?</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            הכלי יושב רק אצלך בטלפון או במחשב (הלקוח לא נכנס אליו ולא מוריד כלום) ועובד <strong>לצד</strong> האתר, הגיליון והוואטסאפ הקיימים:
+          </p>
+        </div>
+        <button id="closeWelcomeBtn" type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer shrink-0">הסתר</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <div class="rounded-xl bg-[#f8fafc] border border-[var(--border)] p-3 flex items-start gap-2.5">
+          <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+          <div class="text-xs leading-relaxed">
+            <div class="font-bold text-[var(--foreground)]">הצעה מפורטת ב-20 שניות מהגג</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">בוחר שיטה + מ״ר + הכנות לפי המחירון שלך — ויוצאת הצעה מקצועית לוועד בית או לבעל נכס, בלי לשבת לנסח בלילה.</div>
+          </div>
+        </div>
+        <div class="rounded-xl bg-[#f8fafc] border border-[var(--border)] p-3 flex items-start gap-2.5">
+          <span class="w-6 h-6 rounded-full bg-[#dc2626] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+          <div class="text-xs leading-relaxed">
+            <div class="font-bold text-[var(--foreground)]">אף הצעה של 15,000 ₪ לא נעלמת</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">ועדי בתים שלא ענו 3+ ימים קופצים למעלה — וגם לקוחות של תיקון חירום בחורף נשמרים לחזרה לאיטום מלא בקיץ.</div>
+          </div>
+        </div>
+        <div class="rounded-xl bg-[#f8fafc] border border-[var(--border)] p-3 flex items-start gap-2.5">
+          <span class="w-6 h-6 rounded-full bg-[#16a34a] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+          <div class="text-xs leading-relaxed">
+            <div class="font-bold text-[var(--foreground)]">תעודת אחריות רשמית + דירוג בגוגל</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">בסיום בדיקת ההצפה, בלחיצה אחת מופקת תעודת אחריות בכתב על שם הבניין + הודעה עם לינק שתקפיץ אותך מ-14 ביקורות ל-50+.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guided Interactive Tour Box -->
+    <section id="tourBox" class="hidden explain-box rounded-2xl p-4 space-y-2.5 shadow-sm">
+      <div class="flex items-center justify-between gap-2">
+        <span id="tourStepBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-white">שלב 1 מתוך 4</span>
+        <button id="endTourBtn" type="button" class="text-xs text-[var(--muted-foreground)] cursor-pointer">סיים סיור</button>
+      </div>
+      <h3 id="tourTitle" class="text-sm sm:text-base font-bold text-[var(--foreground)]"></h3>
+      <p id="tourBody" class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed"></p>
+      <div class="flex items-center justify-between pt-1">
+        <button id="tourPrevBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-white text-[var(--foreground)] cursor-pointer">הקודם</button>
+        <button id="tourNextBtn" type="button" class="text-xs font-semibold px-4 py-1.5 rounded-lg bg-[var(--primary)] text-white cursor-pointer">הבא ←</button>
+      </div>
+    </section>
+
+    <!-- 3 Visual KPI Cards -->
+    <section id="kpiSection" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <button type="button" id="kpiFollowupCard"
+        class="card-elevated text-right bg-white border border-[var(--border)] rounded-2xl p-4 cursor-pointer shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-[#dc2626]">הצעות שמחכות לתשובה</span>
+          <span class="text-xs px-2 py-0.5 rounded-full badge-urgent font-medium">לחץ לצפייה</span>
+        </div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="kpiFollowupSum" class="text-2xl font-extrabold text-[var(--foreground)] tabular-nums">₪0</span>
+          <span class="text-xs text-[var(--muted-foreground)]">(<span id="kpiFollowupCount">0</span> פניות)</span>
+        </div>
+        <p class="guide-block text-xs text-[var(--muted-foreground)] mt-1.5 leading-snug">
+          כסף מההצעות ששלחת לוועדי בתים ולפרטיים לפני 3+ ימים ועדיין פתוחות.
+        </p>
+      </button>
+
+      <button type="button" id="kpiActiveCard"
+        class="card-elevated text-right bg-white border border-[var(--border)] rounded-2xl p-4 cursor-pointer shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-[var(--primary)]">בדיקות ועבודות בשטח</span>
+          <span id="kpiInspectBadge" class="text-xs px-2 py-0.5 rounded-full badge-inspect font-medium">0 לבדיקה</span>
+        </div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="kpiActiveCount" class="text-2xl font-extrabold text-[var(--foreground)] tabular-nums">0</span>
+          <span class="text-xs text-[var(--muted-foreground)]">בביצוע / ממתינים לבדיקה</span>
+        </div>
+        <p class="guide-block text-xs text-[var(--muted-foreground)] mt-1.5 leading-snug">
+          עבודה אחת שנסגרת אחרי בדיקת הצפה = תעודת אחריות + ביקורת 5 כוכבים.
+        </p>
+      </button>
+
+      <button type="button" id="kpiWarrantyCard"
+        class="card-elevated text-right bg-white border border-[var(--border)] rounded-2xl p-4 cursor-pointer shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-[#15803d]">אחריות פעילה וחזרות קיץ</span>
+          <span id="kpiSummerBadge" class="text-xs px-2 py-0.5 rounded-full badge-seasonal font-medium">0 לקיץ</span>
+        </div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="kpiWarrantyCount" class="text-2xl font-extrabold text-[var(--foreground)] tabular-nums">0</span>
+          <span class="text-xs text-[var(--muted-foreground)]">גגות עם תעודת אחריות</span>
+        </div>
+        <p class="guide-block text-xs text-[var(--muted-foreground)] mt-1.5 leading-snug">
+          כל התעודות שמורות מסודר לפי בניין — וגם תיקוני החורף לחזרה לפני הקיץ.
+        </p>
+      </button>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav id="tabsNav" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+      <button type="button" data-tab="all"
+        class="nav-tab tab-active text-xs sm:text-sm font-semibold px-2.5 py-2.5 rounded-xl border cursor-pointer transition text-center">
+        📋 כל הפניות והגגות
+      </button>
+      <button type="button" data-tab="followups"
+        class="nav-tab tab-inactive text-xs sm:text-sm font-semibold px-2.5 py-2.5 rounded-xl border cursor-pointer transition flex items-center justify-center gap-1.5">
+        <span>🔔 תזכורות לחזרה</span>
+        <span id="followupTabBadge" class="text-xs px-1.5 py-0.5 rounded-full badge-urgent tabular-nums">0</span>
+      </button>
+      <button type="button" data-tab="warranties"
+        class="nav-tab tab-inactive text-xs sm:text-sm font-semibold px-2.5 py-2.5 rounded-xl border cursor-pointer transition flex items-center justify-center gap-1.5">
+        <span>🛡️ תעודות אחריות</span>
+        <span id="warrantyTabBadge" class="text-xs px-1.5 py-0.5 rounded-full badge-done tabular-nums">0</span>
+      </button>
+      <button type="button" data-tab="new"
+        class="nav-tab tab-inactive text-xs sm:text-sm font-semibold px-2.5 py-2.5 rounded-xl border cursor-pointer transition text-center">
+        ➕ הצעה חדשה מהגג
+      </button>
+    </nav>
+
+    <!-- TAB 1: All Leads / Projects -->
+    <section id="tab-all" class="space-y-3">
+      <div class="guide-block explain-box rounded-xl p-3.5 text-xs space-y-1">
+        <div class="font-bold text-[var(--foreground)]">מה יש בלשונית ״כל הפניות והגגות״?</div>
+        <div class="text-[var(--muted-foreground)] leading-relaxed">
+          כל לקוח פרטי, ועד בית או קבלן מרוכז כאן בכרטיס אחד ברור: יישוב, שטח במ״ר, שיטת איטום, מחיר ושנות אחריות.
+          <strong>נסה עכשיו:</strong> לחץ על אחד השלבים בתוך הכרטיס כדי לעדכן סטטוס בקליק, או לחץ על הכפתור הירוק/הכחול כדי לראות את ההצעה או תעודת האחריות המוכנה.
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input id="searchInput" type="search" placeholder="חיפוש מהיר: שם לקוח, ועד בית, יישוב, טלפון או שיטת איטום..."
+          class="flex-1 min-w-0 text-sm px-3.5 py-2.5 rounded-xl bg-white border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+        <select id="statusFilter"
+          class="text-sm px-3.5 py-2.5 rounded-xl bg-white border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+          <option value="all">הצג הכל</option>
+          <option value="inspect">ממתין לבדיקה בשטח</option>
+          <option value="quoted">נשלחה הצעה (מחכה לאישור)</option>
+          <option value="active">בביצוע / בדיקת הצפה</option>
+          <option value="done">הושלם + אחריות</option>
+          <option value="summer">תיקוני חירום לחזרה לפני הקיץ</option>
+        </select>
+      </div>
+
+      <div id="jobsList" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB 2: Follow-up & Seasonal Reminders -->
+    <section id="tab-followups" class="hidden space-y-4">
+      <div class="guide-block explain-box rounded-xl p-3.5 text-xs space-y-1">
+        <div class="font-bold text-[var(--foreground)]">למה הלשונית ״תזכורות לחזרה״ שווה עשרות אלפי שקלים בעונה?</div>
+        <div class="text-[var(--muted-foreground)] leading-relaxed">
+          באיטום גגות, ועדי בתים מעבירים את ההצעה לדיירים — ובינתיים הצ׳אט נבלע למטה בוואטסאפ.
+          בנוסף, בחורף עושים תיקוני חירום נקודתיים — ורק אם תחזור אליהם באביב תסגור גם את האיטום המלא ביריעות.
+          <strong>נסה עכשיו:</strong> לחץ על הכפתור הירוק כדי לראות איזו הודעה נעימה הכלי מכין לך.
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <h3 class="text-sm font-extrabold text-[#b91c1c] flex items-center gap-1.5">
+          <span>🔥 הצעות פתוחות מעל 3 ימים (לחזור היום)</span>
+        </h3>
+        <div id="followupsList" class="space-y-3"></div>
+      </div>
+
+      <div class="space-y-2.5 pt-2">
+        <h3 class="text-sm font-extrabold text-[#c2410c] flex items-center gap-1.5">
+          <span>☀️ תיקוני חירום מהחורף ותחזוקת קיץ (להפוך לעבודה מלאה)</span>
+        </h3>
+        <div id="seasonalList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Official Written Warranties Archive -->
+    <section id="tab-warranties" class="hidden space-y-3">
+      <div class="guide-block explain-box rounded-xl p-3.5 text-xs space-y-1">
+        <div class="font-bold text-[var(--foreground)]">תעודות אחריות רשמיות על שם הבניין או בעל הנכס — בלי וורד ובלי בלגן</div>
+        <div class="text-[var(--muted-foreground)] leading-relaxed">
+          כאן מרוכזות כל העבודות שהושלמו עם שנות האחריות המדויקות לפי השיטה (7 שנים יריעות, 10 שנים מרפסת, 3 שנים זיפות/סנפלינג), כולל תנאי ה-7 ימי עסקים והחרגת קידוח טכנאי דוודים.
+          <strong>נסה עכשיו:</strong> לחץ על <strong>״צפה / הורד תעודת אחריות (PDF)״</strong> כדי לראות את המסמך הרשמי שמוכן לשליחה ללקוח!
+        </div>
+      </div>
+      <div id="warrantiesList" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB 4: 20-Second Roof Quote Builder -->
+    <section id="tab-new" class="hidden space-y-3">
+      <div class="guide-block explain-box rounded-xl p-3.5 text-xs space-y-1">
+        <div class="font-bold text-[var(--foreground)]">מחשבון הצעת מחיר מפורטת מהגג — ב-20 שניות</div>
+        <div class="text-[var(--muted-foreground)] leading-relaxed">
+          בדיוק כמו שאתה מדגיש באתר: הצעה מקצועית לא רושמת רק מחיר למ״ר, אלא מפרטת שיטה, הכנות, בדיקת הצפה ושנות אחריות.
+          בחר שיטה, הזן מ״ר (המחירון שלך מתעדכן לבד ואפשר לשנות ידנית) ולחץ <strong>״שמור ופתח הצעה מפורטת בוואטסאפ״</strong> — מוכן גם להעברה ישירה לקבוצת הדיירים של ועד הבית.
+        </div>
+      </div>
+
+      <form id="newJobForm" class="bg-white border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-xs font-semibold text-[var(--foreground)] space-y-1">
+            <span>שם הלקוח / ועד הבית *</span>
+            <input name="name" required type="text" placeholder="למשל: ועד בית ז׳בוטינסקי 14 (אילן)"
+              class="w-full text-sm px-3 py-2.5 rounded-xl bg-[#f8fafc] border border-[var(--border)] text-[var(--foreground)]" />
+          </label>
+          <label class="block text-xs font-semibold text-[var(--foreground)] space-y-1">
+            <span>טלפון נייד (לוואטסאפ) *</span>
+            <input name="phone" required type="tel" dir="ltr" placeholder="052-1234567"
+              class="w-full text-sm px-3 py-2.5 rounded-xl bg-[#f8fafc] border border-[var(--border)] text-[var(--foreground)] text-left" />
+          </label>
+          <label class="block text-xs font-semibold text-[var(--foreground)] space-y-1">
+            <span>יישוב וכתובת הנכס *</span>
+            <input name="address" required type="text" placeholder="למשל: בית שמש, נחל שורק 12"
+              class="w-full text-sm px-3 py-2.5 rounded-xl bg-[#f8fafc] border border-[var(--border)] text-[var(--foreground)]" />
+          </label>
+          <label class="block text-xs font-semibold text-[var(--foreground)] space-y-1">
+            <span>סוג הלקוח</span>
+            <select name="clientType"
+              class="w-full text-sm px-3 py-2.5 rounded-xl bg-[#f8fafc] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="ועד בית / בניין משותף">ועד בית / בניין משותף</option>
+              <option value="בעל בית פרטי / דירת גג">בעל בית פרטי / דירת גג</option>
+              <option value="קבלן / מנהל נכסים">קבלן / מנהל נכסים</option>
+              <option value="מוסד / מבנה מסחרי">מוסד / מבנה מסחרי</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Method + Area + Auto Price Calculator -->
+        <div class="rounded-xl bg-[#f8fbff] border border-[#bfd7ee] p-3.5 space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-xs font-extrabold text-[var(--primary)]">חישוב מהיר לפי המחירון שלך (כולל מע״מ)</span>
+            <span id="warrantyPreviewPill" class="text-xs px-2.5 py-0.5 rounded-full badge-done font-semibold">אחריות אוטומטית: 7 שנים בכתב</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="block text-xs font-semibold text-[var(--foreground)] space-y-1">
+              <span>שיטת האיטום / הבידוד *</span>
+              <select id="methodSelect" name="methodKey"
+                class="w-full text-sm px-3 py-2.5 rounded-xl bg-white border border-[var(--border)] text-[var(--foreground)]">
+                <option value="sheets">יריעות ביטומניות 5 מ״מ לגג (130–180 ₪/מ״ר • 7 שנות אחריות)</option>
+                <option value="balcony">איטום מרפסת בשתי שכבות לפי תקן (10 שנות אחריות)</option>
+                <option value="tar">זיפות גג חם כולל סיוד לבן (60–85 ₪/מ״ר • 3 שנות אחריות)</option>
+                <option value="spray">התזת חומרים ביטומניים / דו-רכיביים (3–5 שנות אחריות)</option>
+                <option value="poly3">בידוד פוליאוריטן מוקצף 3 ס״מ (47–83 ₪/מ״ר • 5 שנות אחריות)</option>
+                <option value="rappelling">איטום קיר חיצוני / עבודה בסנפלינג (3 שנות אחריות)</option>
+                <option value="spot">תיקון נקודתי / עצירת נזילה בחורף (1,180–4,720 ₪ • ללא אחריות)</option>
+              </select>
+            </label>
+
+            <label class="block text-xs font-semibold text-[var(--foreground)] space-y-1">
+              <span>זמן ביצוע משוער</span>
+              <select name="duration"
+                class="w-full text-sm px-3 py-2.5 rounded-xl bg-white border border-[var(--border)] text-[var(--foreground)]">
+                <option value="יום עבודה אחד">יום עבודה אחד</option>
+                <option value="1–2 ימי עבודה" selected>1–2 ימי עבודה</option>
+                <option value="2–3 ימי עבודה">2–3 ימי עבודה</option>
+                <option value="3–5 ימי עבודה">3–5 ימי עבודה</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <label class="block text-xs font-semibold text-[var(--foreground)] space-y-1">
+              <span>שטח משוער (מ״ר)</span>
+              <input id="areaInput" name="area" type="number" min="0" step="5" value="100"
+                class="w-full text-sm px-3 py-2.5 rounded-xl bg-white border border-[var(--border)] text-[var(--foreground)] tabular-nums" />
+            </label>
+            <label class="block text-xs font-semibold text-[var(--foreground)] space-y-1">
+              <span>מחיר למ״ר (₪ כולל מע״מ)</span>
+              <input id="rateInput" name="rate" type="number" min="0" step="5" value="155"
+                class="w-full text-sm px-3 py-2.5 rounded-xl bg-white border border-[var(--border)] text-[var(--foreground)] tabular-nums" />
+            </label>
+            <label class="block text-xs font-semibold text-[var(--foreground)] space-y-1">
+              <span>סה״כ הצעה סופית (₪ כולל מע״מ) *</span>
+              <input id="totalPriceInput" name="price" required type="number" min="0" step="50" value="15500"
+                class="w-full text-sm font-extrabold px-3 py-2.5 rounded-xl bg-white border-2 border-[var(--primary)] text-[var(--primary)] tabular-nums" />
+            </label>
+          </div>
+          <p id="methodHint" class="text-xs text-[var(--muted-foreground)]"></p>
+        </div>
+
+        <!-- Prep Checklist -->
+        <div class="space-y-2">
+          <div class="text-xs font-semibold text-[var(--foreground)]">שלבי הכנה וביצוע שייכנסו אוטומטית להצעת המחיר:</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <label class="flex items-center gap-2 p-2 rounded-xl bg-[#f8fafc] border border-[var(--border)] cursor-pointer">
+              <input type="checkbox" name="prep" value="ניקוי יסודי של הגג ופינוי פסולת" checked class="accent-[#0f4c81]" />
+              <span>ניקוי יסודי של הגג ופינוי פסולת</span>
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded-xl bg-[#f8fafc] border border-[var(--border)] cursor-pointer">
+              <input type="checkbox" name="prep" value="פתיחת סדקים וטיפול בנקודות חיבור" checked class="accent-[#0f4c81]" />
+              <span>פתיחת סדקים וטיפול בנקודות חיבור</span>
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded-xl bg-[#f8fafc] border border-[var(--border)] cursor-pointer">
+              <input type="checkbox" name="prep" value="טיפול וניקוי מרזבים ופתחי ניקוז" checked class="accent-[#0f4c81]" />
+              <span>טיפול וניקוי מרזבים ופתחי ניקוז</span>
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded-xl bg-[#f8fafc] border border-[var(--border)] cursor-pointer">
+              <input type="checkbox" name="prep" value="הרמת דוודים וקולטי שמש בעת העבודה" checked class="accent-[#0f4c81]" />
+              <span>הרמת דוודים וקולטי שמש</span>
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded-xl bg-[#f8fafc] border border-[var(--border)] cursor-pointer">
+              <input type="checkbox" name="prep" value="בדיקת הצפה ותקינות בסיום העבודה" checked class="accent-[#0f4c81]" />
+              <span>בדיקת הצפה ותקינות בסיום העבודה</span>
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded-xl bg-[#fff7ed] border border-[#fdba74] cursor-pointer">
+              <input id="summerFollowupCheck" type="checkbox" name="summerFollowup" value="1" class="accent-[#d97706]" />
+              <span class="font-semibold text-[#c2410c]">סמן גם לתזכורת לפני הקיץ (איטום מלא / סיוד)</span>
+            </label>
+          </div>
+        </div>
+
+        <label class="block text-xs font-semibold text-[var(--foreground)] space-y-1">
+          <span>ממצאים מהבדיקה בשטח / הערות (אופציונלי)</span>
+          <input name="notes" type="text" placeholder="למשל: אותר סדק סביב קולט השמש + מים עומדים ליד המרזב הצפוני"
+            class="w-full text-sm px-3 py-2.5 rounded-xl bg-[#f8fafc] border border-[var(--border)] text-[var(--foreground)]" />
+        </label>
+
+        <div class="space-y-1.5">
+          <label class="block text-xs font-semibold text-[var(--foreground)]">
+            צירוף תמונה מהגג / מהרטיבות (אופציונלי — שלא תצטרך לחפש אחורה בוואטסאפ)
+          </label>
+          <input id="photoInput" type="file" accept="image/*"
+            class="block w-full text-xs text-[var(--muted-foreground)] file:ml-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-[var(--border)] file:bg-[#f8fafc] file:text-[var(--foreground)] file:cursor-pointer" />
+          <img id="photoPreview" alt="תצוגה מקדימה" class="hidden mt-2 h-28 rounded-xl border border-[var(--border)] object-cover" />
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-2">
+          <button type="submit"
+            class="wa-btn text-sm font-bold px-5 py-2.5 rounded-xl cursor-pointer shadow-sm">
+            שמור ופתח הצעת מחיר מפורטת בוואטסאפ
+          </button>
+          <button type="button" id="resetDemoBtn"
+            class="text-xs px-3 py-2 rounded-xl border border-[var(--border)] text-[var(--muted-foreground)] hover:opacity-80 cursor-pointer">
+            אפס נתונים לדוגמה
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <footer class="text-center text-xs text-[var(--muted-foreground)] pt-2 pb-5">
+      פועל לצד האתר, הגיליון והוואטסאפ הקיימים • ללא גישה ללקוחות • ללא מנוי חודשי
+    </footer>
+  </div>
+
+  <!-- WhatsApp Preview Modal -->
+  <div id="waModal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-3">
+    <div class="bg-white border border-[var(--border)] rounded-2xl max-w-lg w-full p-4 sm:p-5 space-y-3 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+        <div>
+          <h3 id="waModalTitle" class="text-sm sm:text-base font-bold text-[var(--foreground)]">הודעת וואטסאפ מוכנה לשליחה</h3>
+          <p id="waModalRecipient" class="text-xs text-[var(--muted-foreground)]"></p>
+        </div>
+        <button id="closeWaModal" type="button"
+          class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">סגור</button>
+      </div>
+
+      <div class="explain-box rounded-lg p-2.5 text-xs text-[var(--foreground)]">
+        <strong>שים לב:</strong> שום דבר לא נשלח לבד. בלחיצה על הכפתור הירוק נפתח הוואטסאפ שלך עם ההודעה הזו כבר כתובה (ואפשר גם לערוך אותה כאן לפני).
+      </div>
+
+      <textarea id="waMessageText" rows="10"
+        class="w-full text-sm p-3 rounded-xl bg-[#f8fafc] border border-[var(--border)] text-[var(--foreground)] leading-relaxed focus:outline-none focus:border-[var(--primary)]"></textarea>
+
+      <div class="flex flex-wrap items-center justify-end gap-2">
+        <button id="copyWaBtn" type="button"
+          class="text-xs font-medium px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[#f8fafc] text-[var(--foreground)] cursor-pointer">
+          העתק טקסט
+        </button>
+        <a id="openWaLink" href="#" target="_blank" rel="noopener noreferrer"
+          class="wa-btn text-xs sm:text-sm font-bold px-4 py-2 rounded-xl no-underline inline-block cursor-pointer">
+          פתח בוואטסאפ לשליחה ←
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Official Printable Warranty Certificate Modal -->
+  <div id="warrantyModal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-3">
+    <div class="bg-white border border-[var(--border)] rounded-2xl max-w-xl w-full p-4 sm:p-5 space-y-3 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="no-print flex items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+        <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)]">תעודת אחריות רשמית להורדה / הדפסה</h3>
+        <button id="closeWarrantyModal" type="button"
+          class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">סגור</button>
+      </div>
+
+      <div id="warrantyPrintable" class="cert-frame rounded-2xl p-5 sm:p-6 space-y-4 text-right">
+        <div class="flex items-start justify-between gap-3 border-b-2 border-[#0f4c81] pb-3">
+          <div>
+            <div class="text-xs font-bold text-[#0f4c81] tracking-wide">תעודת אחריות בכתב • עבודות איטום ובידוד</div>
+            <h4 id="certBizName" class="text-lg sm:text-xl font-extrabold text-[#0f172a] mt-0.5">נדב אילוז איטום ובידוד</h4>
+            <div class="text-xs text-[#475569]">אוטם מקצועי מוסמך • חומרים בעלי תו תקן ישראלי • טל׳ <span dir="ltr">055-996-9554</span></div>
+          </div>
+          <div class="text-left shrink-0">
+            <div class="text-[11px] text-[#64748b]">מספר תעודה</div>
+            <div id="certNumber" dir="ltr" class="font-mono text-xs font-bold text-[#0f4c81]">ILZ-2026-001</div>
+            <div id="certDateTop" class="text-[11px] text-[#64748b] mt-0.5"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-[#f8fafc] border border-[#dfe5ee] rounded-xl p-3.5">
+          <div>
+            <div class="text-[#64748b]">על שם הבניין / בעל הנכס:</div>
+            <div id="certClientName" class="font-bold text-sm text-[#0f172a] mt-0.5"></div>
+          </div>
+          <div>
+            <div class="text-[#64748b]">כתובת הנכס:</div>
+            <div id="certAddress" class="font-bold text-sm text-[#0f172a] mt-0.5"></div>
+          </div>
+          <div>
+            <div class="text-[#64748b]">שיטת העבודה והחומרים:</div>
+            <div id="certMethod" class="font-semibold text-[#0f172a] mt-0.5"></div>
+          </div>
+          <div>
+            <div class="text-[#64748b]">היקף השטח ותקינות:</div>
+            <div id="certScope" class="font-semibold text-[#0f172a] mt-0.5"></div>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-[#eef5fc] border border-[#bfd7ee] p-3.5 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs text-[#0f4c81] font-semibold">תקופת האחריות המלאה:</div>
+            <div id="certWarrantySpan" class="text-base font-extrabold text-[#0f4c81]"></div>
+          </div>
+          <div class="text-left">
+            <div class="text-xs text-[#475569]">בתוקף עד תאריך:</div>
+            <div id="certExpiryDate" class="text-sm font-extrabold text-[#15803d] tabular-nums"></div>
+          </div>
+        </div>
+
+        <div class="text-xs text-[#334155] leading-relaxed space-y-1.5">
+          <div class="font-bold text-[#0f172a]">תנאי האחריות:</div>
+          <ul class="list-disc pr-4 space-y-1">
+            <li>העבודה בוצעה בחומרים תקניים ועמדה בבדיקת תקינות/הצפה בסיום הביצוע.</li>
+            <li>במקרה של הופעת נזילה או כשל באיטום שביצענו בתקופת האחריות — נגיע לבדיקה ותיקון ללא עלות תוך <strong>עד 7 ימי עסקים</strong>.</li>
+            <li>האחריות אינה מכסה נזק שנגרם על ידי גורם צד ג׳ לאחר סיום העבודה (כגון קידוח ביריעות ע״י טכנאי דוודים/מזגנים, שינויים במבנה או סתימת מרזבים מחוסר תחזוקה).</li>
+            <li>לשמירה מיטבית על האיטום מומלץ לנקות מרזבים לפני החורף ולרענן סיוד לבן לפי הצורך.</li>
+          </ul>
+        </div>
+
+        <div class="pt-3 border-t border-[#dfe5ee] flex items-end justify-between text-xs">
+          <div>
+            <div class="font-bold text-[#0f172a]">נדב אילוז — אוטם מקצועי מוסמך</div>
+            <div class="text-[#64748b]">נדב אילוז איטום ובידוד • nadaviluz6656@gmail.com</div>
+          </div>
+          <div class="px-3 py-1 rounded-lg border border-[#0f4c81] text-[#0f4c81] font-bold text-[11px]">
+            ✓ מאושר בכתב
+          </div>
+        </div>
+      </div>
+
+      <div class="no-print flex flex-wrap items-center justify-between gap-2 pt-1">
+        <button id="printCertBtn" type="button"
+          class="cert-btn text-xs sm:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer">
+          🖨️ הדפס / שמור כ-PDF לשליחה
+        </button>
+        <button id="sendCertWaBtn" type="button"
+          class="wa-btn text-xs sm:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer">
+          💬 שלח אחריות + לינק לדירוג בגוגל
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-3">
+    <div class="bg-white border border-[var(--border)] rounded-2xl max-w-md w-full p-4 sm:p-5 space-y-3.5 shadow-2xl">
+      <div class="flex items-center justify-between pb-2 border-b border-[var(--border)]">
+        <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)]">הגדרות העסק</h3>
+        <button id="closeSettingsModal" type="button"
+          class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">סגור</button>
+      </div>
+
+      <div class="space-y-2.5">
+        <label class="block text-xs text-[var(--muted-foreground)] space-y-1">
+          <span>שם העסק</span>
+          <input id="setBizName" type="text" class="w-full text-sm px-3 py-2 rounded-xl bg-[#f8fafc] border border-[var(--border)] text-[var(--foreground)]" />
+        </label>
+        <label class="block text-xs text-[var(--muted-foreground)] space-y-1">
+          <span>תיאור קצר וטלפון</span>
+          <input id="setBizAddress" type="text" class="w-full text-sm px-3 py-2 rounded-xl bg-[#f8fafc] border border-[var(--border)] text-[var(--foreground)]" />
+        </label>
+        <label class="block text-xs text-[var(--muted-foreground)] space-y-1">
+          <span>קישור ישיר לדירוג בגוגל</span>
+          <input id="setReviewLink" type="url" dir="ltr" class="w-full text-sm px-3 py-2 rounded-xl bg-[#f8fafc] border border-[var(--border)] text-[var(--foreground)] text-left" />
+        </label>
+      </div>
+
+      <!-- Unlock with code -->
+      <div id="clientUnlockBox" class="pt-3 border-t border-[var(--border)] space-y-2">
+        <div class="text-xs font-bold text-[var(--foreground)]">שחרור גרסה מלאה (קוד הפעלה)</div>
+        <div class="flex gap-2">
+          <input id="settingsUnlockInput" type="text" dir="ltr" placeholder="הזן קוד שחרור"
+            class="flex-1 text-sm px-3 py-2 rounded-xl bg-[#f8fafc] border border-[var(--border)] text-[var(--foreground)] text-left font-mono" />
+          <button id="settingsUnlockBtn" type="button"
+            class="text-xs font-bold px-3.5 py-2 rounded-xl bg-[var(--primary)] text-white cursor-pointer">שחרר</button>
+        </div>
+        <p id="settingsUnlockError" class="hidden text-xs text-[#dc2626]">הקוד אינו תקין — בדוק שוב.</p>
+      </div>
+
+      <!-- Admin-only Test Controls (?admin=1) -->
+      <div id="adminControlsBox" class="hidden pt-3 border-t border-[var(--border)] space-y-2">
+        <div class="text-xs font-bold text-[#b91c1c]">מצב בדיקה למפתח (?admin=1)</div>
+        <div class="flex flex-wrap gap-2">
+          <button id="simulateLockBtn" type="button"
+            class="text-xs font-semibold px-3 py-2 rounded-xl badge-urgent cursor-pointer">
+            בדוק מסך נעילה (סיום 3 ימים)
+          </button>
+          <button id="resetTrialBtn" type="button"
+            class="text-xs font-semibold px-3 py-2 rounded-xl badge-inspect cursor-pointer">
+            אפס 3 ימי ניסיון
+          </button>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-1">
+        <button id="saveSettingsBtn" type="button"
+          class="text-xs font-bold px-4 py-2 rounded-xl bg-[var(--primary)] text-white cursor-pointer">שמור שינויים</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-Day Trial Expired Lock Overlay -->
+  <div id="lockScreen" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white border border-[var(--border)] rounded-2xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl">
+      <div class="w-12 h-12 mx-auto rounded-full badge-inspect flex items-center justify-center text-xl">🔒</div>
+      <div class="space-y-1.5">
+        <h2 class="text-lg font-bold text-[var(--foreground)]">תקופת ההתנסות של 3 הימים הסתיימה</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+          כל הנתונים, ההצעות ותעודות האחריות שהזנת שמורים אצלך ולא נמחקו.<br/>
+          אהבת את הכלי? לאחר התשלום החד-פעמי תקבל קוד שחרור לשימוש חופשי לתמיד — בלי מנוי חודשי.
+        </p>
+      </div>
+
+      <div class="space-y-2 text-right">
+        <label class="block text-xs text-[var(--muted-foreground)]">הזן קוד שחרור:</label>
+        <div class="flex gap-2">
+          <input id="unlockCodeInput" type="text" dir="ltr" placeholder="קוד שחרור"
+            class="flex-1 text-sm px-3 py-2 rounded-xl bg-[#f8fafc] border border-[var(--border)] text-[var(--foreground)] text-left font-mono" />
+          <button id="submitUnlockBtn" type="button"
+            class="text-xs font-bold px-4 py-2 rounded-xl bg-[var(--primary)] text-white cursor-pointer">
+            פתח לתמיד
+          </button>
+        </div>
+        <p id="unlockError" class="hidden text-xs text-[#dc2626]">הקוד אינו תקין — בדוק שוב או צור קשר.</p>
+      </div>
+
+      <div class="pt-1 flex flex-col gap-2">
+        <a href="mailto:arielbiztools@gmail.com?subject=%D7%A9%D7%97%D7%A8%D7%95%D7%A8%20%D7%94%D7%9B%D7%9C%D7%99%20%D7%9C%D7%A0%D7%93%D7%91%20%D7%90%D7%99%D7%9C%D7%95%D7%96%20%D7%90%D7%99%D7%98%D7%95%D7%9D"
+          class="wa-btn text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl no-underline block">
+          צור קשר לשחרור הכלי והתאמות
+        </a>
+        <button id="exitLockPreviewBtn" type="button" class="hidden text-xs text-[var(--muted-foreground)] underline cursor-pointer">
+          חזור למצב בדיקה (?admin=1)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 z-50 bg-[#0f172a] text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg text-center"></div>
+
+  <script>
+    const STORAGE_KEY = "iluz_sealing_live_v1";
+    const SETTINGS_KEY = "iluz_sealing_live_settings_v1";
+    const TRIAL_DAYS = 3;
+    const IS_ADMIN = new URLSearchParams(window.location.search).get("admin") === "1";
+
+    // Unlock verification without storing the plain code in UI text
+    function isValidCode(input) {
+      const normalized = (input || "").trim().toUpperCase();
+      let h = 0;
+      for (let i = 0; i < normalized.length; i++) {
+        h = ((h << 5) - h) + normalized.charCodeAt(i);
+        h |= 0;
+      }
+      return normalized.length === 12 && h === -1907509054;
+    }
+
+    const METHODS = {
+      sheets: {
+        label: "איטום גג ביריעות ביטומניות 5 מ״מ (תקן ישראלי)",
+        short: "יריעות ביטומניות",
+        defaultRate: 155,
+        rangeText: "טווח המחירון שלך: 130–180 ₪ למ״ר כולל מע״מ",
+        warrantyYears: 7,
+        warrantyLabel: "7 שנות אחריות בכתב",
+        isFlat: false
+      },
+      balcony: {
+        label: "איטום מרפסת בשתי שכבות יריעות לפי התקן",
+        short: "איטום מרפסת (2 שכבות)",
+        defaultRate: 185,
+        rangeText: "איטום מרפסת בשתי שכבות תקניות • בדיקת הצפה חובה",
+        warrantyYears: 10,
+        warrantyLabel: "10 שנות אחריות בכתב",
+        isFlat: false
+      },
+      tar: {
+        label: "זיפות גג בזפת חם כולל סיוד לבן בסיום",
+        short: "זיפות גג + סיוד לבן",
+        defaultRate: 75,
+        rangeText: "טווח המחירון שלך: 60–85 ₪ למ״ר כולל מע״מ וסיוד",
+        warrantyYears: 3,
+        warrantyLabel: "3 שנות אחריות בכתב",
+        isFlat: false
+      },
+      spray: {
+        label: "התזת חומרים ביטומניים / דו-רכיביים ללא תפרים",
+        short: "התזת חומרי איטום",
+        defaultRate: 140,
+        rangeText: "תמחור לפי בדיקה בשטח • שכבה רציפה ללא תפרים",
+        warrantyYears: 4,
+        warrantyLabel: "4 שנות אחריות בכתב (3–5 שנים)",
+        isFlat: false
+      },
+      poly3: {
+        label: "בידוד גג/קיר בהתזת פוליאוריטן מוקצף 3 ס״מ",
+        short: "בידוד פוליאוריטן 3 ס״מ",
+        defaultRate: 65,
+        rangeText: "טווח המחירון שלך: 47–83 ₪ למ״ר כולל מע״מ (עובי סטנדרטי)",
+        warrantyYears: 5,
+        warrantyLabel: "5 שנות אחריות בכתב",
+        isFlat: false
+      },
+      rappelling: {
+        label: "איטום ושיקום קירות חיצוניים בסנפלינג",
+        short: "קירות חיצוניים / סנפלינג",
+        defaultRate: 160,
+        rangeText: "איטום סדקים, חיבורים וחלונות בגובה",
+        warrantyYears: 3,
+        warrantyLabel: "3 שנות אחריות בכתב",
+        isFlat: false
+      },
+      spot: {
+        label: "תיקון נקודתי ועצירת נזילה פעילה בחורף",
+        short: "תיקון נקודתי (חירום חורף)",
+        defaultRate: 2400,
+        rangeText: "טווח המחירון שלך: 1,180–4,720 ₪ לתיקון כולל מע״מ (ללא אחריות מלאה)",
+        warrantyYears: 0,
+        warrantyLabel: "ללא אחריות (תיקון נקודתי — מומלץ איטום מלא בקיץ)",
+        isFlat: true
+      }
+    };
+
+    const STAGES = [
+      { key: "inspect", short: "1. בדיקה בשטח", label: "ממתין לבדיקה", cls: "badge-inspect" },
+      { key: "quoted",  short: "2. נשלחה הצעה", label: "נשלחה הצעה", cls: "badge-quoted" },
+      { key: "active",  short: "3. בביצוע/הצפה", label: "בביצוע / הצפה", cls: "badge-active" },
+      { key: "done",    short: "4. הושלם+אחריות", label: "הושלם + אחריות", cls: "badge-done" }
+    ];
+
+    const DEFAULT_SETTINGS = {
+      name: "נדב אילוז איטום ובידוד",
+      address: "יריעות ביטומניות, זיפות, מרפסות ובידוד • בית שמש ופריסה ארצית • 055-996-9554",
+      reviewLink: "https://www.google.com/search?q=%D7%A0%D7%93%D7%91+%D7%90%D7%99%D7%9C%D7%95%D7%96+%D7%90%D7%99%D7%98%D7%95%D7%9D+%D7%95%D7%91%D7%99%D7%93%D7%95%D7%93+%D7%91%D7%99%D7%A7%D7%95%D7%A8%D7%95%D7%AA",
+      showGuides: true,
+      trialStartedAt: Date.now(),
+      unlocked: false,
+      forceLocked: false
+    };
+
+    const DEFAULT_JOBS = [
+      {
+        id: "j1",
+        certNo: "ILZ-2026-101",
+        name: "ועד בית הרצל 42 (יוסי כהן)",
+        phone: "052-6418820",
+        address: "מודיעין, הרצל 42",
+        clientType: "ועד בית / בניין משותף",
+        methodKey: "sheets",
+        area: 160,
+        rate: 155,
+        price: 24800,
+        duration: "2–3 ימי עבודה",
+        prep: ["ניקוי יסודי של הגג ופינוי פסולת", "פתיחת סדקים וטיפול בנקודות חיבור", "טיפול וניקוי מרזבים ופתחי ניקוז", "הרמת דוודים וקולטי שמש בעת העבודה", "בדיקת הצפה ותקינות בסיום העבודה"],
+        notes: "גג משותף 160 מ״ר — ועד הבית העביר את ההצעה להצבעת הדיירים בקבוצת הבניין.",
+        status: "quoted",
+        daysAgo: 4,
+        completedDate: "",
+        summerFollowup: false,
+        photo: ""
+      },
+      {
+        id: "j2",
+        certNo: "ILZ-2026-102",
+        name: "מיכל שרון",
+        phone: "054-7123904",
+        address: "בית שמש, נחל דולב 19",
+        clientType: "בעל בית פרטי / דירת גג",
+        methodKey: "sheets",
+        area: 95,
+        rate: 160,
+        price: 15200,
+        duration: "1–2 ימי עבודה",
+        prep: ["ניקוי יסודי של הגג ופינוי פסולת", "פתיחת סדקים וטיפול בנקודות חיבור", "הרמת דוודים וקולטי שמש בעת העבודה", "בדיקת הצפה ותקינות בסיום העבודה"],
+        notes: "אותר כשל בחיבורים סביב שני דוודי שמש — נשלחה הצעה מפורטת לפני 5 ימים.",
+        status: "quoted",
+        daysAgo: 5,
+        completedDate: "",
+        summerFollowup: false,
+        photo: ""
+      },
+      {
+        id: "j3",
+        certNo: "ILZ-2026-103",
+        name: "אבי לוי (פנטהאוז)",
+        phone: "050-8831145",
+        address: "ירושלים, בית הכרם — החלוץ 28",
+        clientType: "בעל בית פרטי / דירת גג",
+        methodKey: "balcony",
+        area: 45,
+        rate: 190,
+        price: 8550,
+        duration: "2–3 ימי עבודה",
+        prep: ["ניקוי יסודי של הגג ופינוי פסולת", "פתיחת סדקים וטיפול בנקודות חיבור", "טיפול וניקוי מרזבים ופתחי ניקוז", "בדיקת הצפה ותקינות בסיום העבודה"],
+        notes: "איטום מרפסת ב-2 שכבות לפי התקן — נמצא כרגע בבדיקת הצפה 72 שעות.",
+        status: "active",
+        daysAgo: 1,
+        completedDate: "",
+        summerFollowup: false,
+        photo: ""
+      },
+      {
+        id: "j4",
+        certNo: "ILZ-2026-104",
+        name: "ועד בית ביאליק 18 (רונית דהן)",
+        phone: "052-3905512",
+        address: "ראשון לציון, ביאליק 18",
+        clientType: "ועד בית / בניין משותף",
+        methodKey: "tar",
+        area: 130,
+        rate: 75,
+        price: 9750,
+        duration: "1–2 ימי עבודה",
+        prep: ["ניקוי יסודי של הגג ופינוי פסולת", "טיפול וניקוי מרזבים ופתחי ניקוז", "בדיקת הצפה ותקינות בסיום העבודה"],
+        notes: "זיפות חם + סיוד לבן הסתיים בהצלחה — מוכן להפקת תעודת אחריות ושליחת דירוג בגוגל.",
+        status: "done",
+        daysAgo: 0,
+        completedDate: "2026-12-21",
+        summerFollowup: false,
+        photo: ""
+      },
+      {
+        id: "j5",
+        certNo: "ILZ-2026-105",
+        name: "דניאל אברהם",
+        phone: "054-9014428",
+        address: "רחובות, ויצמן 64",
+        clientType: "בעל בית פרטי / דירת גג",
+        methodKey: "spot",
+        area: 15,
+        rate: 2400,
+        price: 2400,
+        duration: "יום עבודה אחד",
+        prep: ["פתיחת סדקים וטיפול בנקודות חיבור", "טיפול וניקוי מרזבים ופתחי ניקוז"],
+        notes: "עצירת נזילה פעילה בחורף סביב קולט שמש — הלקוח ביקש שנחזור אליו באביב לאיטום מלא ביריעות (כ-110 מ״ר).",
+        status: "done",
+        daysAgo: 6,
+        completedDate: "2026-12-16",
+        summerFollowup: true,
+        photo: ""
+      },
+      {
+        id: "j6",
+        certNo: "ILZ-2026-106",
+        name: "איתן מזרחי",
+        phone: "053-4119022",
+        address: "חולון, סוקולוב 85",
+        clientType: "בעל בית פרטי / דירת גג",
+        methodKey: "sheets",
+        area: 80,
+        rate: 155,
+        price: 12400,
+        duration: "1–2 ימי עבודה",
+        prep: ["ניקוי יסודי של הגג ופינוי פסולת", "פתיחת סדקים וטיפול בנקודות חיבור", "בדיקת הצפה ותקינות בסיום העבודה"],
+        notes: "שלח תמונות של כתם רטיבות בתקרה אחרי הגשם — תואמה בדיקה עם מד לחות ומצלמה תרמית.",
+        status: "inspect",
+        daysAgo: 0,
+        completedDate: "",
+        summerFollowup: false,
+        photo: ""
+      }
+    ];
+
+    const TOUR_STEPS = [
+      {
+        tab: "all",
+        highlight: "kpiSection",
+        title: "מבט אחד על הכסף והגגות הפתוחים שלך",
+        body: "למעלה רואים מיד כמה כסף מחכה בהצעות ששלחת לוועדי בתים ופרטיים, כמה בדיקות ועבודות פתוחות בשטח, וכמה תעודות אחריות ותיקוני חורף מחכים לקיץ."
+      },
+      {
+        tab: "followups",
+        highlight: "tabsNav",
+        title: "תזכורות לחזרה — ועדי בתים + תיקוני חירום לחורף",
+        body: "כל הצעה של 15,000–25,000 ₪ שלא ענו לה 3+ ימים קופצת לכאן אוטומטית. מתחתיה שמורים כל לקוחות תיקוני החירום מהחורף כדי שתחזור אליהם באביב לאיטום מלא."
+      },
+      {
+        tab: "warranties",
+        highlight: "warrantiesList",
+        title: "תעודת אחריות רשמית בלחיצה + לינק לדירוג בגוגל",
+        body: "בסיום העבודה מפיקים בלחיצה תעודת אחריות מסודרת על שם הבניין (כולל 7 ימי עסקים והחרגת קידוח טכנאי דוודים) ושולחים ללקוח עם לינק לדירוג שיקפיץ אותך מ-14 ביקורות ל-50+."
+      },
+      {
+        tab: "new",
+        highlight: "newJobForm",
+        title: "הצעת מחיר מפורטת מהגג ב-20 שניות",
+        body: "בוחרים שיטה, מזינים מ״ר ומסמנים הכנות — המחירון ושנות האחריות מתעדכנים לבד, ובלחיצה אחת נפתחת הצעת מחיר מסודרת בוואטסאפ שוועד הבית יכול להעביר ישר לדיירים."
+      }
+    ];
+
+    let settings = loadSettings();
+    let jobs = loadJobs();
+    let uploadedPhotoData = "";
+    let tourIndex = -1;
+    let activeCertJobId = null;
+
+    function loadSettings() {
+      try {
+        const stored = localStorage.getItem(SETTINGS_KEY);
+        if (!stored) {
+          const fresh = { ...DEFAULT_SETTINGS, trialStartedAt: Date.now() };
+          localStorage.setItem(SETTINGS_KEY, JSON.stringify(fresh));
+          return fresh;
+        }
+        return Object.assign({}, DEFAULT_SETTINGS, JSON.parse(stored));
+      } catch {
+        return { ...DEFAULT_SETTINGS };
+      }
+    }
+
+    function saveSettings() {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      applySettings();
+    }
+
+    function loadJobs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return DEFAULT_JOBS.map(x => ({ ...x, prep: [...x.prep] }));
+        return JSON.parse(raw);
+      } catch {
+        return DEFAULT_JOBS.map(x => ({ ...x, prep: [...x.prep] }));
+      }
+    }
+
+    function saveJobs() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(jobs));
+      renderAll();
+    }
+
+    function getDaysLeft() {
+      const elapsedMs = Date.now() - (settings.trialStartedAt || Date.now());
+      const remaining = TRIAL_DAYS - Math.floor(elapsedMs / (1000 * 60 * 60 * 24));
+      return Math.max(0, remaining);
+    }
+
+    function applySettings() {
+      document.getElementById("bizTitle").textContent = settings.name;
+      document.getElementById("bizSubtitle").textContent = settings.address;
+      document.getElementById("certBizName").textContent = settings.name;
+
+      document.querySelectorAll(".guide-block").forEach(el => {
+        el.classList.toggle("hidden", !settings.showGuides);
+      });
+      document.getElementById("toggleGuidesBtn").textContent = settings.showGuides ? "הסברים במסך: פעיל" : "הסברים במסך: כבוי";
+
+      if (IS_ADMIN) {
+        document.getElementById("adminControlsBox").classList.remove("hidden");
+        document.getElementById("exitLockPreviewBtn").classList.remove("hidden");
+      }
+
+      const daysLeft = getDaysLeft();
+      const isLocked = !settings.unlocked && (settings.forceLocked || daysLeft <= 0);
+      document.getElementById("lockScreen").classList.toggle("hidden", !isLocked);
+      document.getElementById("clientUnlockBox").classList.toggle("hidden", settings.unlocked);
+
+      const bannerText = document.getElementById("trialBannerText");
+      const badge = document.getElementById("trialDaysBadge");
+      if (settings.unlocked) {
+        badge.textContent = "✓";
+        badge.style.backgroundColor = "#16a34a";
+        bannerText.textContent = "גרסה מלאה פתוחה לתמיד — ללא הגבלה וללא מנוי חודשי";
+      } else {
+        badge.textContent = String(daysLeft);
+        badge.style.backgroundColor = "#d97706";
+        bannerText.textContent = `תקופת התנסות חינמית: נותרו ${daysLeft} ימים • אפשר לבקש כל שינוי או התאמה שתרצה`;
+      }
+    }
+
+    function formatNIS(num) {
+      return "₪" + Number(num || 0).toLocaleString("he-IL");
+    }
+
+    function cleanPhoneForWa(phone) {
+      const digits = (phone || "").replace(/\D/g, "");
+      if (digits.startsWith("0")) return "972" + digits.slice(1);
+      return digits;
+    }
+
+    function daysLabel(days) {
+      if (days === 0) return "היום";
+      if (days === 1) return "אתמול";
+      return `לפני ${days} ימים`;
+    }
+
+    function todayISO() {
+      const d = new Date();
+      return d.toISOString().slice(0, 10);
+    }
+
+    function formatHebrewDate(isoStr) {
+      if (!isoStr) return new Date().toLocaleDateString("he-IL");
+      const [y, m, d] = isoStr.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function addYearsToISO(isoStr, years) {
+      const base = isoStr ? new Date(isoStr + "T00:00:00") : new Date();
+      base.setFullYear(base.getFullYear() + years);
+      return base.toLocaleDateString("he-IL");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add("hidden"), 2700);
+    }
+
+    function openWaModal(job, type) {
+      const m = METHODS[job.methodKey] || METHODS.sheets;
+      const biz = settings.name;
+      let title = "";
+      let body = "";
+
+      if (type === "inspect") {
+        title = "הודעת תיאום בדיקה בשטח בגג";
+        body =
+`שלום ${job.name}, כאן נדב מ${biz} 👋
+ראינו את הפרטים לגבי ${job.address}.
+הייעוץ הטלפוני חינם — נגיע לבדיקה מסודרת בשטח ולאיתור מקור הרטיבות, ולאחר מכן תקבלו הצעת מחיר מפורטת בכתב (כולל שיטה, הכנות ותקופת אחריות).
+
+איזה יום ושעה נוחים לכם השבוע? (א׳–ה׳ 08:00–20:00)`;
+      } else if (type === "quote") {
+        title = "הצעת מחיר מפורטת לשליחה בוואטסאפ (מוכנה גם לוועד בית)";
+        const prepLines = (job.prep && job.prep.length)
+          ? job.prep.map(p => `  ✓ ${p}`).join("\n")
+          : "  ✓ ניקוי והכנת משטח לפי התקן";
+        const areaText = (!m.isFlat && job.area > 0) ? `כ-${job.area} מ״ר` : "לפי היקף הבדיקה בשטח";
+        body =
+`שלום ${job.name}, כאן נדב מ${biz}.
+להלן הצעת מחיר מפורטת לאחר הבדיקה ב${job.address}:
+
+• שיטת העבודה: ${m.label}
+• שטח משוער: ${areaText}
+• שלבי הכנה וביצוע כלולים:
+${prepLines}
+• חומרים: עומדים בתקן הישראלי
+• משך ביצוע משוער: ${job.duration || "1–2 ימי עבודה"}
+• אחריות: ${m.warrantyLabel} (על שם ${job.clientType.includes("ועד") ? "הבניין" : "בעל הנכס"})
+• סה״כ מחיר סופי: ${formatNIS(job.price)} (כולל מע״מ)
+
+${job.clientType.includes("ועד") ? "אפשר להעביר את ההודעה הזו ישירות לקבוצת הדיירים לאישור. " : ""}לתיאום תחילת עבודה או לכל שאלה — אני זמין כאן או בטלפון 055-996-9554.`;
+        if (job.status === "inspect") {
+          job.status = "quoted";
+          saveJobs();
+        }
+      } else if (type === "followup") {
+        title = "הודעת חזרה נעימה להצעה פתוחה";
+        body =
+`היי ${job.name}, כאן נדב מ${biz} 👋
+רציתי רק לבדוק לגבי ההצעה ששלחנו עבור ${job.address} (${m.short}, ${formatNIS(job.price)} כולל מע״מ) — אם יש שאלות של ${job.clientType.includes("ועד") ? "הדיירים בוועד" : "כם"} או שתרצו לשריין מועד ביצוע בימים היבשים הקרובים, אני כאן בשמחה.`;
+      } else if (type === "summer") {
+        title = "פנייה ללקוח מתיקון חירום חורפי → איטום מלא / תחזוקה";
+        body =
+`שלום ${job.name}, כאן נדב מ${biz} 👋
+מקווה שהגג ב${job.address} יבש ושקט מאז התיקון שעשינו בחורף!
+עכשיו כשמזג האוויר מתייבש, זה הזמן הכי נכון לבצע איטום מלא / רענון שייתן לכם שקט לשנים ארוכות (ועם אחריות מלאה בכתב).
+תרצו שנתאם הצעה מסודרת לתקופה הקרובה?`;
+      } else if (type === "warranty") {
+        title = "הודעת סיום עבודה + אישור אחריות + לינק לדירוג בגוגל";
+        const completed = job.completedDate || todayISO();
+        const warrantyLine = m.warrantyYears > 0
+          ? `תעודת האחריות הרשמית שלכם (${m.warrantyYears} שנים, בתוקף עד ${addYearsToISO(completed, m.warrantyYears)}) מוכנה וצירפנו אותה כאן.`
+          : `סיימנו את התיקון הנקודתי והמקום יבש ונקי.`;
+        body =
+`שלום ${job.name}, כאן נדב מ${biz}!
+סיימנו את עבודת האיטום ב${job.address} (${m.short}) והכל נבדק ונמסר נקי ומסודר.
+${warrantyLine}
+
+אם הייתם מרוצים מהעבודה, מהניקיון ומהשירות — ממש יעזור לעסק המשפחתי שלנו דירוג קצר בגוגל (10 שניות):
+${settings.reviewLink}
+
+תודה רבה ושתהיה לכם עונה יבשה ושקטה!`;
+        if (job.status !== "done") {
+          job.status = "done";
+          if (!job.completedDate) job.completedDate = todayISO();
+          saveJobs();
+        }
+      }
+
+      document.getElementById("waModalTitle").textContent = title;
+      document.getElementById("waModalRecipient").textContent = `אל: ${job.name} (${job.phone})`;
+      const textarea = document.getElementById("waMessageText");
+      textarea.value = body;
+
+      const updateLink = () => {
+        const waUrl = `https://wa.me/${cleanPhoneForWa(job.phone)}?text=${encodeURIComponent(textarea.value)}`;
+        document.getElementById("openWaLink").href = waUrl;
+      };
+      textarea.oninput = updateLink;
+      updateLink();
+      document.getElementById("waModal").classList.remove("hidden");
+    }
+
+    function openWarrantyModal(job) {
+      const m = METHODS[job.methodKey] || METHODS.sheets;
+      activeCertJobId = job.id;
+      const completed = job.completedDate || todayISO();
+      if (!job.completedDate) {
+        job.completedDate = completed;
+        saveJobs();
+      }
+      const years = m.warrantyYears > 0 ? m.warrantyYears : 1;
+      document.getElementById("certBizName").textContent = settings.name;
+      document.getElementById("certNumber").textContent = job.certNo || ("ILZ-2026-" + job.id.slice(-3));
+      document.getElementById("certDateTop").textContent = `תאריך הנפקה: ${formatHebrewDate(completed)}`;
+      document.getElementById("certClientName").textContent = job.name;
+      document.getElementById("certAddress").textContent = job.address;
+      document.getElementById("certMethod").textContent = m.label;
+      document.getElementById("certScope").textContent = (!m.isFlat && job.area > 0)
+        ? `שטח כ-${job.area} מ״ר • עבר בדיקת תקינות/הצפה`
+        : "תיקון ואיטום לפי היקף הבדיקה בשטח";
+      document.getElementById("certWarrantySpan").textContent = m.warrantyYears > 0
+        ? `${m.warrantyYears} שנות אחריות מלאה בכתב`
+        : "תיקון נקודתי (אחריות מוגבלת לנקודת התיקון)";
+      document.getElementById("certExpiryDate").textContent = m.warrantyYears > 0
+        ? addYearsToISO(completed, years)
+        : "לפי סיכום תיקון נקודתי";
+
+      document.getElementById("warrantyModal").classList.remove("hidden");
+    }
+
+    function renderStageBar(job) {
+      const currentIdx = STAGES.findIndex(s => s.key === job.status);
+      return `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-1">
+          ${STAGES.map((st, idx) => {
+            let cls = "step-pill-todo";
+            if (idx < currentIdx) cls = "step-pill-done";
+            if (idx === currentIdx) cls = "step-pill-current";
+            return `
+              <button type="button" data-action="set-stage" data-id="${job.id}" data-stage="${st.key}"
+                class="text-xs py-1.5 px-1.5 rounded-lg border text-center cursor-pointer transition ${cls}">
+                ${st.short}
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderCard(job, mode = "all") {
+      const stageMeta = STAGES.find(s => s.key === job.status) || STAGES[0];
+      const m = METHODS[job.methodKey] || METHODS.sheets;
+      const isOverdue = job.status === "quoted" && job.daysAgo >= 3;
+
+      const card = document.createElement("article");
+      card.className = "card-elevated bg-white border border-[var(--border)] rounded-2xl p-4 space-y-3 shadow-sm";
+
+      let primaryBtnHtml = "";
+      let secondaryBtnHtml = "";
+      let primaryHint = "";
+
+      if (mode === "seasonal") {
+        primaryBtnHtml = `
+          <button type="button" data-action="summer" data-id="${job.id}"
+            class="wa-btn text-xs sm:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer">
+            ☀️ שלח הודעה לחזרה לאיטום מלא בקיץ
+          </button>`;
+        primaryHint = "הופך תיקון חירום של 2,400 ₪ לעבודת יריעות מלאה של 15,000+ ₪";
+      } else if (mode === "followup" || isOverdue) {
+        primaryBtnHtml = `
+          <button type="button" data-action="followup" data-id="${job.id}"
+            class="wa-btn text-xs sm:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer">
+            💬 שלח תזכורת נעימה בוואטסאפ
+          </button>`;
+        secondaryBtnHtml = `
+          <button type="button" data-action="move-active" data-id="${job.id}"
+            class="text-xs font-semibold px-3 py-2 rounded-xl border border-[var(--border)] bg-[#f8fafc] text-[var(--foreground)] cursor-pointer">
+            אושר! העבר לביצוע
+          </button>`;
+        primaryHint = "פותח הודעת מעקב מנומסת לוועד הבית / הלקוח — בלי להקליד";
+      } else if (job.status === "inspect") {
+        primaryBtnHtml = `
+          <button type="button" data-action="quote" data-id="${job.id}"
+            class="wa-btn text-xs sm:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer">
+            💬 שלח הצעת מחיר מפורטת בוואטסאפ
+          </button>`;
+        secondaryBtnHtml = `
+          <button type="button" data-action="inspect" data-id="${job.id}"
+            class="text-xs font-semibold px-3 py-2 rounded-xl border border-[var(--border)] bg-[#f8fafc] text-[var(--foreground)] cursor-pointer">
+            📅 תאם בדיקה בשטח
+          </button>`;
+        primaryHint = "מנסח הצעת מחיר מפורטת (שיטה + הכנות + אחריות) ומעביר לשלב ההצעה";
+      } else if (job.status === "quoted") {
+        primaryBtnHtml = `
+          <button type="button" data-action="quote" data-id="${job.id}"
+            class="wa-btn text-xs sm:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer">
+            💬 שלח / צפה בהצעה המפורטת בוואטסאפ
+          </button>`;
+        primaryHint = "הצעה מסודרת שוועד הבית יכול להעביר ישר לקבוצת הדיירים";
+      } else {
+        primaryBtnHtml = `
+          <button type="button" data-action="warranty" data-id="${job.id}"
+            class="wa-btn text-xs sm:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer">
+            ✅ סיום עבודה + דירוג בגוגל
+          </button>`;
+        secondaryBtnHtml = `
+          <button type="button" data-action="cert" data-id="${job.id}"
+            class="cert-btn text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl cursor-pointer">
+            🛡️ צפה / הורד תעודת אחריות (PDF)
+          </button>`;
+        primaryHint = "מפיק תעודת אחריות רשמית על שם הבניין ושולח לינק לדירוג בגוגל";
+      }
+
+      const areaChip = (!m.isFlat && job.area > 0) ? `${job.area} מ״ר` : "תיקון נקודתי";
+
+      card.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-base font-bold text-[var(--foreground)]">${escapeHtml(job.name)}</h3>
+              <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold ${stageMeta.cls}">${stageMeta.label}</span>
+              ${isOverdue ? `<span class="text-xs px-2.5 py-0.5 rounded-full font-semibold badge-urgent">לחזור היום • ${daysLabel(job.daysAgo)}</span>` : ""}
+              ${job.summerFollowup ? `<span class="text-xs px-2.5 py-0.5 rounded-full font-semibold badge-seasonal">☀️ לחזור לפני הקיץ</span>` : ""}
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
+              <span>📍 ${escapeHtml(job.address)}</span>
+              <span>🏢 ${escapeHtml(job.clientType)}</span>
+              <span dir="ltr">📞 ${escapeHtml(job.phone)}</span>
+              <span>• ${daysLabel(job.daysAgo)}</span>
+            </div>
+          </div>
+          <div class="text-left bg-[#f8fafc] border border-[var(--border)] rounded-xl px-3 py-1.5">
+            <div class="text-base font-extrabold text-[var(--foreground)] tabular-nums">${formatNIS(job.price)}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(m.short)} • ${areaChip}</div>
+          </div>
+        </div>
+
+        <div class="flex gap-3 items-start">
+          ${job.photo ? `<img src="${job.photo}" alt="תמונת גג" class="w-16 h-16 rounded-xl object-cover border border-[var(--border)] shrink-0" />` : ""}
+          <div class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed flex-1 min-w-0 space-y-1.5">
+            <div>${escapeHtml(job.notes || m.label)}</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-[11px] px-2 py-0.5 rounded-md bg-[#eef5fc] border border-[#bfd7ee] text-[#0f4c81] font-semibold">
+                🛡️ ${escapeHtml(m.warrantyLabel)}
+              </span>
+              ${(job.prep || []).slice(0, 3).map(p => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-[#f8fafc] border border-[var(--border)] text-[var(--muted-foreground)]">✓ ${escapeHtml(p)}</span>`).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="guide-block text-xs text-[var(--muted-foreground)] mb-1 ${settings.showGuides ? "" : "hidden"}">
+            לחץ על שלב כדי לעדכן איפה העבודה נמצאת:
+          </div>
+          ${renderStageBar(job)}
+        </div>
+
+        <div class="pt-2.5 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              ${primaryBtnHtml}
+              ${secondaryBtnHtml}
+            </div>
+            <div class="guide-block text-xs text-[var(--muted-foreground)] ${settings.showGuides ? "" : "hidden"}">${primaryHint}</div>
+          </div>
+
+          <button type="button" data-action="delete" data-id="${job.id}"
+            class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[#dc2626] cursor-pointer">
+            הסר כרטיס
+          </button>
+        </div>
+      `;
+
+      return card;
+    }
+
+    function renderWarrantyCard(job) {
+      const m = METHODS[job.methodKey] || METHODS.sheets;
+      const completed = job.completedDate || todayISO();
+      const expiry = m.warrantyYears > 0 ? addYearsToISO(completed, m.warrantyYears) : "תיקון נקודתי";
+
+      const card = document.createElement("article");
+      card.className = "card-elevated bg-white border border-[var(--border)] rounded-2xl p-4 space-y-3 shadow-sm";
+      card.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#eef5fc] text-[#0f4c81]" dir="ltr">${escapeHtml(job.certNo || "ILZ-2026")}</span>
+              <h3 class="text-base font-bold text-[var(--foreground)]">${escapeHtml(job.name)}</h3>
+              <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold badge-done">${m.warrantyYears > 0 ? `אחריות ${m.warrantyYears} שנים` : "תיקון נקודתי"}</span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
+              <span>📍 ${escapeHtml(job.address)}</span>
+              <span>🛠️ ${escapeHtml(m.short)}</span>
+              <span>📅 בוצע: ${formatHebrewDate(completed)}</span>
+              <span>⏳ בתוקף עד: <strong>${expiry}</strong></span>
+            </div>
+          </div>
+          <div class="text-left">
+            <div class="text-sm font-extrabold text-[var(--foreground)] tabular-nums">${formatNIS(job.price)}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${!m.isFlat && job.area > 0 ? `${job.area} מ״ר` : "נקודתי"}</div>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-[var(--border)] flex flex-wrap items-center gap-2">
+          <button type="button" data-action="cert" data-id="${job.id}"
+            class="cert-btn text-xs sm:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer">
+            🛡️ צפה / הורד תעודת אחריות (PDF)
+          </button>
+          <button type="button" data-action="warranty" data-id="${job.id}"
+            class="wa-btn text-xs sm:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer">
+            💬 שלח אחריות + לינק לדירוג בגוגל
+          </button>
+        </div>
+      `;
+      return card;
+    }
+
+    function renderAll() {
+      const followups = jobs.filter(j => j.status === "quoted" && j.daysAgo >= 3);
+      const seasonal = jobs.filter(j => j.summerFollowup);
+      const followupSum = followups.reduce((acc, j) => acc + Number(j.price || 0), 0);
+      const activeCount = jobs.filter(j => j.status === "inspect" || j.status === "active").length;
+      const inspectCount = jobs.filter(j => j.status === "inspect").length;
+      const doneJobs = jobs.filter(j => j.status === "done");
+      const warrantyWithYears = doneJobs.filter(j => (METHODS[j.methodKey] || {}).warrantyYears > 0);
+
+      document.getElementById("kpiFollowupCount").textContent = followups.length;
+      document.getElementById("kpiFollowupSum").textContent = formatNIS(followupSum);
+      document.getElementById("kpiActiveCount").textContent = activeCount;
+      document.getElementById("kpiInspectBadge").textContent = `${inspectCount} לבדיקה`;
+      document.getElementById("kpiWarrantyCount").textContent = warrantyWithYears.length;
+      document.getElementById("kpiSummerBadge").textContent = `${seasonal.length} לקיץ`;
+      document.getElementById("followupTabBadge").textContent = followups.length + seasonal.length;
+      document.getElementById("warrantyTabBadge").textContent = doneJobs.length;
+
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const filter = document.getElementById("statusFilter").value;
+      const filtered = jobs.filter(j => {
+        if (filter === "summer" && !j.summerFollowup) return false;
+        if (filter !== "all" && filter !== "summer" && j.status !== filter) return false;
+        if (!q) return true;
+        const m = METHODS[j.methodKey] || {};
+        return [j.name, j.phone, j.address, j.clientType, j.notes, m.short, m.label]
+          .some(v => String(v || "").toLowerCase().includes(q));
+      });
+
+      const listEl = document.getElementById("jobsList");
+      listEl.innerHTML = "";
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="bg-white border border-[var(--border)] rounded-2xl p-6 text-center text-xs text-[var(--muted-foreground)]">לא נמצאו פניות תואמות לחיפוש.</div>`;
+      } else {
+        filtered.forEach(j => listEl.appendChild(renderCard(j, "all")));
+      }
+
+      const fList = document.getElementById("followupsList");
+      fList.innerHTML = "";
+      if (followups.length === 0) {
+        fList.innerHTML = `<div class="bg-white border border-[var(--border)] rounded-2xl p-6 text-center text-xs text-[var(--muted-foreground)]">אין כרגע הצעות פתוחות מעל 3 ימים — הכל מטופל!</div>`;
+      } else {
+        followups.forEach(j => fList.appendChild(renderCard(j, "followup")));
+      }
+
+      const sList = document.getElementById("seasonalList");
+      sList.innerHTML = "";
+      if (seasonal.length === 0) {
+        sList.innerHTML = `<div class="bg-white border border-[var(--border)] rounded-2xl p-6 text-center text-xs text-[var(--muted-foreground)]">אין כרגע תיקוני חורף מסומנים לחזרה לפני הקיץ.</div>`;
+      } else {
+        seasonal.forEach(j => sList.appendChild(renderCard(j, "seasonal")));
+      }
+
+      const wList = document.getElementById("warrantiesList");
+      wList.innerHTML = "";
+      if (doneJobs.length === 0) {
+        wList.innerHTML = `<div class="bg-white border border-[var(--border)] rounded-2xl p-6 text-center text-xs text-[var(--muted-foreground)]">ברגע שתעביר עבודה לשלב ״הושלם + אחריות״, תעודת האחריות תופיע כאן אוטומטית.</div>`;
+      } else {
+        doneJobs.forEach(j => wList.appendChild(renderWarrantyCard(j)));
+      }
+    }
+
+    function switchTab(tab) {
+      ["all", "followups", "warranties", "new"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+      });
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle("tab-active", active);
+        btn.classList.toggle("tab-inactive", !active);
+      });
+    }
+
+    function clearTourHighlights() {
+      document.querySelectorAll(".tour-highlight").forEach(el => el.classList.remove("tour-highlight"));
+    }
+
+    function renderTourStep() {
+      clearTourHighlights();
+      const box = document.getElementById("tourBox");
+      if (tourIndex < 0 || tourIndex >= TOUR_STEPS.length) {
+        box.classList.add("hidden");
+        return;
+      }
+      const step = TOUR_STEPS[tourIndex];
+      switchTab(step.tab);
+      box.classList.remove("hidden");
+      document.getElementById("tourStepBadge").textContent = `שלב ${tourIndex + 1} מתוך ${TOUR_STEPS.length}`;
+      document.getElementById("tourTitle").textContent = step.title;
+      document.getElementById("tourBody").textContent = step.body;
+      document.getElementById("tourPrevBtn").disabled = tourIndex === 0;
+      document.getElementById("tourNextBtn").textContent = tourIndex === TOUR_STEPS.length - 1 ? "סיום ✓" : "הבא ←";
+
+      const target = document.getElementById(step.highlight);
+      if (target) {
+        target.classList.add("tour-highlight");
+        target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    // Live Roof Price Calculator inside New Job Form
+    function syncCalculatorFromMethod(resetRate = true) {
+      const key = document.getElementById("methodSelect").value;
+      const m = METHODS[key] || METHODS.sheets;
+      const areaEl = document.getElementById("areaInput");
+      const rateEl = document.getElementById("rateInput");
+      const totalEl = document.getElementById("totalPriceInput");
+      const pillEl = document.getElementById("warrantyPreviewPill");
+      const hintEl = document.getElementById("methodHint");
+      const summerCheck = document.getElementById("summerFollowupCheck");
+
+      pillEl.textContent = `אחריות אוטומטית: ${m.warrantyLabel}`;
+      pillEl.className = `text-xs px-2.5 py-0.5 rounded-full font-semibold ${m.warrantyYears > 0 ? "badge-done" : "badge-seasonal"}`;
+      hintEl.textContent = m.rangeText;
+
+      if (resetRate) {
+        rateEl.value = m.defaultRate;
+        if (m.isFlat) {
+          areaEl.value = 15;
+          totalEl.value = m.defaultRate;
+          summerCheck.checked = true;
+        } else {
+          if (Number(areaEl.value) <= 15) areaEl.value = 100;
+          totalEl.value = Math.round(Number(areaEl.value || 0) * Number(rateEl.value || 0));
+          summerCheck.checked = false;
+        }
+      } else {
+        if (m.isFlat) {
+          totalEl.value = Number(rateEl.value || 0);
+        } else {
+          totalEl.value = Math.round(Number(areaEl.value || 0) * Number(rateEl.value || 0));
+        }
+      }
+    }
+
+    document.getElementById("methodSelect").addEventListener("change", () => syncCalculatorFromMethod(true));
+    document.getElementById("areaInput").addEventListener("input", () => syncCalculatorFromMethod(false));
+    document.getElementById("rateInput").addEventListener("input", () => syncCalculatorFromMethod(false));
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+      const job = jobs.find(j => j.id === id);
+      if (!job) return;
+
+      if (["inspect", "quote", "followup", "summer", "warranty"].includes(action)) {
+        openWaModal(job, action);
+      } else if (action === "cert") {
+        openWarrantyModal(job);
+      } else if (action === "set-stage") {
+        job.status = btn.dataset.stage;
+        if (job.status === "active") job.daysAgo = 0;
+        if (job.status === "done" && !job.completedDate) job.completedDate = todayISO();
+        saveJobs();
+        const stageName = (STAGES.find(s => s.key === job.status) || {}).label || "";
+        showToast(`${job.name} עבר לשלב: ${stageName}`);
+      } else if (action === "move-active") {
+        job.status = "active";
+        job.daysAgo = 0;
+        saveJobs();
+        showToast(`${job.name} אושר ועבר לביצוע בשטח!`);
+      } else if (action === "delete") {
+        jobs = jobs.filter(j => j.id !== id);
+        saveJobs();
+        showToast("הכרטיס הוסר");
+      }
+    });
+
+    document.querySelectorAll(".nav-tab").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+    document.getElementById("quickAddBtn").addEventListener("click", () => switchTab("new"));
+    document.getElementById("kpiFollowupCard").addEventListener("click", () => switchTab("followups"));
+    document.getElementById("kpiActiveCard").addEventListener("click", () => {
+      switchTab("all");
+      document.getElementById("statusFilter").value = "active";
+      renderAll();
+      showToast("מציג עבודות בביצוע / הצפה");
+    });
+    document.getElementById("kpiWarrantyCard").addEventListener("click", () => switchTab("warranties"));
+    document.getElementById("searchInput").addEventListener("input", renderAll);
+    document.getElementById("statusFilter").addEventListener("change", renderAll);
+
+    document.getElementById("toggleGuidesBtn").addEventListener("click", () => {
+      settings.showGuides = !settings.showGuides;
+      saveSettings();
+      renderAll();
+    });
+    document.getElementById("closeWelcomeBtn").addEventListener("click", () => {
+      document.getElementById("welcomeGuide").classList.add("hidden");
+    });
+
+    document.getElementById("startTourBtn").addEventListener("click", () => { tourIndex = 0; renderTourStep(); });
+    document.getElementById("endTourBtn").addEventListener("click", () => { tourIndex = -1; renderTourStep(); });
+    document.getElementById("tourPrevBtn").addEventListener("click", () => { if (tourIndex > 0) { tourIndex--; renderTourStep(); } });
+    document.getElementById("tourNextBtn").addEventListener("click", () => {
+      if (tourIndex < TOUR_STEPS.length - 1) { tourIndex++; renderTourStep(); }
+      else { tourIndex = -1; renderTourStep(); showToast("סיימת את הסיור! נסה להפיק תעודת אחריות או לשלוח הצעה."); }
+    });
+
+    document.getElementById("photoInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      const img = document.getElementById("photoPreview");
+      if (!file) { uploadedPhotoData = ""; img.classList.add("hidden"); return; }
+      const reader = new FileReader();
+      reader.onload = () => { uploadedPhotoData = reader.result; img.src = uploadedPhotoData; img.classList.remove("hidden"); };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("newJobForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const prepList = fd.getAll("prep");
+      const newJob = {
+        id: "j" + Date.now(),
+        certNo: "ILZ-2026-" + String(100 + jobs.length + 1),
+        name: fd.get("name").trim(),
+        phone: fd.get("phone").trim(),
+        address: fd.get("address").trim(),
+        clientType: fd.get("clientType"),
+        methodKey: fd.get("methodKey"),
+        area: Number(fd.get("area") || 0),
+        rate: Number(fd.get("rate") || 0),
+        price: Number(fd.get("price") || 0),
+        duration: fd.get("duration"),
+        prep: prepList,
+        notes: fd.get("notes").trim(),
+        status: "inspect",
+        daysAgo: 0,
+        completedDate: "",
+        summerFollowup: fd.get("summerFollowup") === "1",
+        photo: uploadedPhotoData
+      };
+      jobs.unshift(newJob);
+      e.target.reset();
+      uploadedPhotoData = "";
+      document.getElementById("photoPreview").classList.add("hidden");
+      syncCalculatorFromMethod(true);
+      saveJobs();
+      switchTab("all");
+      openWaModal(newJob, "quote");
+    });
+
+    document.getElementById("resetDemoBtn").addEventListener("click", () => {
+      jobs = DEFAULT_JOBS.map(x => ({ ...x, prep: [...x.prep] }));
+      saveJobs();
+      showToast("נתוני ההדגמה אופסו");
+    });
+
+    document.getElementById("closeWaModal").addEventListener("click", () => document.getElementById("waModal").classList.add("hidden"));
+    document.getElementById("waModal").addEventListener("click", (e) => { if (e.target.id === "waModal") document.getElementById("waModal").classList.add("hidden"); });
+    document.getElementById("copyWaBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById("waMessageText").value);
+        showToast("ההודעה הועתקה — אפשר להדביק בוואטסאפ");
+      } catch {
+        showToast("סמן את הטקסט והעתק ידנית");
+      }
+    });
+
+    document.getElementById("closeWarrantyModal").addEventListener("click", () => document.getElementById("warrantyModal").classList.add("hidden"));
+    document.getElementById("warrantyModal").addEventListener("click", (e) => { if (e.target.id === "warrantyModal") document.getElementById("warrantyModal").classList.add("hidden"); });
+    document.getElementById("printCertBtn").addEventListener("click", () => window.print());
+    document.getElementById("sendCertWaBtn").addEventListener("click", () => {
+      const job = jobs.find(j => j.id === activeCertJobId);
+      document.getElementById("warrantyModal").classList.add("hidden");
+      if (job) openWaModal(job, "warranty");
+    });
+
+    document.getElementById("openSettingsBtn").addEventListener("click", () => {
+      document.getElementById("setBizName").value = settings.name;
+      document.getElementById("setBizAddress").value = settings.address;
+      document.getElementById("setReviewLink").value = settings.reviewLink;
+      document.getElementById("settingsUnlockError").classList.add("hidden");
+      document.getElementById("settingsModal").classList.remove("hidden");
+    });
+    document.getElementById("closeSettingsModal").addEventListener("click", () => document.getElementById("settingsModal").classList.add("hidden"));
+    document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+      settings.name = document.getElementById("setBizName").value.trim() || DEFAULT_SETTINGS.name;
+      settings.address = document.getElementById("setBizAddress").value.trim() || DEFAULT_SETTINGS.address;
+      settings.reviewLink = document.getElementById("setReviewLink").value.trim() || DEFAULT_SETTINGS.reviewLink;
+      saveSettings();
+      document.getElementById("settingsModal").classList.add("hidden");
+      showToast("פרטי העסק עודכנו");
+    });
+
+    document.getElementById("settingsUnlockBtn").addEventListener("click", () => {
+      const code = document.getElementById("settingsUnlockInput").value;
+      if (isValidCode(code)) {
+        settings.unlocked = true;
+        settings.forceLocked = false;
+        saveSettings();
+        document.getElementById("settingsModal").classList.add("hidden");
+        showToast("הכלי שוחרר לשימוש חופשי לתמיד!");
+      } else {
+        document.getElementById("settingsUnlockError").classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("simulateLockBtn").addEventListener("click", () => {
+      settings.unlocked = false;
+      settings.forceLocked = true;
+      document.getElementById("settingsModal").classList.add("hidden");
+      document.getElementById("unlockError").classList.add("hidden");
+      document.getElementById("unlockCodeInput").value = "";
+      saveSettings();
+    });
+
+    document.getElementById("resetTrialBtn").addEventListener("click", () => {
+      settings.unlocked = false;
+      settings.forceLocked = false;
+      settings.trialStartedAt = Date.now();
+      saveSettings();
+      document.getElementById("settingsModal").classList.add("hidden");
+      showToast("תקופת הניסיון אופסה ל-3 ימים");
+    });
+
+    document.getElementById("submitUnlockBtn").addEventListener("click", () => {
+      const code = document.getElementById("unlockCodeInput").value;
+      if (isValidCode(code)) {
+        settings.unlocked = true;
+        settings.forceLocked = false;
+        saveSettings();
+        showToast("הכלי שוחרר לשימוש חופשי לתמיד!");
+      } else {
+        document.getElementById("unlockError").classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("exitLockPreviewBtn").addEventListener("click", () => {
+      settings.forceLocked = false;
+      saveSettings();
+    });
+
+    syncCalculatorFromMethod(true);
+    applySettings();
+    renderAll();
+  </script>
+</body>
+</html>

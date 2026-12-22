@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="מוסך ראשונים" />
+  <title>מוסך ראשונים בע״מ — הדגמה חיה לניהול פניות פחחות והצעות מחיר</title>
+  <meta name="description" content="סדר בהצעות ובסטטוס מול הבלאגן של הוואטסאפ, תזכורת ללקוחות שלא חזרו עם תשובה, והודעת סיום טיפול עם לינק לדירוג בגוגל." />
+  <meta property="og:title" content="מוסך ראשונים בע״מ — הדגמה חיה (3 ימי ניסיון)" />
+  <meta property="og:description" content="סדר בהצעות ובסטטוס, תזכורת ללקוחות שלא חזרו עם תשובה, והודעת סיום טיפול + לינק לדירוג בגוגל בלחיצה." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f4f6fb;
+      --card: #ffffff;
+      --border: #dfe5f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --primary: #1d4ed8;
+      --primary-foreground: #ffffff;
+      --link: #0284c7;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    body {
+      direction: rtl;
+      font-family: "Heebo", Arial, Helvetica, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+    }
+    .hero-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #ffffff 62%);
+    }
+    .explain-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+    }
+    .trial-banner {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+    }
+    .tab-active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22);
+    }
+    .tab-inactive {
+      background-color: var(--card);
+      color: var(--foreground);
+      border-color: var(--border);
+    }
+    .tab-inactive:hover {
+      border-color: var(--primary);
+    }
+    .badge-waiting {
+      background-color: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fcd34d;
+    }
+    .badge-quoted {
+      background-color: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #7dd3fc;
+    }
+    .badge-inshop {
+      background-color: #dbeafe;
+      color: #1d4ed8;
+      border: 1px solid #93c5fd;
+    }
+    .badge-ready {
+      background-color: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+    .badge-urgent {
+      background-color: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+    }
+    .wa-btn {
+      background-color: #16a34a;
+      color: #ffffff;
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+    .wa-btn:hover {
+      background-color: #15803d;
+      transform: translateY(-1px);
+    }
+    .card-elevated {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card-elevated:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+    }
+    .step-pill-done {
+      background-color: #dcfce7;
+      color: #15803d;
+      border-color: #86efac;
+    }
+    .step-pill-current {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    .step-pill-todo {
+      background-color: #f8fafc;
+      color: #64748b;
+      border-color: #e2e8f0;
+    }
+    .modal-backdrop {
+      background-color: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(3px);
+    }
+    .tour-highlight {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body class="antialiased m-0 p-0">
+  <div class="max-w-4xl mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+    <!-- Trial Status Strip -->
+    <div id="trialBanner" class="trial-banner rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="trialDaysBadge" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#d97706] text-white font-bold shrink-0">3</span>
+        <span id="trialBannerText" class="text-[var(--foreground)] font-medium">
+          תקופת התנסות חינמית פתוחה ל-3 ימים — אפשר לבקש כל שינוי או תוספת שתרצה
+        </span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="toggleGuidesBtn" type="button"
+          class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-[var(--border)] text-[var(--foreground)] cursor-pointer">
+          הסברים במסך: פעיל
+        </button>
+        <button id="startTourBtn" type="button"
+          class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[var(--primary)] text-white cursor-pointer">
+          סיור מודרך (30 שניות)
+        </button>
+      </div>
+    </div>
+
+    <!-- Branded Hero Header -->
+    <header class="hero-card border border-[var(--border)] rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+      <div class="flex items-center gap-3.5 min-w-0">
+        <div class="w-12 h-12 rounded-xl bg-[var(--primary)] text-white flex items-center justify-center shrink-0 shadow-sm">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 17h14v-5l-2-5H7l-2 5v5Z"/>
+            <circle cx="7.5" cy="17.5" r="1.5"/>
+            <circle cx="16.5" cy="17.5" r="1.5"/>
+            <path d="M5 12h14"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 id="bizTitle" class="text-lg sm:text-2xl font-extrabold tracking-tight text-[var(--foreground)]">מוסך ראשונים בע״מ</h1>
+            <span class="text-xs px-2.5 py-0.5 rounded-full badge-inshop font-semibold">הכלי האישי שלכם</span>
+          </div>
+          <p id="bizSubtitle" class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+            פחחות, צבע והסדר ביטוח • בנימין שמוטקין 5, ראשון לציון
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="openSettingsBtn" type="button"
+          class="text-xs font-medium px-3 py-2 rounded-lg border border-[var(--border)] bg-white text-[var(--foreground)] hover:opacity-85 cursor-pointer">
+          הגדרות
+        </button>
+        <button id="quickAddBtn" type="button"
+          class="text-xs sm:text-sm font-bold px-4 py-2 rounded-lg bg-[var(--primary)] text-white hover:opacity-90 cursor-pointer shadow-sm">
+          + קלוט לקוח חדש
+        </button>
+      </div>
+    </header>
+
+    <!-- Plain-Hebrew 3-Pillar Value Explainer -->
+    <section id="welcomeGuide" class="guide-block bg-white border border-[var(--border)] rounded-2xl p-4 space-y-3 shadow-sm">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-[var(--foreground)]">מה בדיוק הכלי הזה פותר לכם במוסך?</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            הכלי יושב רק אצלך בטלפון או במחשב (הלקוח לא נכנס אליו ולא מוריד כלום) ועובד <strong>לצד</strong> התוכנה הקיימת של המוסך:
+          </p>
+        </div>
+        <button id="closeWelcomeBtn" type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer shrink-0">הסתר</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <div class="rounded-xl bg-[#f8fafc] border border-[var(--border)] p-3 flex items-start gap-2.5">
+          <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+          <div class="text-xs leading-relaxed">
+            <div class="font-bold text-[var(--foreground)]">סדר בהצעות ובסטטוס</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">מסדר את הבלאגן של הוואטסאפ — כל ההצעות, המחירים ושלב הטיפול של כל רכב במקום אחד ברור.</div>
+          </div>
+        </div>
+        <div class="rounded-xl bg-[#f8fafc] border border-[var(--border)] p-3 flex items-start gap-2.5">
+          <span class="w-6 h-6 rounded-full bg-[#dc2626] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+          <div class="text-xs leading-relaxed">
+            <div class="font-bold text-[var(--foreground)]">תזכורת למי שלא חזר עם תשובה</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">לקוח שקיבל הצעה ולא ענה תוך 3 ימים קופץ לך מיד למעלה — כדי שתחזור אליו לפני שייעלם למתחרה.</div>
+          </div>
+        </div>
+        <div class="rounded-xl bg-[#f8fafc] border border-[var(--border)] p-3 flex items-start gap-2.5">
+          <span class="w-6 h-6 rounded-full bg-[#16a34a] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+          <div class="text-xs leading-relaxed">
+            <div class="font-bold text-[var(--foreground)]">סיום טיפול + לינק לדירוג בגוגל</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">בסיום הטיפול, לחיצה אחת שולחת ללקוח הודעה שהרכב מוכן עם לינק ישיר לדירוג שיעלה אתכם בגוגל.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guided Interactive Tour Box -->
+    <section id="tourBox" class="hidden explain-box rounded-2xl p-4 space-y-2.5 shadow-sm">
+      <div class="flex items-center justify-between gap-2">
+        <span id="tourStepBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-white">שלב 1 מתוך 4</span>
+        <button id="endTourBtn" type="button" class="text-xs text-[var(--muted-foreground)] cursor-pointer">סיים סיור</button>
+      </div>
+      <h3 id="tourTitle" class="text-sm sm:text-base font-bold text-[var(--foreground)]"></h3>
+      <p id="tourBody" class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed"></p>
+      <div class="flex items-center justify-between pt-1">
+        <button id="tourPrevBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-white text-[var(--foreground)] cursor-pointer">הקודם</button>
+        <button id="tourNextBtn" type="button" class="text-xs font-semibold px-4 py-1.5 rounded-lg bg-[var(--primary)] text-white cursor-pointer">הבא ←</button>
+      </div>
+    </section>
+
+    <!-- 3 Visual KPI Cards -->
+    <section id="kpiSection" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <button type="button" id="kpiFollowupCard"
+        class="card-elevated text-right bg-white border border-[var(--border)] rounded-2xl p-4 cursor-pointer shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-[#dc2626]">הצעות שמחכות לתשובה</span>
+          <span class="text-xs px-2 py-0.5 rounded-full badge-urgent font-medium">לחץ לצפייה</span>
+        </div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="kpiFollowupSum" class="text-2xl font-extrabold text-[var(--foreground)] tabular-nums">₪0</span>
+          <span class="text-xs text-[var(--muted-foreground)]">(<span id="kpiFollowupCount">0</span> לקוחות)</span>
+        </div>
+        <p class="guide-block text-xs text-[var(--muted-foreground)] mt-1.5 leading-snug">
+          כסף שהצעת בוואטסאפ לפני 3+ ימים ועדיין לא סגר — שווה לשלוח הודעה קטנה.
+        </p>
+      </button>
+
+      <div class="card-elevated bg-white border border-[var(--border)] rounded-2xl p-4 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-[var(--primary)]">רכבים עכשיו במוסך</span>
+          <span id="kpiReadyCount" class="text-xs px-2 py-0.5 rounded-full badge-ready font-medium">0 מוכנים</span>
+        </div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="kpiInShop" class="text-2xl font-extrabold text-[var(--foreground)] tabular-nums">0</span>
+          <span class="text-xs text-[var(--muted-foreground)]">בטיפול / מוכנים למסירה</span>
+        </div>
+        <p class="guide-block text-xs text-[var(--muted-foreground)] mt-1.5 leading-snug">
+          כשהטיפול מסתיים, לחיצה אחת מעדכנת את הלקוח ומבקשת דירוג בגוגל.
+        </p>
+      </div>
+
+      <button type="button" id="kpiLoanerCard"
+        class="card-elevated text-right bg-white border border-[var(--border)] rounded-2xl p-4 cursor-pointer shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-[var(--foreground)]">רכבים חלופיים בחוץ</span>
+          <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]">סנן לפי חלופי</span>
+        </div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="kpiLoaners" class="text-2xl font-extrabold text-[var(--foreground)] tabular-nums">0</span>
+          <span class="text-xs text-[var(--muted-foreground)]">אצל לקוחות כרגע</span>
+        </div>
+        <p class="guide-block text-xs text-[var(--muted-foreground)] mt-1.5 leading-snug">
+          במבט אחד יודעים איזה רכב חלופי נמצא אצל איזה לקוח בלי להתבלבל.
+        </p>
+      </button>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav id="tabsNav" class="grid grid-cols-3 gap-2">
+      <button type="button" data-tab="all"
+        class="nav-tab tab-active text-xs sm:text-sm font-semibold px-2.5 py-2.5 rounded-xl border cursor-pointer transition text-center">
+        📋 כל הפניות והרכבים
+      </button>
+      <button type="button" data-tab="followups"
+        class="nav-tab tab-inactive text-xs sm:text-sm font-semibold px-2.5 py-2.5 rounded-xl border cursor-pointer transition flex items-center justify-center gap-1.5">
+        <span>🔔 תזכורות לחזרה</span>
+        <span id="followupTabBadge" class="text-xs px-1.5 py-0.5 rounded-full badge-urgent tabular-nums">0</span>
+      </button>
+      <button type="button" data-tab="new"
+        class="nav-tab tab-inactive text-xs sm:text-sm font-semibold px-2.5 py-2.5 rounded-xl border cursor-pointer transition text-center">
+        ➕ הוסף לקוח חדש
+      </button>
+    </nav>
+
+    <!-- TAB 1: All Leads / Jobs -->
+    <section id="tab-all" class="space-y-3">
+      <div class="guide-block explain-box rounded-xl p-3.5 text-xs space-y-1">
+        <div class="font-bold text-[var(--foreground)]">מה יש בלשונית ״כל הפניות והרכבים״?</div>
+        <div class="text-[var(--muted-foreground)] leading-relaxed">
+          כאן מרוכזים כל הלקוחות שפנו אליך בוואטסאפ או שכבר נכנסו למוסך — מסודרים לפי שלב (מהתמונה ועד שהרכב מוכן).
+          <strong>נסה עכשיו:</strong> לחץ על אחד השלבים בסרגל שבתוך הכרטיס כדי לעדכן סטטוס בקליק, או לחץ על הכפתור הירוק כדי לראות את הודעת הוואטסאפ המוכנה.
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input id="searchInput" type="search" placeholder="חיפוש מהיר: שם לקוח, טלפון, מספר רישוי או דגם רכב..."
+          class="flex-1 min-w-0 text-sm px-3.5 py-2.5 rounded-xl bg-white border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+        <select id="statusFilter"
+          class="text-sm px-3.5 py-2.5 rounded-xl bg-white border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+          <option value="all">הצג הכל</option>
+          <option value="waiting">ממתין שאשלח הצעה</option>
+          <option value="quoted">נשלחה הצעה (טרם סגר)</option>
+          <option value="inshop">נמצא עכשיו במוסך</option>
+          <option value="ready">מוכן לאיסוף</option>
+          <option value="loaner">רק לקוחות עם רכב חלופי</option>
+        </select>
+      </div>
+
+      <div id="leadsList" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB 2: Follow-up Reminders -->
+    <section id="tab-followups" class="hidden space-y-3">
+      <div class="guide-block explain-box rounded-xl p-3.5 text-xs space-y-1">
+        <div class="font-bold text-[var(--foreground)]">למה הלשונית ״תזכורות לחזרה״ שווה הכי הרבה כסף?</div>
+        <div class="text-[var(--muted-foreground)] leading-relaxed">
+          לקוח ששלח תמונה וקיבל ממך הצעה של 2,500 ₪ הרבה פעמים פשוט שוכח או עסוק — והצ׳אט שלו נבלע למטה בוואטסאפ.
+          כאן קופצים <strong>רק</strong> הלקוחות שעברו 3 ימים מאז ששלחת הצעה ועוד לא סגרו, כדי שתחזור אליהם לפני שייעלמו למתחרה.
+          <strong>נסה עכשיו:</strong> לחץ על הכפתור הירוק כדי לראות איזו הודעה הכלי מכין לך.
+        </div>
+      </div>
+      <div id="followupsList" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB 3: Quick Add Form -->
+    <section id="tab-new" class="hidden space-y-3">
+      <div class="guide-block explain-box rounded-xl p-3.5 text-xs space-y-1">
+        <div class="font-bold text-[var(--foreground)]">מה עושים בלשונית ״הוסף לקוח חדש״?</div>
+        <div class="text-[var(--muted-foreground)] leading-relaxed">
+          ברגע שלקוח שולח לך תמונה של מכה בוואטסאפ, אתה מסתכל על התמונה ומעריך בעצמך את המחיר (כמו תמיד), ומזין כאן את הפרטים ב-10 שניות.
+          ברגע שלוחצים <strong>״שמור ופתח הצעה בוואטסאפ״</strong> — הלקוח נשמר בכלי והוואטסאפ שלך נפתח עם הצעת מחיר מסודרת ומוכנה לשליחה.
+        </div>
+      </div>
+
+      <form id="newLeadForm" class="bg-white border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-xs font-semibold text-[var(--foreground)] space-y-1">
+            <span>שם הלקוח *</span>
+            <input name="name" required type="text" placeholder="למשל: דני כהן"
+              class="w-full text-sm px-3 py-2.5 rounded-xl bg-[#f8fafc] border border-[var(--border)] text-[var(--foreground)]" />
+          </label>
+          <label class="block text-xs font-semibold text-[var(--foreground)] space-y-1">
+            <span>טלפון נייד (לוואטסאפ) *</span>
+            <input name="phone" required type="tel" dir="ltr" placeholder="050-1234567"
+              class="w-full text-sm px-3 py-2.5 rounded-xl bg-[#f8fafc] border border-[var(--border)] text-[var(--foreground)] text-left" />
+          </label>
+          <label class="block text-xs font-semibold text-[var(--foreground)] space-y-1">
+            <span>דגם רכב ושנה *</span>
+            <input name="car" required type="text" placeholder="למשל: יונדאי איוניק 2022"
+              class="w-full text-sm px-3 py-2.5 rounded-xl bg-[#f8fafc] border border-[var(--border)] text-[var(--foreground)]" />
+          </label>
+          <label class="block text-xs font-semibold text-[var(--foreground)] space-y-1">
+            <span>מספר רישוי (אופציונלי)</span>
+            <input name="plate" type="text" dir="ltr" placeholder="123-45-678"
+              class="w-full text-sm px-3 py-2.5 rounded-xl bg-[#f8fafc] border border-[var(--border)] text-[var(--foreground)] text-left" />
+          </label>
+        </div>
+
+        <label class="block text-xs font-semibold text-[var(--foreground)] space-y-1">
+          <span>מה התיקון הנדרש? *</span>
+          <input name="damage" required type="text" placeholder="למשל: פחחות דלת ימין אחורית + צביעה בתנור"
+            class="w-full text-sm px-3 py-2.5 rounded-xl bg-[#f8fafc] border border-[var(--border)] text-[var(--foreground)]" />
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <label class="block text-xs font-semibold text-[var(--foreground)] space-y-1">
+            <span>המחיר שקבעת (₪) *</span>
+            <input name="price" required type="number" min="0" step="50" placeholder="2200"
+              class="w-full text-sm px-3 py-2.5 rounded-xl bg-[#f8fafc] border border-[var(--border)] text-[var(--foreground)]" />
+          </label>
+          <label class="block text-xs font-semibold text-[var(--foreground)] space-y-1">
+            <span>פרטי או ביטוח?</span>
+            <select name="insurance"
+              class="w-full text-sm px-3 py-2.5 rounded-xl bg-[#f8fafc] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="תיקון פרטי">תיקון פרטי</option>
+              <option value="הסדר ביטוח (הראל)">הסדר ביטוח — הראל</option>
+              <option value="הסדר ביטוח (הפניקס)">הסדר ביטוח — הפניקס</option>
+              <option value="הסדר ביטוח (מגדל)">הסדר ביטוח — מגדל</option>
+              <option value="הסדר ביטוח (ביטוח ישיר)">הסדר ביטוח — ביטוח ישיר</option>
+              <option value="הסדר ביטוח (אחר)">הסדר ביטוח — אחר</option>
+            </select>
+          </label>
+          <label class="block text-xs font-semibold text-[var(--foreground)] space-y-1">
+            <span>רכב חלופי (אם לוקח)</span>
+            <input name="loaner" type="text" placeholder="למשל: פיקנטו לבנה #2"
+              class="w-full text-sm px-3 py-2.5 rounded-xl bg-[#f8fafc] border border-[var(--border)] text-[var(--foreground)]" />
+          </label>
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="block text-xs font-semibold text-[var(--foreground)]">
+            צירוף תמונת המכה (אופציונלי — שלא תצטרך לחפש אחורה בוואטסאפ)
+          </label>
+          <input id="photoInput" type="file" accept="image/*"
+            class="block w-full text-xs text-[var(--muted-foreground)] file:ml-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-[var(--border)] file:bg-[#f8fafc] file:text-[var(--foreground)] file:cursor-pointer" />
+          <img id="photoPreview" alt="תצוגה מקדימה" class="hidden mt-2 h-28 rounded-xl border border-[var(--border)] object-cover" />
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-2">
+          <button type="submit"
+            class="wa-btn text-sm font-bold px-5 py-2.5 rounded-xl cursor-pointer shadow-sm">
+            שמור לקוח ופתח הצעת מחיר בוואטסאפ
+          </button>
+          <button type="button" id="resetDemoBtn"
+            class="text-xs px-3 py-2 rounded-xl border border-[var(--border)] text-[var(--muted-foreground)] hover:opacity-80 cursor-pointer">
+            אפס נתונים לדוגמה
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <footer class="text-center text-xs text-[var(--muted-foreground)] pt-2 pb-5">
+      פועל לצד התוכנה הקיימת במוסך • ללא גישה ללקוחות • ללא מנוי חודשי
+    </footer>
+  </div>
+
+  <!-- WhatsApp Preview Modal -->
+  <div id="waModal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-3">
+    <div class="bg-white border border-[var(--border)] rounded-2xl max-w-lg w-full p-4 sm:p-5 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+        <div>
+          <h3 id="waModalTitle" class="text-sm sm:text-base font-bold text-[var(--foreground)]">הודעת וואטסאפ מוכנה לשליחה</h3>
+          <p id="waModalRecipient" class="text-xs text-[var(--muted-foreground)]"></p>
+        </div>
+        <button id="closeWaModal" type="button"
+          class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">סגור</button>
+      </div>
+
+      <div class="explain-box rounded-lg p-2.5 text-xs text-[var(--foreground)]">
+        <strong>שים לב:</strong> שום דבר לא נשלח לבד. בלחיצה על הכפתור הירוק נפתח הוואטסאפ שלך עם ההודעה הזו כבר כתובה (ואפשר גם לערוך אותה כאן לפני).
+      </div>
+
+      <textarea id="waMessageText" rows="7"
+        class="w-full text-sm p-3 rounded-xl bg-[#f8fafc] border border-[var(--border)] text-[var(--foreground)] leading-relaxed focus:outline-none focus:border-[var(--primary)]"></textarea>
+
+      <div class="flex flex-wrap items-center justify-end gap-2">
+        <button id="copyWaBtn" type="button"
+          class="text-xs font-medium px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[#f8fafc] text-[var(--foreground)] cursor-pointer">
+          העתק טקסט
+        </button>
+        <a id="openWaLink" href="#" target="_blank" rel="noopener noreferrer"
+          class="wa-btn text-xs sm:text-sm font-bold px-4 py-2 rounded-xl no-underline inline-block cursor-pointer">
+          פתח בוואטסאפ לשליחה ←
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-3">
+    <div class="bg-white border border-[var(--border)] rounded-2xl max-w-md w-full p-4 sm:p-5 space-y-3.5 shadow-2xl">
+      <div class="flex items-center justify-between pb-2 border-b border-[var(--border)]">
+        <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)]">הגדרות העסק</h3>
+        <button id="closeSettingsModal" type="button"
+          class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">סגור</button>
+      </div>
+
+      <div class="space-y-2.5">
+        <label class="block text-xs text-[var(--muted-foreground)] space-y-1">
+          <span>שם העסק</span>
+          <input id="setBizName" type="text" class="w-full text-sm px-3 py-2 rounded-xl bg-[#f8fafc] border border-[var(--border)] text-[var(--foreground)]" />
+        </label>
+        <label class="block text-xs text-[var(--muted-foreground)] space-y-1">
+          <span>כתובת ותיאור קצר</span>
+          <input id="setBizAddress" type="text" class="w-full text-sm px-3 py-2 rounded-xl bg-[#f8fafc] border border-[var(--border)] text-[var(--foreground)]" />
+        </label>
+        <label class="block text-xs text-[var(--muted-foreground)] space-y-1">
+          <span>קישור לדירוג בגוגל</span>
+          <input id="setReviewLink" type="url" dir="ltr" class="w-full text-sm px-3 py-2 rounded-xl bg-[#f8fafc] border border-[var(--border)] text-[var(--foreground)] text-left" />
+        </label>
+      </div>
+
+      <!-- Unlock with code (available to client anytime) -->
+      <div id="clientUnlockBox" class="pt-3 border-t border-[var(--border)] space-y-2">
+        <div class="text-xs font-bold text-[var(--foreground)]">שחרור גרסה מלאה (קוד הפעלה)</div>
+        <div class="flex gap-2">
+          <input id="settingsUnlockInput" type="text" dir="ltr" placeholder="הזן קוד שחרור"
+            class="flex-1 text-sm px-3 py-2 rounded-xl bg-[#f8fafc] border border-[var(--border)] text-[var(--foreground)] text-left font-mono" />
+          <button id="settingsUnlockBtn" type="button"
+            class="text-xs font-bold px-3.5 py-2 rounded-xl bg-[var(--primary)] text-white cursor-pointer">שחרר</button>
+        </div>
+        <p id="settingsUnlockError" class="hidden text-xs text-[#dc2626]">הקוד אינו תקין — בדוק שוב.</p>
+      </div>
+
+      <!-- Admin-only Test Controls (visible only when URL has ?admin=1) -->
+      <div id="adminControlsBox" class="hidden pt-3 border-t border-[var(--border)] space-y-2">
+        <div class="text-xs font-bold text-[#b91c1c]">מצב בדיקה למפתח (?admin=1)</div>
+        <div class="flex flex-wrap gap-2">
+          <button id="simulateLockBtn" type="button"
+            class="text-xs font-semibold px-3 py-2 rounded-xl badge-urgent cursor-pointer">
+            בדוק מסך נעילה (סיום 3 ימים)
+          </button>
+          <button id="resetTrialBtn" type="button"
+            class="text-xs font-semibold px-3 py-2 rounded-xl badge-waiting cursor-pointer">
+            אפס 3 ימי ניסיון
+          </button>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-1">
+        <button id="saveSettingsBtn" type="button"
+          class="text-xs font-bold px-4 py-2 rounded-xl bg-[var(--primary)] text-white cursor-pointer">שמור שינויים</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-Day Trial Expired Lock Overlay -->
+  <div id="lockScreen" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white border border-[var(--border)] rounded-2xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl">
+      <div class="w-12 h-12 mx-auto rounded-full badge-waiting flex items-center justify-center text-xl">🔒</div>
+      <div class="space-y-1.5">
+        <h2 class="text-lg font-bold text-[var(--foreground)]">תקופת ההתנסות של 3 הימים הסתיימה</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+          כל הנתונים והלקוחות שהזנת שמורים אצלך ולא נמחקו.<br/>
+          אהבת את הכלי? לאחר התשלום החד-פעמי תקבל קוד שחרור לשימוש חופשי לתמיד — בלי מנוי חודשי.
+        </p>
+      </div>
+
+      <div class="space-y-2 text-right">
+        <label class="block text-xs text-[var(--muted-foreground)]">הזן קוד שחרור:</label>
+        <div class="flex gap-2">
+          <input id="unlockCodeInput" type="text" dir="ltr" placeholder="קוד שחרור"
+            class="flex-1 text-sm px-3 py-2 rounded-xl bg-[#f8fafc] border border-[var(--border)] text-[var(--foreground)] text-left font-mono" />
+          <button id="submitUnlockBtn" type="button"
+            class="text-xs font-bold px-4 py-2 rounded-xl bg-[var(--primary)] text-white cursor-pointer">
+            פתח לתמיד
+          </button>
+        </div>
+        <p id="unlockError" class="hidden text-xs text-[#dc2626]">הקוד אינו תקין — בדוק שוב או צור קשר.</p>
+      </div>
+
+      <div class="pt-1 flex flex-col gap-2">
+        <a href="mailto:arielbiztools@gmail.com?subject=%D7%A9%D7%97%D7%A8%D7%95%D7%A8%20%D7%94%D7%9B%D7%9C%D7%99%20%D7%9C%D7%9E%D7%95%D7%A1%D7%9A%20%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%9D"
+          class="wa-btn text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl no-underline block">
+          צור קשר לשחרור הכלי והתאמות
+        </a>
+        <button id="exitLockPreviewBtn" type="button" class="hidden text-xs text-[var(--muted-foreground)] underline cursor-pointer">
+          חזור למצב בדיקה (?admin=1)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 z-50 bg-[#0f172a] text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg text-center"></div>
+
+  <script>
+    const STORAGE_KEY = "rishonim_bodyshop_live_v1";
+    const SETTINGS_KEY = "rishonim_bodyshop_live_settings_v1";
+    const TRIAL_DAYS = 3;
+    const IS_ADMIN = new URLSearchParams(window.location.search).get("admin") === "1";
+
+    // Simple verification so the unlock code isn't written in plain text in the UI
+    function isValidCode(input) {
+      const normalized = (input || "").trim().toUpperCase();
+      let h = 0;
+      for (let i = 0; i < normalized.length; i++) {
+        h = ((h << 5) - h) + normalized.charCodeAt(i);
+        h |= 0;
+      }
+      return normalized.length === 12 && h === -2135553647;
+    }
+
+    const DEFAULT_SETTINGS = {
+      name: "מוסך ראשונים בע״מ",
+      address: "פחחות, צבע והסדר ביטוח • בנימין שמוטקין 5, ראשון לציון",
+      reviewLink: "https://www.google.com/search?q=%D7%9E%D7%95%D7%A1%D7%9A+%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%9D+%D7%A8%D7%90%D7%A9%D7%95%D7%9F+%D7%9C%D7%A6%D7%99%D7%95%D7%9F+%D7%91%D7%99%D7%A7%D7%95%D7%A8%D7%95%D7%AA",
+      showGuides: true,
+      trialStartedAt: Date.now(),
+      unlocked: false,
+      forceLocked: false
+    };
+
+    const DEFAULT_LEADS = [
+      {
+        id: "l1",
+        name: "רועי מזרחי",
+        phone: "052-6418820",
+        car: "מאזדה CX-5 2021",
+        plate: "482-91-302",
+        damage: "מכה בדלת נהג + שפשוף כנף קדמית שמאל (נשלחה תמונה בוואטסאפ)",
+        price: 2400,
+        insurance: "תיקון פרטי",
+        status: "quoted",
+        daysAgo: 4,
+        loaner: "",
+        photo: ""
+      },
+      {
+        id: "l2",
+        name: "שרון לוי",
+        phone: "054-7123904",
+        car: "טויוטה קורולה 2023",
+        plate: "715-22-901",
+        damage: "החלפת פגוש אחורי וצביעה בתנור — פגיעת חניה",
+        price: 3800,
+        insurance: "הסדר ביטוח (הראל)",
+        status: "quoted",
+        daysAgo: 5,
+        loaner: "",
+        photo: ""
+      },
+      {
+        id: "l3",
+        name: "אבי פרץ",
+        phone: "050-8831145",
+        car: "קיה ספורטאז׳ 2022",
+        plate: "339-18-502",
+        damage: "פחחות דלת תא מטען + צביעה ממוחשבת",
+        price: 3100,
+        insurance: "הסדר ביטוח (הפניקס)",
+        status: "inshop",
+        daysAgo: 2,
+        loaner: "קיה פיקנטו לבנה (חלופי #2)",
+        photo: ""
+      },
+      {
+        id: "l4",
+        name: "מיכל אברהמי",
+        phone: "052-3905512",
+        car: "יונדאי i20 2020",
+        plate: "604-77-102",
+        damage: "יישור כנף ימין וצביעה בתנור — יצא מהתנור ומוכן למסירה",
+        price: 1650,
+        insurance: "תיקון פרטי",
+        status: "ready",
+        daysAgo: 3,
+        loaner: "סוזוקי סוויפט כסופה (חלופי #1)",
+        photo: ""
+      },
+      {
+        id: "l5",
+        name: "עידן ברק",
+        phone: "054-9014428",
+        car: "סקודה אוקטביה 2024",
+        plate: "891-04-603",
+        damage: "שלח תמונה של שפשוף עמוק בפגוש קדמי + פנס — מחכה להצעת מחיר",
+        price: 1900,
+        insurance: "תיקון פרטי",
+        status: "waiting",
+        daysAgo: 0,
+        loaner: "",
+        photo: ""
+      }
+    ];
+
+    const STAGES = [
+      { key: "waiting", short: "1. פנייה חדשה", label: "ממתין להצעה", cls: "badge-waiting" },
+      { key: "quoted",  short: "2. נשלחה הצעה", label: "נשלחה הצעה", cls: "badge-quoted" },
+      { key: "inshop",  short: "3. במוסך",      label: "במוסך בטיפול", cls: "badge-inshop" },
+      { key: "ready",   short: "4. מוכן לאיסוף", label: "מוכן לאיסוף", cls: "badge-ready" }
+    ];
+
+    const TOUR_STEPS = [
+      {
+        tab: "all",
+        highlight: "kpiSection",
+        title: "מבט אחד על מה שחשוב בעסק",
+        body: "למעלה רואים ישר 3 מספרים: כמה כסף מחכה ללקוחות שקיבלו הצעה ולא חזרו, כמה רכבים נמצאים עכשיו במוסך, וכמה רכבים חלופיים יצאו ללקוחות."
+      },
+      {
+        tab: "followups",
+        highlight: "tabsNav",
+        title: "לשונית ״תזכורות לחזרה״ — שלא ייעלמו למתחרה",
+        body: "כל לקוח ששלחת לו הצעה לפני 3 ימים ומעלה ועוד לא חזר עם תשובה — קופץ לכאן אוטומטית. לחיצה על הכפתור הירוק פותחת את הוואטסאפ שלך עם הודעה מוכנה, בלי להקליד."
+      },
+      {
+        tab: "all",
+        highlight: "leadsList",
+        title: "עדכון סטטוס בקליק + הודעת סיום טיפול ודירוג",
+        body: "בכל כרטיס לקוח מעדכנים שלב בלחיצת אצבע (ממתין → נשלחה הצעה → במוסך → מוכן). בסיום הטיפול, כפתור אחד שולח ללקוח הודעה שהרכב מוכן + לינק ישיר לדירוג בגוגל."
+      },
+      {
+        tab: "new",
+        highlight: "newLeadForm",
+        title: "קליטת לקוח חדש ב-10 שניות",
+        body: "לקוח שלח תמונה של מכה? אתה קובע את המחיר, מזין כאן שם + טלפון + מחיר, ובלחיצה אחת הכלי שומר את הלקוח ופותח לך הצעת מחיר מסודרת לשליחה בוואטסאפ."
+      }
+    ];
+
+    let settings = loadSettings();
+    let leads = loadLeads();
+    let uploadedPhotoData = "";
+    let tourIndex = -1;
+
+    function loadSettings() {
+      try {
+        const stored = localStorage.getItem(SETTINGS_KEY);
+        if (!stored) {
+          const fresh = { ...DEFAULT_SETTINGS, trialStartedAt: Date.now() };
+          localStorage.setItem(SETTINGS_KEY, JSON.stringify(fresh));
+          return fresh;
+        }
+        return Object.assign({}, DEFAULT_SETTINGS, JSON.parse(stored));
+      } catch {
+        return { ...DEFAULT_SETTINGS };
+      }
+    }
+
+    function saveSettings() {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      applySettings();
+    }
+
+    function loadLeads() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return DEFAULT_LEADS.map(x => ({ ...x }));
+        return JSON.parse(raw);
+      } catch {
+        return DEFAULT_LEADS.map(x => ({ ...x }));
+      }
+    }
+
+    function saveLeads() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(leads));
+      renderAll();
+    }
+
+    function getDaysLeft() {
+      const elapsedMs = Date.now() - (settings.trialStartedAt || Date.now());
+      const remaining = TRIAL_DAYS - Math.floor(elapsedMs / (1000 * 60 * 60 * 24));
+      return Math.max(0, remaining);
+    }
+
+    function applySettings() {
+      document.getElementById("bizTitle").textContent = settings.name;
+      document.getElementById("bizSubtitle").textContent = settings.address;
+
+      document.querySelectorAll(".guide-block").forEach(el => {
+        el.classList.toggle("hidden", !settings.showGuides);
+      });
+      document.getElementById("toggleGuidesBtn").textContent = settings.showGuides ? "הסברים במסך: פעיל" : "הסברים במסך: כבוי";
+
+      if (IS_ADMIN) {
+        document.getElementById("adminControlsBox").classList.remove("hidden");
+        document.getElementById("exitLockPreviewBtn").classList.remove("hidden");
+      }
+
+      const daysLeft = getDaysLeft();
+      const isLocked = !settings.unlocked && (settings.forceLocked || daysLeft <= 0);
+      document.getElementById("lockScreen").classList.toggle("hidden", !isLocked);
+      document.getElementById("clientUnlockBox").classList.toggle("hidden", settings.unlocked);
+
+      const bannerText = document.getElementById("trialBannerText");
+      const badge = document.getElementById("trialDaysBadge");
+      if (settings.unlocked) {
+        badge.textContent = "✓";
+        badge.style.backgroundColor = "#16a34a";
+        bannerText.textContent = "גרסה מלאה פתוחה לתמיד — ללא הגבלה וללא מנוי חודשי";
+      } else {
+        badge.textContent = String(daysLeft);
+        badge.style.backgroundColor = "#d97706";
+        bannerText.textContent = `תקופת התנסות חינמית: נותרו ${daysLeft} ימים • אפשר לבקש כל שינוי או תוספת שתרצה`;
+      }
+    }
+
+    function formatNIS(num) {
+      return "₪" + Number(num || 0).toLocaleString("he-IL");
+    }
+
+    function cleanPhoneForWa(phone) {
+      const digits = (phone || "").replace(/\D/g, "");
+      if (digits.startsWith("0")) return "972" + digits.slice(1);
+      return digits;
+    }
+
+    function daysLabel(days) {
+      if (days === 0) return "היום";
+      if (days === 1) return "אתמול";
+      return `לפני ${days} ימים`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    function openWaModal(lead, type) {
+      let title = "";
+      let body = "";
+      const biz = settings.name;
+
+      if (type === "quote") {
+        title = "הצעת מחיר מסודרת לשליחה בוואטסאפ";
+        body =
+`שלום ${lead.name}, כאן ${biz}.
+עברנו על התמונות והפרטים של ה${lead.car}${lead.plate ? ` (${lead.plate})` : ""}.
+
+• העבודה: ${lead.damage}
+• מסלול: ${lead.insurance}
+• הערכת מחיר: ${formatNIS(lead.price)} (כולל צביעה בתנור בצבע מקורי)
+• רכב חלופי חינם בתיאום מראש
+
+אם מתאים לך, כתוב לנו כאן ונתאם לך כניסה מסודרת למוסך.`;
+        if (lead.status === "waiting") {
+          lead.status = "quoted";
+          saveLeads();
+        }
+      } else if (type === "followup") {
+        title = "הודעת חזרה נעימה ללקוח שלא חזר עם תשובה";
+        body =
+`היי ${lead.name}, כאן ${biz} 👋
+רצינו רק לבדוק לגבי ההצעה ששלחנו לך לתיקון ה${lead.car} (${formatNIS(lead.price)}) — אם עדיין רלוונטי, נשמח לשריין לך יום כניסה ורכב חלופי.`;
+      } else if (type === "ready") {
+        title = "הודעת סיום טיפול + לינק לדירוג בגוגל";
+        body =
+`שלום ${lead.name}, כאן ${biz}!
+הטיפול ב${lead.car}${lead.plate ? ` (${lead.plate})` : ""} הסתיים והרכב מוכן לאיסוף.${lead.loaner ? `\n(תזכורת: נשמח להחזרת הרכב החלופי — ${lead.loaner})` : ""}
+
+אם היית מרוצה מהעבודה ומהשירות, ממש יעזור לנו דירוג קצר בגוגל (10 שניות):
+${settings.reviewLink}
+
+נתראה!`;
+        if (lead.status === "inshop") {
+          lead.status = "ready";
+          saveLeads();
+        }
+      }
+
+      document.getElementById("waModalTitle").textContent = title;
+      document.getElementById("waModalRecipient").textContent = `אל: ${lead.name} (${lead.phone})`;
+      const textarea = document.getElementById("waMessageText");
+      textarea.value = body;
+
+      const updateLink = () => {
+        const waUrl = `https://wa.me/${cleanPhoneForWa(lead.phone)}?text=${encodeURIComponent(textarea.value)}`;
+        document.getElementById("openWaLink").href = waUrl;
+      };
+      textarea.oninput = updateLink;
+      updateLink();
+      document.getElementById("waModal").classList.remove("hidden");
+    }
+
+    function renderStageBar(lead) {
+      const currentIdx = STAGES.findIndex(s => s.key === lead.status);
+      return `
+        <div class="grid grid-cols-4 gap-1.5 pt-1">
+          ${STAGES.map((st, idx) => {
+            let cls = "step-pill-todo";
+            if (idx < currentIdx) cls = "step-pill-done";
+            if (idx === currentIdx) cls = "step-pill-current";
+            return `
+              <button type="button" data-action="set-stage" data-id="${lead.id}" data-stage="${st.key}"
+                class="text-xs py-1.5 px-1 rounded-lg border text-center cursor-pointer transition ${cls}">
+                ${st.short}
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderCard(lead, isFollowupView = false) {
+      const stageMeta = STAGES.find(s => s.key === lead.status) || STAGES[0];
+      const isOverdue = lead.status === "quoted" && lead.daysAgo >= 3;
+
+      const card = document.createElement("article");
+      card.className = "card-elevated bg-white border border-[var(--border)] rounded-2xl p-4 space-y-3 shadow-sm";
+
+      let primaryBtnHtml = "";
+      let primaryHint = "";
+      if (isFollowupView || isOverdue) {
+        primaryBtnHtml = `
+          <button type="button" data-action="followup" data-id="${lead.id}"
+            class="wa-btn text-xs sm:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer">
+            💬 שלח תזכורת פולואפ בוואטסאפ
+          </button>`;
+        primaryHint = "פותח לך הודעה מנומסת מוכנה בוואטסאפ — בלי להקליד";
+      } else if (lead.status === "waiting" || lead.status === "quoted") {
+        primaryBtnHtml = `
+          <button type="button" data-action="quote" data-id="${lead.id}"
+            class="wa-btn text-xs sm:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer">
+            💬 שלח הצעת מחיר בוואטסאפ
+          </button>`;
+        primaryHint = "מנסח הצעת מחיר מסודרת ללקוח ומעדכן סטטוס אוטומטית";
+      } else {
+        primaryBtnHtml = `
+          <button type="button" data-action="ready" data-id="${lead.id}"
+            class="wa-btn text-xs sm:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer">
+            ✅ הסתיים הטיפול + לינק לדירוג בגוגל
+          </button>`;
+        primaryHint = "שולח הודעה שהטיפול הסתיים עם לינק ישיר לדירוג בגוגל";
+      }
+
+      card.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-base font-bold text-[var(--foreground)]">${escapeHtml(lead.name)}</h3>
+              <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold ${stageMeta.cls}">${stageMeta.label}</span>
+              ${isOverdue ? `<span class="text-xs px-2.5 py-0.5 rounded-full font-semibold badge-urgent">לחזור היום • ${daysLabel(lead.daysAgo)}</span>` : ""}
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
+              <span>🚗 ${escapeHtml(lead.car)}</span>
+              ${lead.plate ? `<span dir="ltr" class="font-mono">${escapeHtml(lead.plate)}</span>` : ""}
+              <span dir="ltr">📞 ${escapeHtml(lead.phone)}</span>
+              <span>• ${daysLabel(lead.daysAgo)}</span>
+            </div>
+          </div>
+          <div class="text-left bg-[#f8fafc] border border-[var(--border)] rounded-xl px-3 py-1.5">
+            <div class="text-base font-extrabold text-[var(--foreground)] tabular-nums">${formatNIS(lead.price)}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(lead.insurance)}</div>
+          </div>
+        </div>
+
+        <div class="flex gap-3 items-start">
+          ${lead.photo ? `<img src="${lead.photo}" alt="תמונת נזק" class="w-16 h-16 rounded-xl object-cover border border-[var(--border)] shrink-0" />` : ""}
+          <div class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed flex-1 min-w-0">
+            ${escapeHtml(lead.damage)}
+            ${lead.loaner ? `<div class="mt-1.5 inline-block text-xs px-2.5 py-1 rounded-lg bg-[#eff6ff] border border-[#bfdbfe] text-[var(--primary)] font-semibold">🔑 רכב חלופי אצל הלקוח: ${escapeHtml(lead.loaner)}</div>` : ""}
+          </div>
+        </div>
+
+        <div>
+          <div class="guide-block text-xs text-[var(--muted-foreground)] mb-1 ${settings.showGuides ? "" : "hidden"}">
+            לחץ על שלב כדי לעדכן איפה הרכב נמצא:
+          </div>
+          ${renderStageBar(lead)}
+        </div>
+
+        <div class="pt-2.5 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              ${primaryBtnHtml}
+              ${isFollowupView ? `
+                <button type="button" data-action="move-inshop" data-id="${lead.id}"
+                  class="text-xs font-semibold px-3 py-2 rounded-xl border border-[var(--border)] bg-[#f8fafc] text-[var(--foreground)] cursor-pointer">
+                  סגר! העבר למוסך
+                </button>` : ""}
+            </div>
+            <div class="guide-block text-xs text-[var(--muted-foreground)] ${settings.showGuides ? "" : "hidden"}">${primaryHint}</div>
+          </div>
+
+          <button type="button" data-action="delete" data-id="${lead.id}"
+            class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[#dc2626] cursor-pointer">
+            הסר כרטיס
+          </button>
+        </div>
+      `;
+
+      return card;
+    }
+
+    function renderAll() {
+      const followups = leads.filter(l => l.status === "quoted" && l.daysAgo >= 3);
+      const followupSum = followups.reduce((acc, l) => acc + Number(l.price || 0), 0);
+      const inShopCount = leads.filter(l => l.status === "inshop" || l.status === "ready").length;
+      const readyCount = leads.filter(l => l.status === "ready").length;
+      const loanersCount = leads.filter(l => (l.loaner || "").trim() !== "").length;
+
+      document.getElementById("kpiFollowupCount").textContent = followups.length;
+      document.getElementById("kpiFollowupSum").textContent = formatNIS(followupSum);
+      document.getElementById("kpiInShop").textContent = inShopCount;
+      document.getElementById("kpiReadyCount").textContent = `${readyCount} מוכנים`;
+      document.getElementById("kpiLoaners").textContent = loanersCount;
+      document.getElementById("followupTabBadge").textContent = followups.length;
+
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const filter = document.getElementById("statusFilter").value;
+      const filtered = leads.filter(l => {
+        if (filter === "loaner" && !(l.loaner || "").trim()) return false;
+        if (filter !== "all" && filter !== "loaner" && l.status !== filter) return false;
+        if (!q) return true;
+        return [l.name, l.phone, l.car, l.plate, l.damage, l.insurance, l.loaner]
+          .some(v => String(v || "").toLowerCase().includes(q));
+      });
+
+      const listEl = document.getElementById("leadsList");
+      listEl.innerHTML = "";
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="bg-white border border-[var(--border)] rounded-2xl p-6 text-center text-xs text-[var(--muted-foreground)]">לא נמצאו פניות תואמות לחיפוש.</div>`;
+      } else {
+        filtered.forEach(l => listEl.appendChild(renderCard(l, false)));
+      }
+
+      const fList = document.getElementById("followupsList");
+      fList.innerHTML = "";
+      if (followups.length === 0) {
+        fList.innerHTML = `<div class="bg-white border border-[var(--border)] rounded-2xl p-6 text-center text-xs text-[var(--muted-foreground)]">אין כרגע הצעות פתוחות מעל 3 ימים — הכל מסודר!</div>`;
+      } else {
+        followups.forEach(l => fList.appendChild(renderCard(l, true)));
+      }
+    }
+
+    function switchTab(tab) {
+      ["all", "followups", "new"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+      });
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle("tab-active", active);
+        btn.classList.toggle("tab-inactive", !active);
+      });
+    }
+
+    function clearTourHighlights() {
+      document.querySelectorAll(".tour-highlight").forEach(el => el.classList.remove("tour-highlight"));
+    }
+
+    function renderTourStep() {
+      clearTourHighlights();
+      const box = document.getElementById("tourBox");
+      if (tourIndex < 0 || tourIndex >= TOUR_STEPS.length) {
+        box.classList.add("hidden");
+        return;
+      }
+      const step = TOUR_STEPS[tourIndex];
+      switchTab(step.tab);
+      box.classList.remove("hidden");
+      document.getElementById("tourStepBadge").textContent = `שלב ${tourIndex + 1} מתוך ${TOUR_STEPS.length}`;
+      document.getElementById("tourTitle").textContent = step.title;
+      document.getElementById("tourBody").textContent = step.body;
+      document.getElementById("tourPrevBtn").disabled = tourIndex === 0;
+      document.getElementById("tourNextBtn").textContent = tourIndex === TOUR_STEPS.length - 1 ? "סיום ✓" : "הבא ←";
+
+      const target = document.getElementById(step.highlight);
+      if (target) {
+        target.classList.add("tour-highlight");
+        target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+      const lead = leads.find(l => l.id === id);
+      if (!lead) return;
+
+      if (action === "quote" || action === "followup" || action === "ready") {
+        openWaModal(lead, action);
+      } else if (action === "set-stage") {
+        lead.status = btn.dataset.stage;
+        if (lead.status === "inshop") lead.daysAgo = 0;
+        saveLeads();
+        const stageName = (STAGES.find(s => s.key === lead.status) || {}).label || "";
+        showToast(`${lead.name} עבר לשלב: ${stageName}`);
+      } else if (action === "move-inshop") {
+        lead.status = "inshop";
+        lead.daysAgo = 0;
+        saveLeads();
+        showToast(`${lead.name} סגר ועבר לטיפול במוסך!`);
+      } else if (action === "delete") {
+        leads = leads.filter(l => l.id !== id);
+        saveLeads();
+        showToast("הכרטיס הוסר");
+      }
+    });
+
+    document.querySelectorAll(".nav-tab").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+    document.getElementById("quickAddBtn").addEventListener("click", () => switchTab("new"));
+    document.getElementById("kpiFollowupCard").addEventListener("click", () => switchTab("followups"));
+    document.getElementById("kpiLoanerCard").addEventListener("click", () => {
+      switchTab("all");
+      document.getElementById("statusFilter").value = "loaner";
+      renderAll();
+      showToast("מציג רק לקוחות עם רכב חלופי");
+    });
+    document.getElementById("searchInput").addEventListener("input", renderAll);
+    document.getElementById("statusFilter").addEventListener("change", renderAll);
+
+    document.getElementById("toggleGuidesBtn").addEventListener("click", () => {
+      settings.showGuides = !settings.showGuides;
+      saveSettings();
+      renderAll();
+    });
+    document.getElementById("closeWelcomeBtn").addEventListener("click", () => {
+      document.getElementById("welcomeGuide").classList.add("hidden");
+    });
+
+    document.getElementById("startTourBtn").addEventListener("click", () => { tourIndex = 0; renderTourStep(); });
+    document.getElementById("endTourBtn").addEventListener("click", () => { tourIndex = -1; renderTourStep(); });
+    document.getElementById("tourPrevBtn").addEventListener("click", () => { if (tourIndex > 0) { tourIndex--; renderTourStep(); } });
+    document.getElementById("tourNextBtn").addEventListener("click", () => {
+      if (tourIndex < TOUR_STEPS.length - 1) { tourIndex++; renderTourStep(); }
+      else { tourIndex = -1; renderTourStep(); showToast("סיימת את הסיור! נסה ללחוץ על אחד הכפתורים הירוקים."); }
+    });
+
+    document.getElementById("photoInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      const img = document.getElementById("photoPreview");
+      if (!file) { uploadedPhotoData = ""; img.classList.add("hidden"); return; }
+      const reader = new FileReader();
+      reader.onload = () => { uploadedPhotoData = reader.result; img.src = uploadedPhotoData; img.classList.remove("hidden"); };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("newLeadForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const newLead = {
+        id: "l" + Date.now(),
+        name: fd.get("name").trim(),
+        phone: fd.get("phone").trim(),
+        car: fd.get("car").trim(),
+        plate: fd.get("plate").trim(),
+        damage: fd.get("damage").trim(),
+        price: Number(fd.get("price") || 0),
+        insurance: fd.get("insurance"),
+        status: "waiting",
+        daysAgo: 0,
+        loaner: fd.get("loaner").trim(),
+        photo: uploadedPhotoData
+      };
+      leads.unshift(newLead);
+      e.target.reset();
+      uploadedPhotoData = "";
+      document.getElementById("photoPreview").classList.add("hidden");
+      saveLeads();
+      switchTab("all");
+      openWaModal(newLead, "quote");
+    });
+
+    document.getElementById("resetDemoBtn").addEventListener("click", () => {
+      leads = DEFAULT_LEADS.map(x => ({ ...x }));
+      saveLeads();
+      showToast("נתוני ההדגמה אופסו");
+    });
+
+    document.getElementById("closeWaModal").addEventListener("click", () => document.getElementById("waModal").classList.add("hidden"));
+    document.getElementById("waModal").addEventListener("click", (e) => { if (e.target.id === "waModal") document.getElementById("waModal").classList.add("hidden"); });
+    document.getElementById("copyWaBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById("waMessageText").value);
+        showToast("ההודעה הועתקה — אפשר להדביק בוואטסאפ");
+      } catch {
+        showToast("סמן את הטקסט והעתק ידנית");
+      }
+    });
+
+    document.getElementById("openSettingsBtn").addEventListener("click", () => {
+      document.getElementById("setBizName").value = settings.name;
+      document.getElementById("setBizAddress").value = settings.address;
+      document.getElementById("setReviewLink").value = settings.reviewLink;
+      document.getElementById("settingsUnlockError").classList.add("hidden");
+      document.getElementById("settingsModal").classList.remove("hidden");
+    });
+    document.getElementById("closeSettingsModal").addEventListener("click", () => document.getElementById("settingsModal").classList.add("hidden"));
+    document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+      settings.name = document.getElementById("setBizName").value.trim() || DEFAULT_SETTINGS.name;
+      settings.address = document.getElementById("setBizAddress").value.trim() || DEFAULT_SETTINGS.address;
+      settings.reviewLink = document.getElementById("setReviewLink").value.trim() || DEFAULT_SETTINGS.reviewLink;
+      saveSettings();
+      document.getElementById("settingsModal").classList.add("hidden");
+      showToast("פרטי העסק עודכנו");
+    });
+
+    document.getElementById("settingsUnlockBtn").addEventListener("click", () => {
+      const code = document.getElementById("settingsUnlockInput").value;
+      if (isValidCode(code)) {
+        settings.unlocked = true;
+        settings.forceLocked = false;
+        saveSettings();
+        document.getElementById("settingsModal").classList.add("hidden");
+        showToast("הכלי שוחרר לשימוש חופשי לתמיד!");
+      } else {
+        document.getElementById("settingsUnlockError").classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("simulateLockBtn").addEventListener("click", () => {
+      settings.unlocked = false;
+      settings.forceLocked = true;
+      document.getElementById("settingsModal").classList.add("hidden");
+      document.getElementById("unlockError").classList.add("hidden");
+      document.getElementById("unlockCodeInput").value = "";
+      saveSettings();
+    });
+
+    document.getElementById("resetTrialBtn").addEventListener("click", () => {
+      settings.unlocked = false;
+      settings.forceLocked = false;
+      settings.trialStartedAt = Date.now();
+      document.getElementById("settingsModal").classList.add("hidden");
+      saveSettings();
+      showToast("תקופת הניסיון אופסה ל-3 ימים");
+    });
+
+    document.getElementById("submitUnlockBtn").addEventListener("click", () => {
+      const code = document.getElementById("unlockCodeInput").value;
+      if (isValidCode(code)) {
+        settings.unlocked = true;
+        settings.forceLocked = false;
+        saveSettings();
+        showToast("הכלי נפתח לשימוש חופשי לתמיד!");
+      } else {
+        document.getElementById("unlockError").classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("exitLockPreviewBtn").addEventListener("click", () => {
+      settings.forceLocked = false;
+      settings.trialStartedAt = Date.now();
+      saveSettings();
+    });
+
+    applySettings();
+    renderAll();
+  </script>
+</body>
+</html>

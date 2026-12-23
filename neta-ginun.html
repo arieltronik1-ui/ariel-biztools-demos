@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#14532d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="נטע גינון" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314532d'/%3E%3Cpath d='M16 6c-5 4-8 9-7 14 1 3 4 5 7 5s6-2 7-5c1-5-2-10-7-14zm0 5v14' stroke='%23ffffff' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <title>נטע גינון (שי אפשטיין) — הדגמה חיה למחשבון דשא סינטטי, הקמות גינה ואחזקה עונתית</title>
+  <meta name="description" content="מחשבון הצעות מחיר מהחצר לפי מחירון נטע גינון (נרקיס 130 ₪, נפוליאון 150 ₪, אוורסט 165 ₪ + תשתית והשקיה), מעקב הצעות פתוחות ואחזקות עונתיות, ותעודת אחריות 3–5 שנים + דירוג בגוגל." />
+  <meta property="og:title" content="נטע גינון — הדגמה חיה (3 ימי ניסיון)" />
+  <meta property="og:description" content="מחשבון הצעות מהחצר ב-20 שניות לפי דגמי הדשא והגינון של נטע גינון, מעקב הצעות ותזכורות עונתיות, ותעודת אחריות רשמית + דירוג בגוגל." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f2f7f4;
+      --card: #ffffff;
+      --border: #d1e3d8;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #14532d;
+      --primary-dark: #0f3f22;
+      --accent: #16a34a;
+    }
+    body {
+      direction: rtl;
+      font-family: "Heebo", Arial, Helvetica, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+    }
+    .hero-card { background: linear-gradient(135deg, #dcfce7 0%, #ffffff 68%); }
+    .explain-box { background: #f0fdf4; border: 1px solid #bbf7d0; }
+    .trial-banner { background: #fffbeb; border: 1px solid #fde68a; }
+    .tab-active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 12px rgba(20, 83, 45, 0.24); }
+    .tab-inactive { background: #fff; color: var(--foreground); border-color: var(--border); }
+    .tab-inactive:hover { border-color: var(--accent); }
+    .badge-quoted { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+    .badge-active { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+    .badge-done { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .badge-urgent { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .badge-season { background: #ecfdf5; color: #047857; border: 1px solid #6ee7b7; }
+    .wa-btn { background: #16a34a; color: #fff; transition: transform 0.12s, background-color 0.12s; }
+    .wa-btn:hover { background: #15803d; transform: translateY(-1px); }
+    .cert-btn { background: var(--primary); color: #fff; transition: transform 0.12s, background-color 0.12s; }
+    .cert-btn:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .card-elevated { transition: transform 0.15s, box-shadow 0.15s; }
+    .card-elevated:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07); }
+    .modal-backdrop { background: rgba(15, 23, 42, 0.64); backdrop-filter: blur(3px); }
+    .cert-frame { border: 2px solid #14532d; background: linear-gradient(180deg, #dcfce7 0%, #ffffff 28%); }
+    @media print {
+      body * { visibility: hidden !important; }
+      #warrantyPrintable, #warrantyPrintable * { visibility: visible !important; }
+      #warrantyPrintable {
+        position: fixed !important; inset: 0 !important; width: 100% !important;
+        margin: 0 !important; padding: 24px !important; background: #fff !important;
+        border: 2px solid #14532d !important; box-shadow: none !important; border-radius: 0 !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="antialiased m-0 p-0">
+  <div id="appShell" class="max-w-4xl mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+    <!-- Trial Banner -->
+    <div id="trialBanner" class="trial-banner rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#d97706] text-white font-bold shrink-0">3</span>
+        <span class="font-semibold text-[#92400e]">הדגמה חיה מותאמת אישית עבור <strong>נטע גינון</strong> — לניסיון מלא ל-3 ימים ללא התחייבות</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="openSettings()" class="px-2.5 py-1 rounded-lg bg-white border border-[#fcd34d] text-[#92400e] font-bold hover:bg-[#fef3c7]">⚙️ התאמה אישית</button>
+        <a href="mailto:arielbiztools@gmail.com?subject=%D7%A9%D7%97%D7%A8%D7%95%D7%A8%20%D7%94%D7%9B%D7%9C%D7%99%20%E2%80%94%20%D7%A0%D7%98%D7%A2%20%D7%92%D7%99%D7%A0%D7%95%D7%9F" class="px-2.5 py-1 rounded-lg bg-[#14532d] text-white font-bold hover:bg-[#0f3f22]">לשחרור קבוע ללא מנוי</a>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="hero-card rounded-2xl border border-[var(--border)] p-4 sm:p-5 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-[#14532d] text-white flex items-center justify-center text-2xl shadow-sm shrink-0">🌿</div>
+          <div>
+            <h1 id="bizTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#14532d]">נטע גינון — שי אפשטיין</h1>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] font-medium">
+              תכנון, הקמת גינות, דשא סינטטי ואחזקה שוטפת מאז 1999 • צור יצחק, השרון והמרכז • <span class="whitespace-nowrap inline-block font-bold text-[#14532d]">052-834-8796</span>
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="px-3 py-1.5 rounded-full bg-[#dcfce7] text-[#15803d] font-bold border border-[#86efac]">🛡️ אחריות 3–5 שנים לדשא</span>
+          <span class="px-3 py-1.5 rounded-full bg-[#fef9c3] text-[#854d0e] font-bold border border-[#fde047]">⭐ 4.9 (82 ביקורות)</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Value Explainer -->
+    <section class="explain-box rounded-2xl p-4">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <h2 class="text-sm sm:text-base font-extrabold text-[#14532d]">מה בדיוק הכלי הזה פותר לשי ולצוות ביומיום?</h2>
+        <button id="toggleExplainBtn" onclick="toggleExplain()" class="text-xs font-bold text-[#15803d] hover:underline">הסתר</button>
+      </div>
+      <div id="explainBody">
+        <p class="text-xs sm:text-sm text-[#334155] mb-3">
+          הכלי יושב רק אצלך בטלפון או במחשב (הלקוח לא מוריד כלום) ועובד <strong>לצד</strong> הוואטסאפ והאתר הקיימים:
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs sm:text-sm">
+          <div class="bg-white rounded-xl p-3 border border-[#bbf7d0]">
+            <div class="font-extrabold text-[#14532d] mb-1">1. הצעת מחיר מהחצר ב-20 שניות</div>
+            <div class="text-[#475569]">בוחר דגם דשא לפי המחירון שלכם (נרקיס 130 ₪, נפוליאון 150 ₪, אוורסט 165 ₪) + מ״ר + הכנת קרקע, השקיה או דק — ויוצאת הצעה מסודרת לוואטסאפ מהשטח.</div>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-[#bbf7d0]">
+            <div class="font-extrabold text-[#14532d] mb-1">2. מעקב הצעות + אחזקות עונתיות</div>
+            <div class="text-[#475569]">הצעות הקמה של 15,000–40,000 ₪ שלא ענו 3+ ימים קופצות למעלה — וכל גינה שנמסרה נשמרת לתזכורת דישון/גיזום חורף-אביב והמרה לאחזקה חודשית (300–600 ₪/ביקור).</div>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-[#bbf7d0]">
+            <div class="font-extrabold text-[#14532d] mb-1">3. תעודת אחריות + הנחיות טיפול + גוגל</div>
+            <div class="text-[#475569]">במסירת הגינה מופקת בלחיצה תעודת אחריות 3–5 שנים (עם פרטי השומשום והפלריג) + הודעת וואטסאפ עם הוראות תחזוקה ולינק ישיר לביקורת בגוגל.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPIs -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+      <div class="bg-white rounded-2xl border border-[var(--border)] p-3.5 text-center shadow-sm">
+        <div id="kpiQuoted" class="text-2xl font-extrabold text-[#0284c7]">0</div>
+        <div class="text-xs font-bold text-[var(--muted-foreground)] mt-0.5">הצעות ממתינות</div>
+      </div>
+      <div class="bg-white rounded-2xl border border-[var(--border)] p-3.5 text-center shadow-sm">
+        <div id="kpiUrgent" class="text-2xl font-extrabold text-[#dc2626]">0</div>
+        <div class="text-xs font-bold text-[var(--muted-foreground)] mt-0.5">לחזור היום (3+ ימים)</div>
+      </div>
+      <div class="bg-white rounded-2xl border border-[var(--border)] p-3.5 text-center shadow-sm">
+        <div id="kpiActive" class="text-2xl font-extrabold text-[#b45309]">0</div>
+        <div class="text-xs font-bold text-[var(--muted-foreground)] mt-0.5">גינות בביצוע</div>
+      </div>
+      <div class="bg-white rounded-2xl border border-[var(--border)] p-3.5 text-center shadow-sm">
+        <div id="kpiSeason" class="text-2xl font-extrabold text-[#16a34a]">0</div>
+        <div class="text-xs font-bold text-[var(--muted-foreground)] mt-0.5">אחזקה עונתית</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="grid grid-cols-3 gap-2">
+      <button id="tabCalc" onclick="switchTab('calc')" class="tab-active rounded-xl border py-2.5 px-3 text-xs sm:text-sm font-extrabold">🧮 מחשבון חצר והצעות</button>
+      <button id="tabJobs" onclick="switchTab('jobs')" class="tab-inactive rounded-xl border py-2.5 px-3 text-xs sm:text-sm font-extrabold">📋 מעקב הצעות וביצוע</button>
+      <button id="tabSeason" onclick="switchTab('season')" class="tab-inactive rounded-xl border py-2.5 px-3 text-xs sm:text-sm font-extrabold">🌱 אחזקה עונתית ואחריות</button>
+    </div>
+
+    <!-- TAB 1: YARD QUOTE CALCULATOR -->
+    <section id="panelCalc" class="bg-white rounded-2xl border border-[var(--border)] p-4 sm:p-5 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-[#14532d]">מחשבון דשא סינטטי והקמת גינה (מחירון נטע גינון)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">מחירי הדשא הסינטטי כוללים התקנה מלאה (שומשום 4–6 ס״מ + יריעת פלריג + הידוק) ומע״מ.</p>
+        </div>
+        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#dcfce7] text-[#15803d]">פשוט ירוק / אוצר הטבע</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <label class="block text-xs font-bold text-[#334155]">שם הלקוח / מוסד *
+          <input id="qName" type="text" placeholder="למשל: משפחת כהן / ועד בית" class="mt-1 w-full rounded-xl border border-[var(--border)] px-3 py-2 text-sm focus:outline-none focus:border-[#16a34a]" />
+        </label>
+        <label class="block text-xs font-bold text-[#334155]">טלפון לוואטסאפ *
+          <input id="qPhone" type="tel" dir="ltr" placeholder="050-1234567" class="mt-1 w-full rounded-xl border border-[var(--border)] px-3 py-2 text-sm text-right focus:outline-none focus:border-[#16a34a]" />
+        </label>
+        <label class="block text-xs font-bold text-[#334155]">עיר / יישוב בשרון-מרכז
+          <input id="qCity" type="text" placeholder="הוד השרון / רעננה / כפר סבא" class="mt-1 w-full rounded-xl border border-[var(--border)] px-3 py-2 text-sm focus:outline-none focus:border-[#16a34a]" />
+        </label>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <label class="block text-xs font-bold text-[#334155] sm:col-span-2">דגם דשא סינטטי / סוג פרויקט (מחיר כולל מע״מ)
+          <select id="qModel" onchange="recalcQuote()" class="mt-1 w-full rounded-xl border border-[var(--border)] px-3 py-2 text-sm bg-white focus:outline-none focus:border-[#16a34a]">
+            <option value="napoleon" data-price="150" data-warranty="5 שנים" data-label="דשא סינטטי נפוליאון (42 מ״מ, אנטי-UV, הכי נמכר — כולל התקנה ומע״מ)">★ נפוליאון 42 מ״מ (5 שנות אחריות) — 150 ₪/מ״ר</option>
+            <option value="narkis" data-price="130" data-warranty="3 שנים" data-label="דשא סינטטי נרקיס (40 מ״מ, 16,800 תפרים — כולל התקנה ומע״מ)">נרקיס 40 מ״מ (3 שנות אחריות) — 130 ₪/מ״ר</option>
+            <option value="lotus" data-price="150" data-warranty="3 שנים" data-label="דשא סינטטי לוטוס (40 מ״מ, 19,425 תפרים — כולל התקנה ומע״מ)">לוטוס 40 מ״מ (3 שנות אחריות) — 150 ₪/מ״ר</option>
+            <option value="tzabar" data-price="150" data-warranty="5 שנים" data-label="דשא סינטטי צבר (45 מ״מ, 19,425 תפרים — כולל התקנה ומע״מ)">צבר 45 מ״מ (5 שנות אחריות) — 150 ₪/מ״ר</option>
+            <option value="tzabar_plus" data-price="160" data-warranty="5 שנים" data-label="דשא סינטטי צבר פלוס (48 מ״מ, 25,200 תפרים — כולל התקנה ומע״מ)">צבר פלוס 48 מ״מ (5 שנות אחריות) — 160 ₪/מ״ר</option>
+            <option value="everest" data-price="165" data-warranty="5 שנים" data-label="דשא סינטטי אוורסט יוקרתי (48 מ״מ, 21,000 סיבים — כולל התקנה ומע״מ)">אוורסט יוקרתי 48 מ״מ (5 שנות אחריות) — 165 ₪/מ״ר</option>
+            <option value="full_garden" data-price="360" data-warranty="אחריות קליטה והתקנה" data-label="הקמת גינה מלאה כולל תכנון, צמחייה, השקיה וחיפוי">הקמת גינה מלאה (ממוצע 50–100 מ״ר) — 360 ₪/מ״ר</option>
+          </select>
+        </label>
+        <label class="block text-xs font-bold text-[#334155]">שטח במ״ר
+          <input id="qSqm" type="number" min="5" max="1000" value="45" oninput="recalcQuote()" class="mt-1 w-full rounded-xl border border-[var(--border)] px-3 py-2 text-sm focus:outline-none focus:border-[#16a34a]" />
+        </label>
+      </div>
+
+      <div class="bg-[#f8fafc] rounded-xl border border-[var(--border)] p-3 space-y-2">
+        <div class="text-xs font-extrabold text-[#14532d]">תוספות עבודה בשטח (להצעה שקופה ומדויקת):</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-semibold text-[#334155]">
+          <label class="flex items-center gap-2 cursor-pointer"><input id="exClear" type="checkbox" onchange="recalcQuote()" class="rounded" /> פינוי דשא קיים, עשבייה ויישור בורות (+1,400 ₪)</label>
+          <label class="flex items-center gap-2 cursor-pointer"><input id="exIrrigation" type="checkbox" onchange="recalcQuote()" class="rounded" /> התקנת מערכת השקיה אוטומטית + מחשב (+2,400 ₪)</label>
+          <label class="flex items-center gap-2 cursor-pointer"><input id="exPebbles" type="checkbox" onchange="recalcQuote()" class="rounded" /> חלוקי נחל / טוף + אבני מדרך (+1,800 ₪)</label>
+          <label class="flex items-center gap-2 cursor-pointer"><input id="exLighting" type="checkbox" onchange="recalcQuote()" class="rounded" /> תאורת גן לד מוגנת מים (+2,200 ₪)</label>
+          <label class="flex items-center gap-2 cursor-pointer"><input id="exCrane" type="checkbox" onchange="recalcQuote()" class="rounded" /> הובלה מיוחדת / מנוף למרפסת גג (+1,200 ₪)</label>
+          <label class="flex items-center gap-2 cursor-pointer"><input id="exMaint" type="checkbox" onchange="recalcQuote()" class="rounded" /> הוסף הצעת אחזקה דו-שבועית (450 ₪/ביקור)</label>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-[#14532d] text-white p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="text-xs text-[#bbf7d0] font-bold">סה״כ אומדן כולל התקנה, מצע שומשום, פלריג ומע״מ:</div>
+          <div id="qSummaryLine" class="text-xs text-emerald-100 mt-0.5">45 מ״ר × נפוליאון</div>
+        </div>
+        <div class="text-left">
+          <div id="qTotalDisplay" class="text-2xl font-extrabold">6,750 ₪</div>
+          <div id="qWarrantySub" class="text-[11px] text-[#bbf7d0]">כולל מע״מ • אחריות 5 שנים</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button onclick="saveQuote(true)" class="wa-btn flex-1 min-w-[210px] rounded-xl py-3 px-4 text-sm font-extrabold">💬 שמור והפק הצעה לוואטסאפ</button>
+        <button onclick="saveQuote(false)" class="cert-btn rounded-xl py-3 px-4 text-sm font-extrabold">💾 שמור למעקב בלבד</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: ACTIVE QUOTES & JOBS -->
+    <section id="panelJobs" class="hidden space-y-4">
+      <div id="urgentBox" class="hidden bg-[#fef2f2] border border-[#fecaca] rounded-2xl p-4 space-y-2.5">
+        <h3 class="text-sm sm:text-base font-extrabold text-[#b91c1c]">🔥 הצעות פתוחות מעל 3 ימים (לחזור היום)</h3>
+        <div id="urgentList" class="space-y-2.5"></div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-[var(--border)] p-4 space-y-3 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-extrabold text-[#14532d]">כל הפניות והפרויקטים הפעילים</h3>
+          <input id="searchJobs" type="search" oninput="renderAll()" placeholder="חפש לקוח, עיר או דגם דשא..." class="rounded-xl border border-[var(--border)] px-3 py-1.5 text-xs sm:text-sm w-full sm:w-56 focus:outline-none focus:border-[#16a34a]" />
+        </div>
+        <div id="jobsList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SEASONAL MAINTENANCE & WARRANTIES -->
+    <section id="panelSeason" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-[var(--border)] p-4 space-y-3 shadow-sm">
+        <h3 class="text-base font-extrabold text-[#14532d]">🌱 לקוחות עבר ואחזקה עונתית (הכנסה חוזרת)</h3>
+        <p class="text-xs text-[var(--muted-foreground)]">לחיצה אחת שולחת ללקוחות מהקמות קודמות תזכורת לטיפול עונתי (גיזום חורף, דישון והכנת השקיה לאביב, או ריענון דשא סינטטי) — ומייצרת ביקורים של 300–600 ₪ בקלות.</p>
+        <div id="seasonList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-[var(--muted-foreground)] py-3">
+      הדגמה חיה מותאמת אישית ל<strong>נטע גינון (שי אפשטיין)</strong> • נחל ערוגות 14, צור יצחק • 052-834-8796
+    </footer>
+  </div>
+
+  <!-- WHATSAPP MODAL -->
+  <div id="waModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-[#14532d]">הודעת וואטסאפ מוכנה לשליחה</h3>
+        <button onclick="closeModal('waModal')" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+      <textarea id="waText" rows="9" class="w-full rounded-xl border border-[var(--border)] p-3 text-sm leading-relaxed focus:outline-none focus:border-[#16a34a]"></textarea>
+      <div class="flex flex-wrap gap-2">
+        <a id="waOpenLink" href="#" target="_blank" rel="noopener noreferrer" class="wa-btn flex-1 text-center rounded-xl py-2.5 px-4 text-sm font-extrabold">💬 פתח בוואטסאפ לשליחה</a>
+        <button onclick="copyWa()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-800 text-sm font-bold hover:bg-slate-200">📋 העתק</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WARRANTY CERTIFICATE MODAL -->
+  <div id="certModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-4 sm:p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between no-print">
+        <h3 class="text-base font-extrabold text-[#14532d]">תעודת מסירה ואחריות רשמית (להורדה / PDF)</h3>
+        <button onclick="closeModal('certModal')" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+      <div id="warrantyPrintable" class="cert-frame rounded-2xl p-5 space-y-4">
+        <div class="flex items-start justify-between border-b border-[#bbf7d0] pb-3">
+          <div>
+            <div class="text-lg font-extrabold text-[#14532d]">נטע גינון — שי אפשטיין</div>
+            <div class="text-xs text-[#475569]">תכנון, הקמת גינות, דשא סינטטי ואחזקה • מאז 1999</div>
+            <div class="text-xs text-[#475569]">נחל ערוגות 14, צור יצחק • <span class="whitespace-nowrap inline-block font-bold">052-834-8796</span></div>
+          </div>
+          <div id="certBadge" class="px-3 py-1 rounded-xl bg-[#14532d] text-white text-xs font-extrabold">🛡️ אחריות 5 שנים</div>
+        </div>
+        <div class="text-center">
+          <div class="text-lg font-extrabold text-[#0f172a]">תעודת מסירת פרויקט ואחריות בכתב</div>
+          <div id="certNum" class="text-xs text-[#64748b] mt-0.5">מס׳ תעודה: NG-2026-201</div>
+        </div>
+        <div id="certDetails" class="grid grid-cols-2 gap-2.5 text-xs sm:text-sm bg-[#f8fafc] rounded-xl p-3.5 border border-[#e2e8f0]"></div>
+        <div class="text-xs text-[#334155] leading-relaxed bg-[#f0fdf4] rounded-xl p-3 border border-[#bbf7d0]">
+          <strong>מפרט ביצוע ואחריות:</strong> העבודה בוצעה לפי התקן הישראלי — ניקוי ויישור קרקע, מצע חצץ שומשום מהודק (4–6 ס״מ), יריעת פלריג נגד עשבייה, הדבקה וקיבוע מקצועי. הדשא הסינטטי מוגן UV ומכוסה באחריות לפי הדגם שנבחר. מומלץ להבריש את הסיבים אחת לחצי שנה לשמירה על מראה רענן.
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-[#e2e8f0] text-xs text-[#475569]">
+          <div>חתימת המבצע: <strong class="text-[#14532d]">שי אפשטיין — נטע גינון</strong></div>
+          <div id="certDate"></div>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2 no-print">
+        <button onclick="window.print()" class="cert-btn flex-1 rounded-xl py-2.5 px-4 text-sm font-extrabold">🖨️ הדפס / שמור כ-PDF</button>
+        <button id="certSendWaBtn" class="wa-btn flex-1 rounded-xl py-2.5 px-4 text-sm font-extrabold">💬 שלח הודעת מסירה + דירוג בגוגל</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-[#14532d]">הגדרות העסק</h3>
+        <button onclick="closeModal('settingsModal')" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+      <label class="block text-xs font-bold text-[#334155]">שם העסק
+        <input id="setBizName" type="text" class="mt-1 w-full rounded-xl border border-[var(--border)] px-3 py-2 text-sm" />
+      </label>
+      <label class="block text-xs font-bold text-[#334155]">טלפון העסק
+        <input id="setBizPhone" type="tel" dir="ltr" class="mt-1 w-full rounded-xl border border-[var(--border)] px-3 py-2 text-sm text-right" />
+      </label>
+      <label class="block text-xs font-bold text-[#334155]">קישור לדירוג בגוגל
+        <input id="setReviewLink" type="url" dir="ltr" class="mt-1 w-full rounded-xl border border-[var(--border)] px-3 py-2 text-sm" />
+      </label>
+      <div class="flex gap-2 pt-1">
+        <button onclick="saveSettings()" class="cert-btn flex-1 rounded-xl py-2.5 text-sm font-extrabold">💾 שמור</button>
+        <button onclick="resetDemo()" class="px-3 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">איפוס נתוני הדגמה</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORE_KEY = 'neta_ginun_demo_v1';
+    const DEFAULT_SETTINGS = {
+      name: 'נטע גינון — שי אפשטיין',
+      phone: '052-834-8796',
+      reviewLink: 'https://www.google.com/search?q=%D7%A0%D7%98%D7%A2+%D7%92%D7%99%D7%A0%D7%95%D7%9F+%D7%A6%D7%95%D7%A8+%D7%99%D7%A6%D7%97%D7%A7+%D7%91%D7%99%D7%A7%D7%95%D7%A8%D7%95%D7%AA'
+    };
+
+    const INITIAL_JOBS = [
+      {
+        id: 201,
+        name: 'משפחת גלבוע',
+        phone: '054-6128830',
+        city: 'הוד השרון — בית פרטי',
+        details: '65 מ״ר דשא סינטטי נפוליאון (42 מ״מ) + פינוי דשא טבעי ויישור + חלוקי נחל ואבני מדרך',
+        total: 12950,
+        warranty: '5 שנים',
+        status: 'quoted',
+        daysOpen: 4,
+        notes: 'נשלחה הצעה מפורטת כולל פלריג ומצע שומשום — מתלבטים בין נפוליאון לצבר פלוס.'
+      },
+      {
+        id: 202,
+        name: 'ועד הבית — אחוזה 112',
+        phone: '052-9013412',
+        city: 'רעננה — בניין משותף',
+        details: 'הקמת גינה חסכונית במים 80 מ״ר + מערכת השקיה אוטומטית + תאורת גן לד',
+        total: 33400,
+        warranty: 'אחריות קליטה והתקנה',
+        status: 'quoted',
+        daysOpen: 5,
+        notes: 'ממתינים לאישור ישיבת ועד — לחזור היום לסגור תאריך תחילת עבודה.'
+      },
+      {
+        id: 203,
+        name: 'אורית ודן שמיר',
+        phone: '050-7741905',
+        city: 'תל מונד — חצר אחורית',
+        details: '50 מ״ר דשא סינטטי אוורסט יוקרתי (48 מ״מ) + מערכת השקיה לערוגות',
+        total: 10650,
+        warranty: '5 שנים',
+        status: 'active',
+        daysOpen: 1,
+        notes: 'צוות של 3 עובדים מתחיל מחר ב-07:30. שומשום ופלריג כבר מוזמנים.'
+      },
+      {
+        id: 204,
+        name: 'שלמה אייזנבך',
+        phone: '054-3091145',
+        city: 'כפר סבא — גינה 100 מ״ר',
+        details: 'דשא סינטטי נפוליאון + חלוקי נחל וטוף + צמחייה היקפית',
+        total: 18500,
+        warranty: '5 שנים',
+        status: 'done',
+        daysOpen: 0,
+        doneDate: '12/06/2025',
+        nextSeason: 'טיפול חורף-אביב: ניכוש עשבייה, גיזום עצים ובדיקת מחשב השקיה',
+        notes: 'לקוח מרוצה מאוד — מתאים להצעת ביקור ריענון עונתי (450 ₪).'
+      },
+      {
+        id: 205,
+        name: 'יעל שנער',
+        phone: '052-5182290',
+        city: 'הרצליה — גינה פרטית',
+        details: 'החלפת דשא טבעי בסינטטי + טיפול עונתי וצמחייה',
+        total: 11200,
+        warranty: '5 שנים',
+        status: 'done',
+        daysOpen: 0,
+        doneDate: '28/08/2025',
+        nextSeason: 'טיפול אביב: דישון, הברשת דשא סינטטי ושתילת פרחים עונתיים',
+        notes: 'התעניינה גם באחזקה שוטפת פעם בחודש.'
+      }
+    ];
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORE_KEY));
+        if (raw && Array.isArray(raw.jobs)) return raw;
+      } catch {}
+      return { settings: { ...DEFAULT_SETTINGS }, jobs: JSON.parse(JSON.stringify(INITIAL_JOBS)) };
+    }
+    function saveState() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+    function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+    function waPhone(p) {
+      const d = String(p || '').replace(/\D/g, '');
+      return d.startsWith('972') ? d : d.startsWith('0') ? '972' + d.slice(1) : d;
+    }
+
+    function toggleExplain() {
+      const body = document.getElementById('explainBody');
+      const btn = document.getElementById('toggleExplainBtn');
+      body.classList.toggle('hidden');
+      btn.textContent = body.classList.contains('hidden') ? 'הצג' : 'הסתר';
+    }
+
+    function switchTab(t) {
+      ['calc', 'jobs', 'season'].forEach(k => {
+        document.getElementById('panel' + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle('hidden', k !== t);
+        const btn = document.getElementById('tab' + k.charAt(0).toUpperCase() + k.slice(1));
+        btn.classList.toggle('tab-active', k === t);
+        btn.classList.toggle('tab-inactive', k !== t);
+      });
+    }
+
+    function calcQuoteData() {
+      const sel = document.getElementById('qModel');
+      const opt = sel.options[sel.selectedIndex];
+      const unitPrice = Number(opt.dataset.price) || 150;
+      const warranty = opt.dataset.warranty || '5 שנים';
+      const sqm = Math.max(5, Number(document.getElementById('qSqm').value) || 45);
+      let total = unitPrice * sqm;
+      const items = [`${sqm} מ״ר × ${opt.dataset.label} (${total.toLocaleString('he-IL')} ₪)`];
+      const extras = [
+        ['exClear', 1400, 'פינוי דשא קיים, ניכוש עשבייה ויישור בורות'],
+        ['exIrrigation', 2400, 'התקנת מערכת השקיה אוטומטית + מחשב השקיה'],
+        ['exPebbles', 1800, 'חלוקי נחל / טוף + אבני מדרך'],
+        ['exLighting', 2200, 'תאורת גן לד מוגנת מים'],
+        ['exCrane', 1200, 'הובלה מיוחדת / מנוף למרפסת גג']
+      ];
+      for (const [id, cost, lbl] of extras) {
+        if (document.getElementById(id).checked) {
+          total += cost;
+          items.push(`${lbl} (${cost.toLocaleString('he-IL')} ₪)`);
+        }
+      }
+      const includeMaint = document.getElementById('exMaint').checked;
+      return { total, warranty, sqm, items, includeMaint };
+    }
+
+    function recalcQuote() {
+      const q = calcQuoteData();
+      document.getElementById('qTotalDisplay').textContent = q.total.toLocaleString('he-IL') + ' ₪';
+      document.getElementById('qWarrantySub').textContent = `כולל התקנה ומע״מ • אחריות: ${q.warranty}${q.includeMaint ? ' + אופציית אחזקה (450 ₪/ביקור)' : ''}`;
+      document.getElementById('qSummaryLine').textContent = q.items.join(' • ');
+    }
+
+    function saveQuote(openWa) {
+      const name = document.getElementById('qName').value.trim();
+      const phone = document.getElementById('qPhone').value.trim();
+      if (!name) { alert('נא להזין שם לקוח'); return; }
+      const city = document.getElementById('qCity').value.trim() || 'השרון והמרכז';
+      const q = calcQuoteData();
+      const job = {
+        id: Date.now(),
+        name,
+        phone,
+        city,
+        details: q.items.join(' + '),
+        total: q.total,
+        warranty: q.warranty,
+        status: 'quoted',
+        daysOpen: 0,
+        notes: 'הופקה הצעת מחיר מהחצר לפי מחירון נטע גינון.'
+      };
+      state.jobs.unshift(job);
+      saveState();
+      renderAll();
+      if (openWa) {
+        const msg = [
+          `שלום ${name}, כאן שי מ${state.settings.name} 🌿`,
+          `בהמשך לביקור / שיחתנו, מצרף הצעת מחיר מסודרת עבור הגינה שלכם (${city}):`,
+          '',
+          ...q.items.map(i => `• ${i}`),
+          '',
+          `סה״כ לפרויקט: ${q.total.toLocaleString('he-IL')} ₪ (כולל חומרים, מצע שומשום, יריעת פלריג, עבודה ומע״מ).`,
+          `אחריות: ${q.warranty} בכתב.`,
+          q.includeMaint ? `• אופציה לאחזקה שוטפת לאחר המסירה: 450 ₪ לביקור (גיזום, דישון ובדיקת השקיה).` : '',
+          '',
+          `לתיאום תחילת עבודה או לכל שאלה — אני זמין כאן או ישירות ב-${state.settings.phone}.`
+        ].filter(Boolean).join('\n');
+        openWaModal(phone, msg);
+      } else {
+        switchTab('jobs');
+      }
+    }
+
+    function openWaModal(phone, text) {
+      document.getElementById('waText').value = text;
+      const link = document.getElementById('waOpenLink');
+      const updateHref = () => {
+        const num = waPhone(phone);
+        link.href = num ? `https://wa.me/${num}?text=${encodeURIComponent(document.getElementById('waText').value)}` : `https://wa.me/?text=${encodeURIComponent(document.getElementById('waText').value)}`;
+      };
+      document.getElementById('waText').oninput = updateHref;
+      updateHref();
+      document.getElementById('waModal').classList.remove('hidden');
+    }
+
+    function copyWa() {
+      navigator.clipboard?.writeText(document.getElementById('waText').value);
+      alert('הטקסט הועתק!');
+    }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function setJobStatus(id, st) {
+      const j = state.jobs.find(x => x.id === id);
+      if (!j) return;
+      j.status = st;
+      if (st === 'done') {
+        j.daysOpen = 0;
+        j.doneDate = new Date().toLocaleDateString('he-IL');
+        j.nextSeason = 'טיפול עונתי הבא — גיזום, דישון ובדיקת מערכת השקיה';
+      }
+      saveState();
+      renderAll();
+    }
+
+    function sendFollowup(id) {
+      const j = state.jobs.find(x => x.id === id);
+      if (!j) return;
+      const msg = `היי ${j.name}, כאן שי מ${state.settings.name} 🌿\nבודק בעדינות אם הספקתם לעבור על ההצעה ששלחתי לגינה שלכם ב${j.city} (${j.total.toLocaleString('he-IL')} ₪ כולל הכל ומע״מ, עם אחריות ${j.warranty}).\nאם תרצו שנעבור על סוג הדשא או שנשריין לכם ימי עבודה בשבוע הקרוב — אני זמין כאן או ב-${state.settings.phone}.`;
+      openWaModal(j.phone, msg);
+    }
+
+    function sendSeasonReminder(id) {
+      const j = state.jobs.find(x => x.id === id);
+      if (!j) return;
+      const msg = `היי ${j.name}, כאן שי מ${state.settings.name} 🌱\nמזכיר לך לקראת חילופי העונה — זה בדיוק הזמן לבדיקת מערכת ההשקיה, ניכוש עשבייה, גיזום וריענון הגינה ב${j.city} כדי שהיא תישאר ירוקה ומטופחת.\nתרצו שאשריין לכם ביקור צוות השבוע? זמין כאן או ב-${state.settings.phone}.`;
+      openWaModal(j.phone, msg);
+    }
+
+    function openCert(id) {
+      const j = state.jobs.find(x => x.id === id);
+      if (!j) return;
+      const today = j.doneDate || new Date().toLocaleDateString('he-IL');
+      document.getElementById('certBadge').textContent = `🛡️ אחריות ${j.warranty}`;
+      document.getElementById('certNum').textContent = `מס׳ תעודה: NG-${String(j.id).slice(-4)}`;
+      document.getElementById('certDate').textContent = `תאריך מסירה: ${today}`;
+      document.getElementById('certDetails').innerHTML = `
+        <div><span class="text-[#64748b]">שם הלקוח:</span> <strong>${esc(j.name)}</strong></div>
+        <div><span class="text-[#64748b]">טלפון:</span> <strong dir="ltr">${esc(j.phone || '—')}</strong></div>
+        <div><span class="text-[#64748b]">מיקום הגינה:</span> <strong>${esc(j.city)}</strong></div>
+        <div><span class="text-[#64748b]">תקופת אחריות:</span> <strong class="text-[#15803d]">${esc(j.warranty)} מיום ${today}</strong></div>
+        <div class="col-span-2"><span class="text-[#64748b]">פירוט העבודה שבוצעה:</span> <strong>${esc(j.details)}</strong></div>
+      `;
+      document.getElementById('certSendWaBtn').onclick = () => {
+        closeModal('certModal');
+        const msg = `היי ${j.name}, תתחדשו על הגינה! 🌿\nהפרויקט הושלם ואתם מכוסים בתעודת אחריות רשמית (${j.warranty}).\nאם נהניתם מהעבודה ומהצוות — נשמח ממש לדירוג קצר בגוגל שלוקח 15 שניות ועוזר לנו המון:\n${state.settings.reviewLink}\nלכל שאלה על השקיה או תחזוקה אני תמיד כאן ב-${state.settings.phone} — שי.`;
+        openWaModal(j.phone, msg);
+      };
+      document.getElementById('certModal').classList.remove('hidden');
+    }
+
+    function jobCard(j, seasonMode = false) {
+      const stMap = {
+        quoted: ['הצעה נשלחה', 'badge-quoted'],
+        active: ['גינה בביצוע', 'badge-active'],
+        done: ['נמסרה • באחריות', 'badge-done']
+      };
+      const [lbl, cls] = stMap[j.status] || stMap.quoted;
+      return `
+        <div class="card-elevated rounded-2xl border border-[var(--border)] bg-white p-3.5 space-y-2.5">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="font-extrabold text-sm sm:text-base text-[#0f172a]">${esc(j.name)}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${esc(j.city)} • <span dir="ltr">${esc(j.phone)}</span></div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              ${j.status === 'quoted' && j.daysOpen >= 3 ? `<span class="badge-urgent text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">🔥 ${j.daysOpen} ימים בלי תשובה</span>` : ''}
+              <span class="${cls} text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">${lbl}</span>
+            </div>
+          </div>
+          <div class="text-xs sm:text-sm text-[#334155] bg-[#f8fafc] rounded-xl p-2.5 border border-[#e2e8f0]">
+            <div><strong>פרויקט:</strong> ${esc(j.details)}</div>
+            <div class="mt-1"><strong>סכום כולל מע״מ:</strong> ${j.total.toLocaleString('he-IL')} ₪ • <strong>אחריות:</strong> ${esc(j.warranty)}</div>
+            ${j.notes ? `<div class="mt-1 text-xs text-[#64748b]">${esc(j.notes)}</div>` : ''}
+            ${j.nextSeason ? `<div class="mt-1.5 inline-block badge-season text-[11px] font-bold px-2.5 py-0.5 rounded-full">🗓️ ${esc(j.nextSeason)}</div>` : ''}
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${seasonMode
+              ? `<button onclick="sendSeasonReminder(${j.id})" class="wa-btn rounded-xl px-3 py-2 text-xs font-extrabold">🌱 שלח תזכורת טיפול עונתי</button>
+                 <button onclick="openCert(${j.id})" class="cert-btn rounded-xl px-3 py-2 text-xs font-extrabold">🛡️ תעודת אחריות</button>`
+              : `${j.status === 'quoted' ? `<button onclick="sendFollowup(${j.id})" class="wa-btn rounded-xl px-3 py-2 text-xs font-extrabold">💬 שלח חזרה בוואטסאפ</button>` : ''}
+                 ${j.status === 'quoted' ? `<button onclick="setJobStatus(${j.id},'active')" class="px-3 py-2 rounded-xl bg-[#fef3c7] text-[#b45309] text-xs font-extrabold">✅ אושר לביצוע</button>` : ''}
+                 ${j.status === 'active' ? `<button onclick="setJobStatus(${j.id},'done')" class="px-3 py-2 rounded-xl bg-[#dcfce7] text-[#15803d] text-xs font-extrabold">🎉 סיים ומסור גינה</button>` : ''}
+                 <button onclick="openCert(${j.id})" class="cert-btn rounded-xl px-3 py-2 text-xs font-extrabold">🛡️ תעודת אחריות + דירוג</button>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      document.getElementById('bizTitle').textContent = state.settings.name;
+      const quoted = state.jobs.filter(j => j.status === 'quoted');
+      const urgent = quoted.filter(j => j.daysOpen >= 3);
+      const active = state.jobs.filter(j => j.status === 'active');
+      const done = state.jobs.filter(j => j.status === 'done');
+
+      document.getElementById('kpiQuoted').textContent = quoted.length;
+      document.getElementById('kpiUrgent').textContent = urgent.length;
+      document.getElementById('kpiActive').textContent = active.length;
+      document.getElementById('kpiSeason').textContent = done.length;
+
+      const uBox = document.getElementById('urgentBox');
+      if (urgent.length) {
+        uBox.classList.remove('hidden');
+        document.getElementById('urgentList').innerHTML = urgent.map(j => jobCard(j)).join('');
+      } else {
+        uBox.classList.add('hidden');
+      }
+
+      const q = (document.getElementById('searchJobs').value || '').trim().toLowerCase();
+      const filtered = state.jobs.filter(j => !q || [j.name, j.city, j.details, j.phone].join(' ').toLowerCase().includes(q));
+      document.getElementById('jobsList').innerHTML = filtered.map(j => jobCard(j)).join('') || '<div class="text-center text-xs text-slate-400 py-6">אין תוצאות תואמות.</div>';
+      document.getElementById('seasonList').innerHTML = done.map(j => jobCard(j, true)).join('') || '<div class="text-center text-xs text-slate-400 py-6">גינות שיימסרו יופיעו כאן אוטומטית לתזכורות אחזקה עונתית.</div>';
+    }
+
+    function openSettings() {
+      document.getElementById('setBizName').value = state.settings.name;
+      document.getElementById('setBizPhone').value = state.settings.phone;
+      document.getElementById('setReviewLink').value = state.settings.reviewLink;
+      document.getElementById('settingsModal').classList.remove('hidden');
+    }
+    function saveSettings() {
+      state.settings.name = document.getElementById('setBizName').value.trim() || DEFAULT_SETTINGS.name;
+      state.settings.phone = document.getElementById('setBizPhone').value.trim() || DEFAULT_SETTINGS.phone;
+      state.settings.reviewLink = document.getElementById('setReviewLink').value.trim() || DEFAULT_SETTINGS.reviewLink;
+      saveState();
+      closeModal('settingsModal');
+      renderAll();
+    }
+    function resetDemo() {
+      localStorage.removeItem(STORE_KEY);
+      state = loadState();
+      closeModal('settingsModal');
+      renderAll();
+    }
+
+    recalcQuote();
+    renderAll();
+  </script>
+</body>
+</html>

@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="אסא מוטי חשמל" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e3a8a'/%3E%3Cpath d='M18 5L9 17h6l-1 10 9-12h-6l1-10z' fill='%23facc15'/%3E%3C/svg%3E" />
+  <title>אסא מוטי — הדגמה חיה למחשבון עמדות טעינה, מעקב הצעות ותעודת אחריות חשמלאי ראשי</title>
+  <meta name="description" content="כלי מותאם לאסא מוטי (חשמלאי ראשי): מחשבון התקנת עמדות טעינה לפי המחירון המלא, מעקב הצעות ואישורי ועד בית, ותעודת אחריות ואישור התקנה PDF + דירוג בגוגל." />
+  <meta property="og:title" content="אסא מוטי חשמל ועמדות טעינה — הדגמה חיה (3 ימי ניסיון)" />
+  <meta property="og:description" content="מחשבון הצעות מחיר מהשטח לפי מחירון עמדות הטעינה (עד 20 מ׳, קומות, קידוחים, ארון ופחת B), מעקב אישורי ועד בית, ותעודת אחריות PDF." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f1f5fb;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #1e3a8a;
+      --primary-dark: #172554;
+      --accent: #2563eb;
+    }
+    body {
+      direction: rtl;
+      font-family: "Heebo", Arial, Helvetica, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+    }
+    .hero-card { background: linear-gradient(135deg, #dbeafe 0%, #ffffff 68%); }
+    .explain-box { background: #eff6ff; border: 1px solid #bfdbfe; }
+    .trial-banner { background: #fffbeb; border: 1px solid #fde68a; }
+    .tab-active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 12px rgba(30, 58, 138, 0.24); }
+    .tab-inactive { background: #fff; color: var(--foreground); border-color: var(--border); }
+    .tab-inactive:hover { border-color: var(--accent); }
+    .badge-quoted { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+    .badge-committee { background: #ede9fe; color: #6d28d9; border: 1px solid #c4b5fd; }
+    .badge-scheduled { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+    .badge-done { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .badge-urgent { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .wa-btn { background: #16a34a; color: #fff; transition: transform 0.12s, background-color 0.12s; }
+    .wa-btn:hover { background: #15803d; transform: translateY(-1px); }
+    .cert-btn { background: var(--primary); color: #fff; transition: transform 0.12s, background-color 0.12s; }
+    .cert-btn:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .card-elevated { transition: transform 0.15s, box-shadow 0.15s; }
+    .card-elevated:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07); }
+    .modal-backdrop { background: rgba(15, 23, 42, 0.64); backdrop-filter: blur(3px); }
+    .cert-frame { border: 2px solid #1e3a8a; background: linear-gradient(180deg, #dbeafe 0%, #ffffff 28%); }
+    .tour-highlight { outline: 3px solid #2563eb; outline-offset: 3px; box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.16); }
+    @media print {
+      body * { visibility: hidden !important; }
+      #certPrintable, #certPrintable * { visibility: visible !important; }
+      #certPrintable {
+        position: fixed !important; inset: 0 !important; width: 100% !important;
+        margin: 0 !important; padding: 24px !important; background: #fff !important;
+        border: 2px solid #1e3a8a !important; box-shadow: none !important; border-radius: 0 !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="antialiased m-0 p-0">
+  <div id="appShell" class="max-w-4xl mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+    <!-- Trial Banner -->
+    <div id="trialBanner" class="trial-banner rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#d97706] text-white font-bold shrink-0">3</span>
+        <span class="font-semibold text-[#92400e]">הדגמה חיה מותאמת אישית עבור <strong>אסא מוטי חשמל</strong> — לניסיון מלא ל-3 ימים ללא התחייבות</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="startTour()" class="px-2.5 py-1 rounded-lg bg-[#1e3a8a] text-white font-bold hover:bg-[#172554]">🎯 סיור מודרך (30 שניות)</button>
+        <button onclick="openSettings()" class="px-2.5 py-1 rounded-lg bg-white border border-[#fcd34d] text-[#92400e] font-bold hover:bg-[#fef3c7]">⚙️ התאמה אישית</button>
+        <a href="mailto:arielbiztools@gmail.com?subject=%D7%A9%D7%97%D7%A8%D7%95%D7%A8%20%D7%94%D7%9B%D7%9C%D7%99%20%E2%80%94%20%D7%90%D7%A1%D7%90%20%D7%9E%D7%95%D7%98%D7%99" class="px-2.5 py-1 rounded-lg bg-white border border-[#1e3a8a] text-[#1e3a8a] font-bold hover:bg-[#dbeafe]">לשחרור קבוע ללא מנוי</a>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="hero-card rounded-2xl border border-[var(--border)] p-4 sm:p-5 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-[#1e3a8a] text-[#facc15] flex items-center justify-center text-2xl shadow-sm shrink-0">⚡</div>
+          <div>
+            <h1 id="bizTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#1e3a8a]">אסא מוטי — חשמלאי ראשי ועמדות טעינה</h1>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] font-medium">
+              התקנת עמדות טעינה לרכב חשמלי, לוחות פיצול ותשתיות • באר יעקב, רחובות, המרכז והשרון • <span id="headerPhone" class="whitespace-nowrap inline-block font-bold text-[#1e3a8a]">050-444-3998</span>
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span id="headerLicense" class="px-3 py-1.5 rounded-full bg-[#dbeafe] text-[#1e40af] font-bold border border-[#93c5fd]">📜 חשמלאי ראשי מוסמך (20+ שנות ניסיון)</span>
+          <span class="px-3 py-1.5 rounded-full bg-[#fef9c3] text-[#854d0e] font-bold border border-[#fde047]">🔌 תקן חברת החשמל</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Value Explainer -->
+    <section class="explain-box rounded-2xl p-4">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <h2 class="text-sm sm:text-base font-extrabold text-[#1e3a8a]">מה הכלי פותר לך ביומיום?</h2>
+        <button id="toggleExplainBtn" onclick="toggleExplain()" class="text-xs font-bold text-[#1d4ed8] hover:underline">הסתר</button>
+      </div>
+      <div id="explainBody">
+        <p class="text-xs sm:text-sm text-[#334155] mb-3">
+          הכלי יושב רק אצלך בטלפון (הלקוח לא מוריד כלום) ועובד <strong>לצד</strong> הוואטסאפ והאתר הקיימים:
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs sm:text-sm">
+          <div class="bg-white rounded-xl p-3 border border-[#bfdbfe]">
+            <div class="font-extrabold text-[#1e3a8a] mb-1">1. הצעת עמדת טעינה מהחניון ב-20 שנ׳</div>
+            <div class="text-[#475569]">מזין אורך קו (עד 20 מ׳ + 50 ₪/מ׳), קומות, קידוחי בטון, מונה, ארון, עמוד או לוח פיצול לפי המחירון שלך — ויוצאת הצעה מפורטת לוואטסאפ לפני שתצא מהחניון.</div>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-[#bfdbfe]">
+            <div class="font-extrabold text-[#1e3a8a] mb-1">2. מעקב הצעות ואישורי ועד בית</div>
+            <div class="text-[#475569]">עסקאות של 2,500–5,500 ₪ שממתינות לאישור ועד בית לא נעלמות בוואטסאפ — הצעה שלא ענו לה 3+ ימים קופצת למעלה עם הודעת חזרה מוכנה בלחיצה.</div>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-[#bfdbfe]">
+            <div class="font-extrabold text-[#1e3a8a] mb-1">3. תעודת אחריות ואישור תקן PDF + גוגל</div>
+            <div class="text-[#475569]">בסיום ההתקנה מפיק בלחיצה תעודת אחריות ואישור ביצוע של חשמלאי ראשי (כולל סוג פחת, הגנות והארקה) + שולח הוראות טעינה בטוחה ולינק לביקורת בגוגל.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guided Tour Box -->
+    <section id="tourBox" class="hidden rounded-2xl bg-[#eff6ff] border-2 border-[#1e3a8a] p-4 space-y-2 shadow-md">
+      <div class="flex items-center justify-between gap-2">
+        <span id="tourStepBadge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#1e3a8a] text-white">שלב 1 מתוך 4</span>
+        <button onclick="endTour()" class="text-xs font-bold text-[#475569] hover:text-[#0f172a]">סיים סיור ✕</button>
+      </div>
+      <h3 id="tourTitle" class="text-sm sm:text-base font-extrabold text-[#1e3a8a]"></h3>
+      <p id="tourBody" class="text-xs sm:text-sm text-[#1e293b] leading-relaxed m-0"></p>
+      <div class="flex items-center justify-between pt-1">
+        <button id="tourPrevBtn" onclick="stepTour(-1)" class="text-xs font-bold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-white text-[#0f172a]">הקודם</button>
+        <button id="tourNextBtn" onclick="stepTour(1)" class="text-xs font-extrabold px-4 py-1.5 rounded-lg bg-[#1e3a8a] text-white">הבא ←</button>
+      </div>
+    </section>
+
+    <!-- KPIs -->
+    <div id="kpiGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+      <div class="bg-white rounded-2xl border border-[var(--border)] p-3.5 text-center shadow-sm">
+        <div id="kpiQuoted" class="text-2xl font-extrabold text-[#0284c7]">0</div>
+        <div class="text-xs font-bold text-[var(--muted-foreground)] mt-0.5">הצעות פתוחות</div>
+      </div>
+      <div class="bg-white rounded-2xl border border-[var(--border)] p-3.5 text-center shadow-sm">
+        <div id="kpiUrgent" class="text-2xl font-extrabold text-[#dc2626]">0</div>
+        <div class="text-xs font-bold text-[var(--muted-foreground)] mt-0.5">לחזור היום (3+ ימים)</div>
+      </div>
+      <div class="bg-white rounded-2xl border border-[var(--border)] p-3.5 text-center shadow-sm">
+        <div id="kpiCommittee" class="text-2xl font-extrabold text-[#6d28d9]">0</div>
+        <div class="text-xs font-bold text-[var(--muted-foreground)] mt-0.5">בהמתנה לוועד בית</div>
+      </div>
+      <div class="bg-white rounded-2xl border border-[var(--border)] p-3.5 text-center shadow-sm">
+        <div id="kpiDone" class="text-2xl font-extrabold text-[#16a34a]">0</div>
+        <div class="text-xs font-bold text-[var(--muted-foreground)] mt-0.5">התקנות שהושלמו</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="grid grid-cols-3 gap-2">
+      <button id="tabCalc" onclick="switchTab('calc')" class="tab-active rounded-xl border py-2.5 px-3 text-xs sm:text-sm font-extrabold">🧮 מחשבון עמדת טעינה</button>
+      <button id="tabJobs" onclick="switchTab('jobs')" class="tab-inactive rounded-xl border py-2.5 px-3 text-xs sm:text-sm font-extrabold">📋 הצעות ואישורי ועד</button>
+      <button id="tabCerts" onclick="switchTab('certs')" class="tab-inactive rounded-xl border py-2.5 px-3 text-xs sm:text-sm font-extrabold">📜 אחריות ומסירות</button>
+    </div>
+
+    <!-- TAB 1: EV CHARGER QUOTE CALCULATOR -->
+    <section id="panelCalc" class="bg-white rounded-2xl border border-[var(--border)] p-4 sm:p-5 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-[#1e3a8a]">מחשבון התקנת תשתית ועמדת טעינה (לפי המחירון שלך)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">מחירי הבסיס כוללים צנרת חיצונית עד 20 מ׳, מפסק ראשי, ממסר פחת ומפסק פאקט (קידוח ראשון כלול).</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-lg bg-[#eff6ff] border border-[#bfdbfe] text-xs font-bold text-[#1e40af]">מחירון 2026 מעודכן</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label class="block text-xs font-bold text-[#334155] mb-1">שם הלקוח</label>
+          <input id="qClient" type="text" placeholder="לדוגמה: איתי לוי" oninput="recalc()" class="w-full rounded-xl border border-[var(--border)] px-3 py-2 text-sm focus:outline-none focus:border-[#1e3a8a]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#334155] mb-1">טלפון נייד (לוואטסאפ)</label>
+          <input id="qPhone" type="tel" dir="ltr" placeholder="050-000-0000" oninput="recalc()" class="w-full rounded-xl border border-[var(--border)] px-3 py-2 text-sm text-right focus:outline-none focus:border-[#1e3a8a]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#334155] mb-1">עיר / יישוב</label>
+          <select id="qCity" onchange="recalc()" class="w-full rounded-xl border border-[var(--border)] px-3 py-2 text-sm bg-white focus:outline-none focus:border-[#1e3a8a]">
+            <option value="באר יעקב">באר יעקב</option>
+            <option value="רחובות">רחובות</option>
+            <option value="נס ציונה">נס ציונה</option>
+            <option value="ראשון לציון">ראשון לציון</option>
+            <option value="מזכרת בתיה">מזכרת בתיה</option>
+            <option value="מודיעין">מודיעין</option>
+            <option value="חולון">חולון</option>
+            <option value="תל אביב">תל אביב</option>
+            <option value="רמת גן / גבעתיים">רמת גן / גבעתיים</option>
+            <option value="פתח תקווה">פתח תקווה</option>
+            <option value="אור יהודה / קרית אונו">אור יהודה / קרית אונו</option>
+            <option value="הרצליה / רעננה / השרון">הרצליה / רעננה / השרון</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-bold text-[#334155] mb-1">סוג התקנת בסיס (עד 20 מטרים)</label>
+          <select id="qBase" onchange="recalc()" class="w-full rounded-xl border border-[var(--border)] px-3 py-2 text-sm bg-white font-semibold focus:outline-none focus:border-[#1e3a8a]">
+            <option value="shared_board" data-price="2000">בניין משותף — תשתית טעינה עד 20 מ׳ (2,000 ₪)</option>
+            <option value="private_house" data-price="1800">בית פרטי — קו טעינה עד 20 מ׳ (1,800 ₪)</option>
+            <option value="phev_cee" data-price="1450">היברידי פלאג-אין — קו 16A + שקע סיקון תעשייתי (1,450 ₪)</option>
+            <option value="panel_upgrade" data-price="3200">החלפת לוח חשמל תלת-פאזי + הכנה לטעינה (3,200 ₪)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#334155] mb-1">מקור הזנת החשמל (לתיאום ועד בית)</label>
+          <select id="qSource" onchange="recalc()" class="w-full rounded-xl border border-[var(--border)] px-3 py-2 text-sm bg-white focus:outline-none focus:border-[#1e3a8a]">
+            <option value="private">לוח פרטי של הדירה / בית פרטי (ללא התחשבנות מול ועד)</option>
+            <option value="public">לוח ציבורי של הבניין (כולל תיאום מול ועד בית + מונה)</option>
+            <option value="split">פיצול אחרי מונה חברת החשמל (תיאום פתיחת ארון מונים)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Numeric Field Sliders / Steppers -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#f8fafc] rounded-xl p-3 border border-[var(--border)]">
+        <div>
+          <label class="flex items-center justify-between text-xs font-bold text-[#334155] mb-1">
+            <span>אורך קו כולל (מ׳)</span>
+            <span class="text-[#1e3a8a]">50 ₪ מעל 20 מ׳</span>
+          </label>
+          <input id="qMeters" type="number" min="5" max="150" value="20" oninput="recalc()" class="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-1.5 text-sm font-bold" />
+        </div>
+        <div>
+          <label class="flex items-center justify-between text-xs font-bold text-[#334155] mb-1">
+            <span>מעבר בין קומות</span>
+            <span class="text-[#1e3a8a]">100 ₪/קומה</span>
+          </label>
+          <input id="qFloors" type="number" min="0" max="20" value="0" oninput="recalc()" class="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-1.5 text-sm font-bold" />
+        </div>
+        <div>
+          <label class="flex items-center justify-between text-xs font-bold text-[#334155] mb-1">
+            <span>קידוחי בטון נוספים</span>
+            <span class="text-[#1e3a8a]">200 ₪/קידוח</span>
+          </label>
+          <input id="qDrills" type="number" min="0" max="10" value="0" oninput="recalc()" class="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-1.5 text-sm font-bold" />
+        </div>
+      </div>
+
+      <!-- Exact Price List Extras -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="rounded-xl bg-[#f8fafc] border border-[var(--border)] p-3 space-y-2">
+          <div class="text-xs font-extrabold text-[#1e3a8a]">ציוד והגנות בלוח (מחירון אסא מוטי)</div>
+          <label class="flex items-center justify-between text-xs sm:text-sm cursor-pointer">
+            <span class="flex items-center gap-2"><input id="exMeter" type="checkbox" onchange="recalc()" class="accent-[#1e3a8a] w-4 h-4" /> התקנת מונה חשמל ללוח ציבורי</span>
+            <span class="font-bold text-[#1e3a8a]">+400 ₪</span>
+          </label>
+          <label class="flex items-center justify-between text-xs sm:text-sm cursor-pointer">
+            <span class="flex items-center gap-2"><input id="exSubpanel" type="checkbox" onchange="recalc()" class="accent-[#1e3a8a] w-4 h-4" /> התקנת לוח משנה נוסף למפסק ופחת</span>
+            <span class="font-bold text-[#1e3a8a]">+200 ₪</span>
+          </label>
+          <label class="flex items-center justify-between text-xs sm:text-sm cursor-pointer">
+            <span class="flex items-center gap-2"><input id="exRcdB" type="checkbox" onchange="recalc()" class="accent-[#1e3a8a] w-4 h-4" /> תוספת ממסר פחת דגם B</span>
+            <span class="font-bold text-[#1e3a8a]">+500 ₪</span>
+          </label>
+        </div>
+
+        <div class="rounded-xl bg-[#eff6ff] border border-[#bfdbfe] p-3 space-y-2">
+          <div class="text-xs font-extrabold text-[#1e40af]">אביזרי עמדה ופיצול מונה</div>
+          <label class="flex items-center justify-between text-xs sm:text-sm cursor-pointer">
+            <span class="flex items-center gap-2"><input id="exCabinet" type="checkbox" onchange="recalc()" class="accent-[#1e3a8a] w-4 h-4" /> ארון סגור לעמדה (60/40/20)</span>
+            <span class="font-bold text-[#1e3a8a]">+600 ₪</span>
+          </label>
+          <label class="flex items-center justify-between text-xs sm:text-sm cursor-pointer">
+            <span class="flex items-center gap-2"><input id="exPillar" type="checkbox" onchange="recalc()" class="accent-[#1e3a8a] w-4 h-4" /> עמוד ברזל לעמדת טעינה (ללא קיר)</span>
+            <span class="font-bold text-[#1e3a8a]">+700 ₪</span>
+          </label>
+          <label class="flex items-center justify-between text-xs sm:text-sm cursor-pointer">
+            <span class="flex items-center gap-2"><input id="exSplit" type="checkbox" onchange="recalc()" class="accent-[#1e3a8a] w-4 h-4" /> לוח פיצול / חלוקה אחרי מונה חח״י</span>
+            <span class="font-bold text-[#1e3a8a]">+2,000 ₪</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+        <label class="flex items-center gap-2 text-xs sm:text-sm cursor-pointer font-semibold text-[#1e3a8a]">
+          <input id="qVat" type="checkbox" checked onchange="recalc()" class="accent-[#1e3a8a] w-4 h-4" />
+          <span>הצג סיכום כולל מע״מ (18%)</span>
+        </label>
+        <div id="breakdownText" class="text-xs text-[var(--muted-foreground)] font-medium">לפני מע״מ: 2,000 ₪</div>
+      </div>
+
+      <!-- Price Summary & Actions -->
+      <div class="rounded-2xl bg-[#1e3a8a] text-white p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="text-xs text-[#bfdbfe] font-semibold">סיכום הצעת מחיר מפורטת</div>
+          <div class="flex items-baseline gap-2 mt-0.5">
+            <span id="totalPrice" class="text-3xl font-extrabold">2,360 ₪</span>
+            <span id="vatNote" class="text-xs text-[#dbeafe]">כולל מע״מ 18%</span>
+          </div>
+          <div class="text-xs text-[#bfdbfe] mt-0.5">ביצוע ע״י חשמלאי ראשי מוסמך • לפי תקן חברת החשמל • אחריות בכתב</div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="sendQuoteWhatsApp()" class="wa-btn px-4 py-2.5 rounded-xl text-sm font-extrabold shadow-sm">💬 שלח הצעה בוואטסאפ</button>
+          <button onclick="saveQuoteToJobs()" class="bg-white text-[#1e3a8a] hover:bg-[#eff6ff] px-3.5 py-2.5 rounded-xl text-sm font-extrabold">💾 שמור במעקב</button>
+          <button onclick="copyQuoteText()" class="bg-[#1d4ed8] text-white hover:bg-[#2563eb] px-3 py-2.5 rounded-xl text-xs font-bold">📋 העתק</button>
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-[#f8fafc] border border-[var(--border)] p-3">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-extrabold text-[#1e3a8a]">תצוגה מקדימה של הודעת הוואטסאפ ללקוח</span>
+          <span id="copyFeedback" class="text-xs font-bold text-[#16a34a] hidden">הועתק ✓</span>
+        </div>
+        <pre id="waPreview" class="text-xs sm:text-sm whitespace-pre-wrap font-sans text-[#1e293b] leading-relaxed m-0"></pre>
+      </div>
+    </section>
+
+    <!-- TAB 2: OPEN QUOTES & COMMITTEE TRACKER -->
+    <section id="panelJobs" class="hidden space-y-3">
+      <div class="bg-white rounded-2xl border border-[var(--border)] p-3.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="setJobFilter('all')" id="jfAll" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#1e3a8a] text-white">הכל</button>
+          <button onclick="setJobFilter('quoted')" id="jfQuoted" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#f1f5f9] text-[#334155]">הצעות פתוחות</button>
+          <button onclick="setJobFilter('committee')" id="jfCommittee" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#f1f5f9] text-[#334155]">ממתין לוועד בית</button>
+          <button onclick="setJobFilter('scheduled')" id="jfScheduled" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#f1f5f9] text-[#334155]">מתואם</button>
+          <button onclick="setJobFilter('done')" id="jfDone" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#f1f5f9] text-[#334155]">הושלמו</button>
+        </div>
+        <span class="text-xs text-[var(--muted-foreground)] font-medium">הצעה / ועד בית מעל 3 ימים מסומנים באדום לחזרה מהירה</span>
+      </div>
+      <div id="jobsList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- TAB 3: CERTIFICATES & COMPLETED INSTALLS -->
+    <section id="panelCerts" class="hidden space-y-3">
+      <div class="bg-white rounded-2xl border border-[var(--border)] p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-extrabold text-[#1e3a8a]">תעודות אחריות ואישורי התקנה (חשמלאי ראשי)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">מפיקים בסיום התקנה אישור ביצוע ותעודת אחריות בכתב + שולחים ללקוח קישור לביקורת בגוגל.</p>
+        </div>
+        <button onclick="openCertModal(null)" class="cert-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold">📜 הפק תעודת אחריות חדשה (PDF)</button>
+      </div>
+      <div id="certsList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-[var(--muted-foreground)] pt-2 pb-6">
+      אסא מוטי — חשמלאי ראשי ועמדות טעינה • כלי עבודה מותאם לנייד (הנתונים נשמרים מקומית במכשיר שלך)
+    </footer>
+  </div>
+
+  <!-- ELECTRICAL INSTALLATION & WARRANTY CERTIFICATE MODAL -->
+  <div id="certModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-4 sm:p-5 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-center justify-between no-print">
+        <h3 class="text-base sm:text-lg font-extrabold text-[#1e3a8a]">📜 אישור ביצוע ותעודת אחריות — חשמלאי ראשי</h3>
+        <button onclick="closeCertModal()" class="w-8 h-8 rounded-full bg-[#f1f5f9] hover:bg-[#e2e8f0] font-bold text-[#334155]">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 no-print">
+        <div>
+          <label class="block text-xs font-bold text-[#334155] mb-1">שם הלקוח</label>
+          <input id="cClient" type="text" oninput="renderCertPreview()" class="w-full rounded-lg border border-[var(--border)] px-3 py-1.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#334155] mb-1">טלפון</label>
+          <input id="cPhone" type="tel" dir="ltr" oninput="renderCertPreview()" class="w-full rounded-lg border border-[var(--border)] px-3 py-1.5 text-sm text-right" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#334155] mb-1">כתובת ההתקנה</label>
+          <input id="cAddress" type="text" oninput="renderCertPreview()" class="w-full rounded-lg border border-[var(--border)] px-3 py-1.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#334155] mb-1">סוג עבודה / עמדה</label>
+          <input id="cWork" type="text" oninput="renderCertPreview()" class="w-full rounded-lg border border-[var(--border)] px-3 py-1.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#334155] mb-1">הגנות ובדיקות שבוצעו</label>
+          <input id="cProtections" type="text" oninput="renderCertPreview()" class="w-full rounded-lg border border-[var(--border)] px-3 py-1.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#334155] mb-1">תוקף אחריות</label>
+          <select id="cWarranty" onchange="renderCertPreview()" class="w-full rounded-lg border border-[var(--border)] px-2 py-1.5 text-sm bg-white">
+            <option value="24 חודשים על תשתית והתקנה">24 חודשים על תשתית והתקנה</option>
+            <option value="12 חודשים על עבודה ותקלות">12 חודשים על עבודה ותקלות</option>
+            <option value="36 חודשים על תשתית ולוח">36 חודשים על תשתית ולוח</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Printable Certificate -->
+      <div id="certPrintable" class="cert-frame rounded-2xl p-4 sm:p-5 space-y-3 text-xs sm:text-sm">
+        <div class="flex items-start justify-between border-b border-[#93c5fd] pb-3">
+          <div>
+            <div id="cpBiz" class="text-lg font-extrabold text-[#1e3a8a]">אסא מוטי — חשמלאי ראשי ועמדות טעינה</div>
+            <div class="text-xs text-[#475569]">חשמלאי ראשי בעל רישיון בתוקף ממשרד העבודה • <strong id="cpLicense">ביצוע לפי תקן חברת החשמל</strong></div>
+            <div id="cpPhone" class="text-xs font-bold text-[#1e3a8a] mt-0.5">נייד: 050-444-3998 • המרכז, השפלה והשרון</div>
+          </div>
+          <div class="text-left">
+            <div class="inline-block px-2.5 py-1 rounded-lg bg-[#1e3a8a] text-white font-extrabold text-xs">אישור התקנה ותעודת אחריות</div>
+            <div id="cpDate" class="text-xs text-[#475569] mt-1">תאריך: —</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 bg-white/80 rounded-xl p-3 border border-[#cbd5e1]">
+          <div><span class="text-[#64748b]">לקוח:</span> <strong id="cpClient">—</strong></div>
+          <div><span class="text-[#64748b]">טלפון:</span> <strong id="cpClientPhone">—</strong></div>
+          <div class="col-span-2"><span class="text-[#64748b]">כתובת:</span> <strong id="cpAddress">—</strong></div>
+          <div class="col-span-2"><span class="text-[#64748b]">פירוט ההתקנה:</span> <strong id="cpWork">—</strong></div>
+          <div class="col-span-2"><span class="text-[#64748b]">הגנות ובדיקות תקן:</span> <strong id="cpProtections" class="text-[#1e40af]">—</strong></div>
+          <div class="col-span-2"><span class="text-[#64748b]">תקופת אחריות:</span> <strong id="cpWarranty" class="text-[#15803d]">—</strong></div>
+        </div>
+
+        <div class="text-xs text-[#334155] leading-relaxed bg-[#f8fafc] rounded-xl p-3 border border-[#e2e8f0]">
+          <strong>הצהרת ביצוע והנחיות בטיחות:</strong> ההתקנה בוצעה בחומרים תקניים בלבד, כולל בדיקת רציפות הארקה, בידוד ותקינות ממסר פחת לפני מסירה. אין לחבר מפצלים או מתאמים מאולתרים לקו הטעינה. האחריות מכסה עבודת התקנה ותשתית ואינה מכסה נזק פיזי חיצוני.
+        </div>
+
+        <div class="flex items-center justify-between pt-2 text-xs text-[#475569]">
+          <div>חתימת מבצע העבודה: <strong id="cpSigner" class="text-[#1e3a8a]">אסא מוטי — חשמלאי ראשי</strong></div>
+          <div class="font-bold text-[#15803d]">נבדק ואושר למסירה ✓</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-end gap-2 no-print">
+        <button onclick="sendCertWhatsApp()" class="wa-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold">💬 שלח סיכום מסירה + בקשת ביקורת בגוגל</button>
+        <button onclick="window.print()" class="cert-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold">🖨️ הדפס / שמור PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-[#1e3a8a]">⚙️ התאמה אישית של הכלי</h3>
+        <button onclick="closeSettings()" class="w-8 h-8 rounded-full bg-[#f1f5f9] font-bold">✕</button>
+      </div>
+      <div>
+        <label class="block text-xs font-bold mb-1">שם העסק</label>
+        <input id="sName" type="text" class="w-full rounded-lg border border-[var(--border)] px-3 py-2 text-sm" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold mb-1">שם לחתימה בהודעות</label>
+        <input id="sOwner" type="text" class="w-full rounded-lg border border-[var(--border)] px-3 py-2 text-sm" />
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-xs font-bold mb-1">טלפון</label>
+          <input id="sPhone" type="tel" dir="ltr" class="w-full rounded-lg border border-[var(--border)] px-3 py-2 text-sm text-right" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">מספר רישיון חשמל (אופציונלי)</label>
+          <input id="sLicense" type="text" placeholder="חשמלאי ראשי מוסמך" class="w-full rounded-lg border border-[var(--border)] px-3 py-2 text-sm" />
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-bold mb-1">קישור לביקורת בגוגל</label>
+        <input id="sReview" type="url" dir="ltr" class="w-full rounded-lg border border-[var(--border)] px-3 py-2 text-sm" />
+      </div>
+      <div class="flex items-center justify-between pt-2">
+        <button onclick="resetDemo()" class="text-xs font-bold text-[#dc2626] hover:underline">איפוס נתוני דמו</button>
+        <button onclick="saveSettings()" class="cert-btn px-4 py-2 rounded-xl text-sm font-extrabold">שמור הגדרות</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'asa_moti_ev_demo_v1';
+
+    const DEFAULT_SETTINGS = {
+      name: 'אסא מוטי — חשמלאי ראשי ועמדות טעינה',
+      owner: 'מוטי',
+      phone: '050-444-3998',
+      license: 'חשמלאי ראשי מוסמך',
+      reviewUrl: 'https://www.google.com/search?q=%D7%90%D7%A1%D7%90+%D7%9E%D7%95%D7%98%D7%99+%D7%97%D7%A9%D7%9E%D7%9C%D7%90%D7%99+%D7%91%D7%99%D7%A7%D7%95%D7%A8%D7%95%D7%AA'
+    };
+
+    function daysAgoISO(days) {
+      return new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
+    }
+
+    const DEFAULT_JOBS = [
+      {
+        id: 'ev1',
+        client: 'איתי שפירא (טסלה מודל Y)',
+        phone: '054-712-9043',
+        city: 'באר יעקב',
+        work: 'בניין משותף — תשתית 28 מ׳ + מונה ללוח ציבורי + ארון סגור (60/40/20)',
+        protections: 'מפסק ראשי תלת-פאזי + פחת B + פאקט + מונה חשמל מכויל',
+        price: 4012,
+        status: 'committee',
+        createdDate: daysAgoISO(5)
+      },
+      {
+        id: 'ev2',
+        client: 'רונית בן דוד (קיה נירו פלאג-אין)',
+        phone: '052-638-1145',
+        city: 'רחובות',
+        work: 'בית פרטי — קו טעינה 18 מ׳ + שקע סיקון 16A + בדיקת הארקה',
+        protections: 'מפסק 16A + ממסר פחת + פאקט + בדיקת לולאת תקלה',
+        price: 1711,
+        status: 'quoted',
+        createdDate: daysAgoISO(4)
+      },
+      {
+        id: 'ev3',
+        client: 'עומר גולן (BYD Atto 3)',
+        phone: '050-901-4421',
+        city: 'ראשון לציון',
+        work: 'בניין משותף — לוח פיצול אחרי מונה חח״י + קו 25 מ׳ + 2 קומות',
+        protections: 'לוח פיצול תקני + מאמ״ת 3x25A + פחת + מפסק פאקט',
+        price: 5251,
+        status: 'scheduled',
+        createdDate: daysAgoISO(1)
+      },
+      {
+        id: 'ev4',
+        client: 'שחר אברהם',
+        phone: '053-882-5102',
+        city: 'נס ציונה',
+        work: 'בית פרטי — תשתית טעינה 20 מ׳ + עמוד ברזל בחניה + פחת B',
+        protections: 'מפסק ראשי + ממסר פחת דגם B + פאקט + בדיקת הארקה ובידוד',
+        price: 3540,
+        status: 'done',
+        createdDate: daysAgoISO(9)
+      }
+    ];
+
+    let state = loadState();
+    let jobFilter = 'all';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) },
+            jobs: Array.isArray(parsed.jobs) && parsed.jobs.length ? parsed.jobs : JSON.parse(JSON.stringify(DEFAULT_JOBS))
+          };
+        }
+      } catch (e) {}
+      return {
+        settings: { ...DEFAULT_SETTINGS },
+        jobs: JSON.parse(JSON.stringify(DEFAULT_JOBS))
+      };
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function getBrandName() {
+      return (state.settings.name || 'אסא מוטי').split(' — ')[0].trim();
+    }
+
+    function cleanWaPhone(phone) {
+      let digits = String(phone || '').replace(/\D/g, '');
+      if (digits.startsWith('0')) digits = '972' + digits.slice(1);
+      return digits;
+    }
+
+    function daysSince(isoDate) {
+      if (!isoDate) return 0;
+      const ms = Date.now() - new Date(isoDate + 'T08:00:00').getTime();
+      return Math.max(0, Math.floor(ms / 86400000));
+    }
+
+    function formatNIS(n) {
+      return Number(n || 0).toLocaleString('he-IL') + ' ₪';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function applySettingsUI() {
+      document.getElementById('bizTitle').textContent = state.settings.name;
+      document.getElementById('headerPhone').textContent = state.settings.phone;
+      document.getElementById('headerLicense').textContent = '📜 ' + state.settings.license + ' (20+ שנות ניסיון)';
+    }
+
+    function toggleExplain() {
+      const body = document.getElementById('explainBody');
+      const btn = document.getElementById('toggleExplainBtn');
+      const hidden = body.classList.toggle('hidden');
+      btn.textContent = hidden ? 'הצג הסבר' : 'הסתר';
+    }
+
+    function switchTab(tab) {
+      ['calc', 'jobs', 'certs'].forEach(t => {
+        const panel = document.getElementById('panel' + t.charAt(0).toUpperCase() + t.slice(1));
+        const btn = document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1));
+        const active = t === tab;
+        panel.classList.toggle('hidden', !active);
+        btn.className = (active ? 'tab-active' : 'tab-inactive') + ' rounded-xl border py-2.5 px-3 text-xs sm:text-sm font-extrabold';
+      });
+      renderAll();
+    }
+
+    function computeQuote() {
+      const baseEl = document.getElementById('qBase');
+      const baseOpt = baseEl.options[baseEl.selectedIndex];
+      const basePrice = Number(baseOpt.dataset.price || 2000);
+      const meters = Math.max(5, Number(document.getElementById('qMeters').value || 20));
+      const extraMeters = Math.max(0, meters - 20);
+      const floors = Math.max(0, Number(document.getElementById('qFloors').value || 0));
+      const drills = Math.max(0, Number(document.getElementById('qDrills').value || 0));
+
+      let subtotal = basePrice + extraMeters * 50 + floors * 100 + drills * 200;
+      const lines = [baseOpt.textContent.split('(')[0].trim() + ' — ' + formatNIS(basePrice)];
+      if (extraMeters > 0) lines.push('תוספת ' + extraMeters + ' מ׳ צנרת מעבר ל-20 מ׳ — ' + formatNIS(extraMeters * 50));
+      if (floors > 0) lines.push('מעבר בין ' + floors + ' קומות — ' + formatNIS(floors * 100));
+      if (drills > 0) lines.push(drills + ' קידוחי בטון נוספים — ' + formatNIS(drills * 200));
+
+      const checks = [
+        ['exMeter', 'התקנת מונה חשמל ללוח ציבורי', 400],
+        ['exSubpanel', 'התקנת לוח משנה נוסף למפסק ופחת', 200],
+        ['exRcdB', 'תוספת ממסר פחת דגם B', 500],
+        ['exCabinet', 'ארון סגור לעמדת טעינה (60/40/20)', 600],
+        ['exPillar', 'עמוד ברזל לעמדת טעינה', 700],
+        ['exSplit', 'התקנת לוח פיצול / חלוקה אחרי מונה חח״י', 2000]
+      ];
+      checks.forEach(([id, label, price]) => {
+        if (document.getElementById(id).checked) {
+          subtotal += price;
+          lines.push(label + ' — ' + formatNIS(price));
+        }
+      });
+
+      const includeVat = document.getElementById('qVat').checked;
+      const total = includeVat ? Math.round(subtotal * 1.18) : subtotal;
+      const source = document.getElementById('qSource').value;
+      const sourceNote = source === 'public'
+        ? 'הערה לבניין משותף: בחיבור ללוח הציבורי נדרש אישור קצר מוועד הבית (כולל התחשבנות דרך המונה).'
+        : source === 'split'
+          ? 'הערה לפיצול מונה: נדרש תיאום מועד מול חברת החשמל לפתיחת ארון המונים וניתוק זמני.'
+          : 'חיבור מלוח פרטי — אין צורך בהתחשבנות חשמל מול ועד הבית.';
+
+      const client = (document.getElementById('qClient').value || '').trim();
+      const city = document.getElementById('qCity').value;
+      const brand = getBrandName();
+      const greeting = client ? 'היי ' + client + ',' : 'היי,';
+
+      const text = [
+        greeting,
+        'כאן ' + state.settings.owner + ' (' + brand + ' — ' + state.settings.license + ') ⚡',
+        '',
+        'הצעת מחיר מסודרת להתקנת תשתית טעינה ב' + city + ':',
+        ...lines.map(l => '• ' + l),
+        '',
+        'סה״כ: ' + formatNIS(total) + (includeVat ? ' (כולל מע״מ 18%)' : ' (לפני מע״מ)'),
+        '• כולל מפסק ראשי, ממסר פחת, מפסק פאקט, בדיקת תקן ואחריות בכתב.',
+        '• ' + sourceNote,
+        '',
+        'מתאים שנתאם ביקור/התקנה השבוע?'
+      ].join('\n');
+
+      return { client, phone: document.getElementById('qPhone').value.trim(), city, workSummary: lines.map(l => l.split(' — ')[0]).join(' + '), subtotal, total, includeVat, source, text };
+    }
+
+    function recalc() {
+      const q = computeQuote();
+      document.getElementById('totalPrice').textContent = formatNIS(q.total);
+      document.getElementById('vatNote').textContent = q.includeVat ? 'כולל מע״מ 18%' : 'לפני מע״מ';
+      document.getElementById('breakdownText').textContent = q.includeVat
+        ? 'לפני מע״מ: ' + formatNIS(q.subtotal) + ' + מע״מ: ' + formatNIS(q.total - q.subtotal)
+        : 'מחיר לפני מע״מ (כולל מע״מ: ' + formatNIS(Math.round(q.subtotal * 1.18)) + ')';
+      document.getElementById('waPreview').textContent = q.text;
+    }
+
+    function sendQuoteWhatsApp() {
+      const q = computeQuote();
+      const p = cleanWaPhone(q.phone);
+      window.open((p ? 'https://wa.me/' + p : 'https://wa.me/') + '?text=' + encodeURIComponent(q.text), '_blank');
+    }
+
+    function copyQuoteText() {
+      const q = computeQuote();
+      navigator.clipboard.writeText(q.text).then(() => {
+        const fb = document.getElementById('copyFeedback');
+        fb.classList.remove('hidden');
+        setTimeout(() => fb.classList.add('hidden'), 1800);
+      });
+    }
+
+    function saveQuoteToJobs() {
+      const q = computeQuote();
+      state.jobs.unshift({
+        id: 'ev_' + Date.now(),
+        client: q.client || 'לקוח חדש (' + q.city + ')',
+        phone: q.phone || '',
+        city: q.city,
+        work: q.workSummary,
+        protections: document.getElementById('exRcdB').checked
+          ? 'מפסק ראשי + ממסר פחת דגם B + מפסק פאקט + בדיקת הארקה ובידוד'
+          : 'מפסק ראשי + ממסר פחת + מפסק פאקט + בדיקת הארקה ובידוד',
+        price: q.total,
+        status: q.source === 'public' ? 'committee' : 'quoted',
+        createdDate: new Date().toISOString().slice(0, 10)
+      });
+      saveState();
+      switchTab('jobs');
+    }
+
+    function setJobFilter(f) {
+      jobFilter = f;
+      ['all', 'quoted', 'committee', 'scheduled', 'done'].forEach(k => {
+        const btn = document.getElementById('jf' + k.charAt(0).toUpperCase() + k.slice(1));
+        btn.className = k === f
+          ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#1e3a8a] text-white'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#f1f5f9] text-[#334155]';
+      });
+      renderJobs();
+    }
+
+    function updateJobStatus(id, status) {
+      const job = state.jobs.find(j => j.id === id);
+      if (!job) return;
+      job.status = status;
+      saveState();
+      renderAll();
+    }
+
+    function deleteJob(id) {
+      state.jobs = state.jobs.filter(j => j.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function sendJobFollowup(id) {
+      const job = state.jobs.find(j => j.id === id);
+      if (!job) return;
+      const brand = getBrandName();
+      const msg = job.status === 'committee'
+        ? 'היי ' + job.client + ', כאן ' + state.settings.owner + ' (' + brand + ') ⚡\nבדקתי רק אם כבר התקדם האישור מול ועד הבית להתקנת עמדת הטעינה ב' + job.city + ' — אם הוועד צריך הסבר מקצועי קצר על ההתקנה לפי תקן, אני זמין לעזור בשמחה.'
+        : 'היי ' + job.client + ', כאן ' + state.settings.owner + ' (' + brand + ') ⚡\nרק מוודא אם ראית את ההצעה להתקנת עמדת הטעינה ב' + job.city + ' (' + formatNIS(job.price) + '). יש לי חלון פנוי השבוע אם תרצה לשריין.';
+      const p = cleanWaPhone(job.phone);
+      window.open((p ? 'https://wa.me/' + p : 'https://wa.me/') + '?text=' + encodeURIComponent(msg), '_blank');
+    }
+
+    function renderKPIs() {
+      const quoted = state.jobs.filter(j => j.status === 'quoted' || j.status === 'committee');
+      const urgent = quoted.filter(j => daysSince(j.createdDate) >= 3);
+      const committee = state.jobs.filter(j => j.status === 'committee');
+      const done = state.jobs.filter(j => j.status === 'done');
+      document.getElementById('kpiQuoted').textContent = quoted.length;
+      document.getElementById('kpiUrgent').textContent = urgent.length;
+      document.getElementById('kpiCommittee').textContent = committee.length;
+      document.getElementById('kpiDone').textContent = done.length;
+    }
+
+    function renderJobs() {
+      const list = document.getElementById('jobsList');
+      const filtered = state.jobs.filter(j => jobFilter === 'all' || j.status === jobFilter);
+      if (!filtered.length) {
+        list.innerHTML = '<div class="bg-white rounded-2xl border border-[var(--border)] p-6 text-center text-sm text-[var(--muted-foreground)]">אין כרגע הצעות בסינון הזה.</div>';
+        return;
+      }
+      list.innerHTML = filtered.map(j => {
+        const age = daysSince(j.createdDate);
+        const isOpen = j.status === 'quoted' || j.status === 'committee';
+        const isUrgent = isOpen && age >= 3;
+        const badge = isUrgent
+          ? '<span class="badge-urgent px-2.5 py-0.5 rounded-full text-xs font-extrabold">🔥 לחזור היום (' + age + ' ימים)</span>'
+          : j.status === 'committee'
+            ? '<span class="badge-committee px-2.5 py-0.5 rounded-full text-xs font-bold">🏢 ממתין לוועד בית</span>'
+            : j.status === 'quoted'
+              ? '<span class="badge-quoted px-2.5 py-0.5 rounded-full text-xs font-bold">הצעה נשלחה</span>'
+              : j.status === 'scheduled'
+                ? '<span class="badge-scheduled px-2.5 py-0.5 rounded-full text-xs font-bold">התקנה מתואמת</span>'
+                : '<span class="badge-done px-2.5 py-0.5 rounded-full text-xs font-bold">הושלם ✓</span>';
+
+        return `
+          <div class="card-elevated bg-white rounded-2xl border ${isUrgent ? 'border-[#fca5a5]' : 'border-[var(--border)]'} p-4 space-y-2.5">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-extrabold text-sm sm:text-base text-[#0f172a]">${escapeHtml(j.client)}</span>
+                  ${badge}
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${escapeHtml(j.city)} • ${escapeHtml(j.phone || 'ללא טלפון')} • ${escapeHtml(j.createdDate)}</div>
+              </div>
+              <div class="text-base font-extrabold text-[#1e3a8a]">${formatNIS(j.price)}</div>
+            </div>
+            <div class="text-xs sm:text-sm text-[#334155] bg-[#f8fafc] rounded-xl px-3 py-2 border border-[#e2e8f0]">
+              ${escapeHtml(j.work)}
+            </div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              ${isOpen ? `<button onclick="sendJobFollowup('${j.id}')" class="wa-btn px-3 py-1.5 rounded-lg text-xs font-extrabold">💬 הודעת חזרה בוואטסאפ</button>` : ''}
+              ${j.status === 'quoted' ? `<button onclick="updateJobStatus('${j.id}','committee')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#ede9fe] text-[#6d28d9] border border-[#c4b5fd]">🏢 ממתין לוועד</button>` : ''}
+              ${isOpen ? `<button onclick="updateJobStatus('${j.id}','scheduled')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#fef3c7] text-[#92400e] border border-[#fcd34d]">📅 תואמה התקנה</button>` : ''}
+              ${j.status !== 'done' ? `<button onclick="updateJobStatus('${j.id}','done')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#dcfce7] text-[#15803d] border border-[#86efac]">✅ התקנה הושלמה</button>` : ''}
+              <button onclick="openCertModal('${j.id}')" class="cert-btn px-3 py-1.5 rounded-lg text-xs font-bold">📜 תעודת אחריות PDF</button>
+              <button onclick="deleteJob('${j.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-[#94a3b8] hover:text-[#dc2626] mr-auto">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCerts() {
+      const list = document.getElementById('certsList');
+      const doneJobs = state.jobs.filter(j => j.status === 'done');
+      if (!doneJobs.length) {
+        list.innerHTML = '<div class="bg-white rounded-2xl border border-[var(--border)] p-6 text-center text-sm text-[var(--muted-foreground)]">התקנות שמסומנות כהושלמו מופיעות כאן להפקת תעודת אחריות ושליחת בקשת ביקורת בגוגל.</div>';
+        return;
+      }
+      list.innerHTML = doneJobs.map(j => `
+        <div class="card-elevated bg-white rounded-2xl border border-[var(--border)] p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="font-extrabold text-sm sm:text-base">${escapeHtml(j.client)} <span class="badge-done px-2 py-0.5 rounded-full text-xs font-bold mr-1">נמסר ✓</span></div>
+            <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(j.city)} • ${escapeHtml(j.work)}</div>
+            <div class="text-xs text-[#1e40af] font-semibold">תאריך התקנה: ${escapeHtml(j.createdDate)} • ${formatNIS(j.price)}</div>
+          </div>
+          <button onclick="openCertModal('${j.id}')" class="cert-btn px-3.5 py-2 rounded-xl text-xs font-extrabold">📜 פתח תעודת אחריות + ביקורת</button>
+        </div>
+      `).join('');
+    }
+
+    function openCertModal(jobId) {
+      const job = jobId ? state.jobs.find(j => j.id === jobId) : null;
+      document.getElementById('cClient').value = job ? job.client : (document.getElementById('qClient').value || 'לקוח');
+      document.getElementById('cPhone').value = job ? job.phone : (document.getElementById('qPhone').value || '');
+      document.getElementById('cAddress').value = job ? job.city : document.getElementById('qCity').value;
+      document.getElementById('cWork').value = job ? job.work : 'התקנת תשתית ועמדת טעינה לרכב חשמלי לפי תקן';
+      document.getElementById('cProtections').value = job ? (job.protections || 'מפסק ראשי + ממסר פחת + פאקט + בדיקת הארקה ובידוד') : 'מפסק ראשי + ממסר פחת + פאקט + בדיקת הארקה ובידוד';
+      renderCertPreview();
+      document.getElementById('certModal').classList.remove('hidden');
+    }
+
+    function closeCertModal() {
+      document.getElementById('certModal').classList.add('hidden');
+    }
+
+    function renderCertPreview() {
+      document.getElementById('cpBiz').textContent = state.settings.name;
+      document.getElementById('cpLicense').textContent = state.settings.license + ' • תקן חברת החשמל';
+      document.getElementById('cpPhone').textContent = 'נייד: ' + state.settings.phone + ' • המרכז, השפלה והשרון';
+      document.getElementById('cpDate').textContent = 'תאריך: ' + new Date().toLocaleDateString('he-IL');
+      document.getElementById('cpClient').textContent = document.getElementById('cClient').value || '—';
+      document.getElementById('cpClientPhone').textContent = document.getElementById('cPhone').value || '—';
+      document.getElementById('cpAddress').textContent = document.getElementById('cAddress').value || '—';
+      document.getElementById('cpWork').textContent = document.getElementById('cWork').value || '—';
+      document.getElementById('cpProtections').textContent = document.getElementById('cProtections').value || '—';
+      document.getElementById('cpWarranty').textContent = document.getElementById('cWarranty').value;
+      document.getElementById('cpSigner').textContent = getBrandName() + ' — ' + state.settings.license;
+    }
+
+    function sendCertWhatsApp() {
+      const client = document.getElementById('cClient').value || '';
+      const phone = cleanWaPhone(document.getElementById('cPhone').value);
+      const work = document.getElementById('cWork').value;
+      const warranty = document.getElementById('cWarranty').value;
+      const brand = getBrandName();
+      const msg = [
+        'היי ' + client + ', תתחדש על העמדה! ⚡',
+        'כאן ' + state.settings.owner + ' (' + brand + ').',
+        '',
+        'סיכום מסירה ואחריות:',
+        '• ביצוע: ' + work,
+        '• אחריות בכתב: ' + warranty,
+        '• טיפ חשוב: לא לחבר מפצלים/מתאמים מאולתרים לקו הטעינה — בכל שאלה אני זמין בנייד.',
+        '',
+        'אם היית מרוצה מההתקנה והשירות — אשמח ממש לשורה קצרה בגוגל 🙏:',
+        state.settings.reviewUrl
+      ].join('\n');
+      window.open((phone ? 'https://wa.me/' + phone : 'https://wa.me/') + '?text=' + encodeURIComponent(msg), '_blank');
+    }
+
+    function openSettings() {
+      document.getElementById('sName').value = state.settings.name;
+      document.getElementById('sOwner').value = state.settings.owner;
+      document.getElementById('sPhone').value = state.settings.phone;
+      document.getElementById('sLicense').value = state.settings.license;
+      document.getElementById('sReview').value = state.settings.reviewUrl;
+      document.getElementById('settingsModal').classList.remove('hidden');
+    }
+
+    function closeSettings() {
+      document.getElementById('settingsModal').classList.add('hidden');
+    }
+
+    function saveSettings() {
+      state.settings.name = document.getElementById('sName').value.trim() || DEFAULT_SETTINGS.name;
+      state.settings.owner = document.getElementById('sOwner').value.trim() || DEFAULT_SETTINGS.owner;
+      state.settings.phone = document.getElementById('sPhone').value.trim() || DEFAULT_SETTINGS.phone;
+      state.settings.license = document.getElementById('sLicense').value.trim() || DEFAULT_SETTINGS.license;
+      state.settings.reviewUrl = document.getElementById('sReview').value.trim() || DEFAULT_SETTINGS.reviewUrl;
+      saveState();
+      applySettingsUI();
+      recalc();
+      closeSettings();
+    }
+
+    function resetDemo() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = loadState();
+      applySettingsUI();
+      renderAll();
+      recalc();
+      closeSettings();
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderJobs();
+      renderCerts();
+    }
+
+    const TOUR_STEPS = [
+      {
+        tab: 'calc',
+        highlight: 'kpiGrid',
+        title: '1. תמונת מצב מהירה של כל עמדות הטעינה',
+        body: 'למעלה רואים כמה הצעות פתוחות, כמה לקוחות ממתינים לאישור ועד בית, מי מחכה מעל 3 ימים לחזרה וכמה התקנות הושלמו.'
+      },
+      {
+        tab: 'calc',
+        highlight: 'panelCalc',
+        title: '2. מחשבון עמדות טעינה לפי המחירון שלך (20 שניות)',
+        body: 'מזינים אורך קו (מעל 20 מ׳ × 50 ₪), מעבר קומות, קידוחי בטון, מונה, פחת B, ארון או לוח פיצול — ויוצאת הצעה מפורטת לוואטסאפ כולל הערה מסודרת לוועד הבית.'
+      },
+      {
+        tab: 'jobs',
+        highlight: 'panelJobs',
+        title: '3. מעקב הצעות ואישורי ועד בית',
+        body: 'לקוחות שממתינים לוועד בית לא נעלמים בהודעות — אחרי 3 ימים הם מסומנים באדום עם כפתור לשליחת הודעת חזרה מקצועית בוואטסאפ.'
+      },
+      {
+        tab: 'certs',
+        highlight: 'panelCerts',
+        title: '4. תעודת אחריות ואישור תקן PDF + ביקורת בגוגל',
+        body: 'בסיום התקנה מפיקים בלחיצה אישור ביצוע ותעודת אחריות של חשמלאי ראשי להדפסה/PDF + שולחים ללקוח סיכום מסירה ולינק ישיר לדירוג בגוגל.'
+      }
+    ];
+    let tourIdx = -1;
+    function clearTourHighlights() {
+      document.querySelectorAll('.tour-highlight').forEach(el => el.classList.remove('tour-highlight'));
+    }
+    function renderTour() {
+      clearTourHighlights();
+      const box = document.getElementById('tourBox');
+      if (tourIdx < 0 || tourIdx >= TOUR_STEPS.length) {
+        box.classList.add('hidden');
+        return;
+      }
+      const step = TOUR_STEPS[tourIdx];
+      switchTab(step.tab);
+      box.classList.remove('hidden');
+      document.getElementById('tourStepBadge').textContent = 'שלב ' + (tourIdx + 1) + ' מתוך ' + TOUR_STEPS.length;
+      document.getElementById('tourTitle').textContent = step.title;
+      document.getElementById('tourBody').textContent = step.body;
+      document.getElementById('tourPrevBtn').disabled = tourIdx === 0;
+      document.getElementById('tourNextBtn').textContent = tourIdx === TOUR_STEPS.length - 1 ? 'סיום ✓' : 'הבא ←';
+      const target = document.getElementById(step.highlight);
+      if (target) target.classList.add('tour-highlight');
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    function startTour() { tourIdx = 0; renderTour(); }
+    function stepTour(delta) {
+      tourIdx += delta;
+      if (tourIdx >= TOUR_STEPS.length || tourIdx < 0) { endTour(); return; }
+      renderTour();
+    }
+    function endTour() { tourIdx = -1; clearTourHighlights(); document.getElementById('tourBox').classList.add('hidden'); }
+
+    applySettingsUI();
+    recalc();
+    renderAll();
+  </script>
+</body>
+</html>

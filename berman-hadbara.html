@@ -52,6 +52,7 @@
     .card-elevated:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07); }
     .modal-backdrop { background: rgba(15, 23, 42, 0.64); backdrop-filter: blur(3px); }
     .cert-frame { border: 2px solid #0f4c5c; background: linear-gradient(180deg, #ccfbf1 0%, #ffffff 28%); }
+    .tour-highlight { outline: 3px solid #0d9488; outline-offset: 3px; box-shadow: 0 0 0 6px rgba(13, 148, 136, 0.16); }
     @media print {
       body * { visibility: hidden !important; }
       #certPrintable, #certPrintable * { visibility: visible !important; }
@@ -73,9 +74,10 @@
         <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#d97706] text-white font-bold shrink-0">3</span>
         <span class="font-semibold text-[#92400e]">הדגמה חיה מותאמת אישית עבור <strong>ברמן הדברות</strong> — לניסיון מלא ל-3 ימים ללא התחייבות</span>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="startTour()" class="px-2.5 py-1 rounded-lg bg-[#0f4c5c] text-white font-bold hover:bg-[#0a3642]">🎯 סיור מודרך (30 שניות)</button>
         <button onclick="openSettings()" class="px-2.5 py-1 rounded-lg bg-white border border-[#fcd34d] text-[#92400e] font-bold hover:bg-[#fef3c7]">⚙️ התאמה אישית</button>
-        <a href="mailto:arielbiztools@gmail.com?subject=%D7%A9%D7%97%D7%A8%D7%95%D7%A8%20%D7%94%D7%9B%D7%9C%D7%99%20%E2%80%94%20%D7%91%D7%A8%D7%9E%D7%9F%20%D7%94%D7%93%D7%91%D7%A8%D7%95%D7%AA" class="px-2.5 py-1 rounded-lg bg-[#0f4c5c] text-white font-bold hover:bg-[#0a3642]">לשחרור קבוע ללא מנוי</a>
+        <a href="mailto:arielbiztools@gmail.com?subject=%D7%A9%D7%97%D7%A8%D7%95%D7%A8%20%D7%94%D7%9B%D7%9C%D7%99%20%E2%80%94%20%D7%91%D7%A8%D7%9E%D7%9F%20%D7%94%D7%93%D7%91%D7%A8%D7%95%D7%AA" class="px-2.5 py-1 rounded-lg bg-white border border-[#0f4c5c] text-[#0f4c5c] font-bold hover:bg-[#ccfbf1]">לשחרור קבוע ללא מנוי</a>
       </div>
     </div>
 
@@ -125,8 +127,22 @@
       </div>
     </section>
 
+    <!-- Guided Tour Box -->
+    <section id="tourBox" class="hidden rounded-2xl bg-[#f0fdfa] border-2 border-[#0f4c5c] p-4 space-y-2 shadow-md">
+      <div class="flex items-center justify-between gap-2">
+        <span id="tourStepBadge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#0f4c5c] text-white">שלב 1 מתוך 4</span>
+        <button onclick="endTour()" class="text-xs font-bold text-[#475569] hover:text-[#0f172a]">סיים סיור ✕</button>
+      </div>
+      <h3 id="tourTitle" class="text-sm sm:text-base font-extrabold text-[#0f4c5c]"></h3>
+      <p id="tourBody" class="text-xs sm:text-sm text-[#1e293b] leading-relaxed m-0"></p>
+      <div class="flex items-center justify-between pt-1">
+        <button id="tourPrevBtn" onclick="stepTour(-1)" class="text-xs font-bold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-white text-[#0f172a]">הקודם</button>
+        <button id="tourNextBtn" onclick="stepTour(1)" class="text-xs font-extrabold px-4 py-1.5 rounded-lg bg-[#0f4c5c] text-white">הבא ←</button>
+      </div>
+    </section>
+
     <!-- KPIs -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+    <div id="kpiGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
       <div class="bg-white rounded-2xl border border-[var(--border)] p-3.5 text-center shadow-sm">
         <div id="kpiQuoted" class="text-2xl font-extrabold text-[#0284c7]">0</div>
         <div class="text-xs font-bold text-[var(--muted-foreground)] mt-0.5">הצעות ממתינות</div>
@@ -923,6 +939,63 @@
       renderJobs();
       renderRepeat();
     }
+
+    const TOUR_STEPS = [
+      {
+        tab: 'calc',
+        highlight: 'kpiGrid',
+        title: '1. מבט מהיר על הפניות, הטיפולים והתזכורות',
+        body: 'למעלה רואים במבט אחד כמה הצעות פתוחות, מי מחכה מעל 3 ימים לחזרה, כמה טיפולים מתואמים וכמה לקוחות מוכנים לתזכורת שנתית או חודשית.'
+      },
+      {
+        tab: 'calc',
+        highlight: 'panelCalc',
+        title: '2. הצעת מחיר + הנחיות הכנה לביקור ב-15 שניות',
+        body: 'בוחרים סוג מזיק, גודל נכס והאם יש תינוקות או חיות מחמד בבית — והכלי מנסח אוטומטית הצעה שקופה עם הוראות הכנה וכניסה בטוחה לשליחה בוואטסאפ.'
+      },
+      {
+        tab: 'jobs',
+        highlight: 'panelJobs',
+        title: '3. מעקב הצעות פתוחות וחזרה מהירה ללקוחות',
+        body: 'כל הצעה שנשמרה מופיעה כאן. הצעות פתוחות מעל 3 ימים מסומנות באדום עם כפתור להודעת חזרה מוכנה לוואטסאפ.'
+      },
+      {
+        tab: 'repeat',
+        highlight: 'panelRepeat',
+        title: '4. יומן הדברה PDF (רישיון 3696) + תזכורות חוזרות',
+        body: 'בסיום טיפול מפיקים בלחיצה יומן הדברה ותעודת אחריות PDF עם שם החומר המאושר, שולחים בקשת ביקורת בגוגל, ושומרים תזכורת לטיפול עונתי או ניטור חודשי לעסקים.'
+      }
+    ];
+    let tourIdx = -1;
+    function clearTourHighlights() {
+      document.querySelectorAll('.tour-highlight').forEach(el => el.classList.remove('tour-highlight'));
+    }
+    function renderTour() {
+      clearTourHighlights();
+      const box = document.getElementById('tourBox');
+      if (tourIdx < 0 || tourIdx >= TOUR_STEPS.length) {
+        box.classList.add('hidden');
+        return;
+      }
+      const step = TOUR_STEPS[tourIdx];
+      switchTab(step.tab);
+      box.classList.remove('hidden');
+      document.getElementById('tourStepBadge').textContent = 'שלב ' + (tourIdx + 1) + ' מתוך ' + TOUR_STEPS.length;
+      document.getElementById('tourTitle').textContent = step.title;
+      document.getElementById('tourBody').textContent = step.body;
+      document.getElementById('tourPrevBtn').disabled = tourIdx === 0;
+      document.getElementById('tourNextBtn').textContent = tourIdx === TOUR_STEPS.length - 1 ? 'סיום ✓' : 'הבא ←';
+      const target = document.getElementById(step.highlight);
+      if (target) target.classList.add('tour-highlight');
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    function startTour() { tourIdx = 0; renderTour(); }
+    function stepTour(delta) {
+      tourIdx += delta;
+      if (tourIdx >= TOUR_STEPS.length || tourIdx < 0) { endTour(); return; }
+      renderTour();
+    }
+    function endTour() { tourIdx = -1; clearTourHighlights(); document.getElementById('tourBox').classList.add('hidden'); }
 
     applySettingsUI();
     recalc();

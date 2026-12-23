@@ -509,8 +509,9 @@
       saveState();
       renderAll();
       if (openWa) {
+        const brandName = state.settings.name.split(' — ')[0];
         const msg = [
-          `שלום ${name}, כאן קובי מ${state.settings.name} ❄️`,
+          `שלום ${name}, כאן קובי מ${brandName} ❄️`,
           `בהמשך לשיחתנו, מצרף הצעת מחיר מסודרת ושקופה לעבודת ההתקנה (${city}):`,
           '',
           ...q.items.map(i => `• ${i}`),
@@ -562,14 +563,16 @@
     function sendFollowup(id) {
       const j = state.jobs.find(x => x.id === id);
       if (!j) return;
-      const msg = `היי ${j.name}, כאן קובי מ${state.settings.name} 👋\nבודק בעדינות אם הספקתם לעבור על הצעת ההתקנה ששלחתי עבור ${j.city} (${j.totalWithVat.toLocaleString('he-IL')} ₪ כולל מע״מ, עם 5 שנות אחריות על ההתקנה).\nאם יש שאלה על התשתית או שתרצו לשריין מועד התקנה השבוע — אני זמין כאן או ב-${state.settings.phone}.`;
+      const brandName = state.settings.name.split(' — ')[0];
+      const msg = `היי ${j.name}, כאן קובי מ${brandName} 👋\nבודק בעדינות אם הספקתם לעבור על הצעת ההתקנה ששלחתי עבור ${j.city} (${j.totalWithVat.toLocaleString('he-IL')} ₪ כולל מע״מ, עם 5 שנות אחריות על ההתקנה).\nאם יש שאלה על התשתית או שתרצו לשריין מועד התקנה השבוע — אני זמין כאן או ב-${state.settings.phone}.`;
       openWaModal(j.phone, msg);
     }
 
     function sendSeasonReminder(id) {
       const j = state.jobs.find(x => x.id === id);
       if (!j) return;
-      const msg = `היי ${j.name}, כאן קובי מ${state.settings.name} ❄️\nמזכיר לך רגע לפני שמתחילים ימי החמסין — מומלץ לעשות בדיקת ניקוז, ניקוי סוללה ורענון למערכת שהתקנו אצלכם (${j.city}) כדי שהמזגן יעבוד בשיא הכוח ובצריכת חשמל נמוכה כל הקיץ.\nרוצה שאשריין לך ביקור מהיר השבוע? זמין כאן או ב-${state.settings.phone}.`;
+      const brandName = state.settings.name.split(' — ')[0];
+      const msg = `היי ${j.name}, כאן קובי מ${brandName} ❄️\nמזכיר לך רגע לפני שמתחילים ימי החמסין — מומלץ לעשות בדיקת ניקוז, ניקוי סוללה ורענון למערכת שהתקנו אצלכם (${j.city}) כדי שהמזגן יעבוד בשיא הכוח ובצריכת חשמל נמוכה כל הקיץ.\nרוצה שאשריין לך ביקור מהיר השבוע? זמין כאן או ב-${state.settings.phone}.`;
       openWaModal(j.phone, msg);
     }
 
@@ -588,7 +591,8 @@
       `;
       document.getElementById('certSendWaBtn').onclick = () => {
         closeModal('certModal');
-        const msg = `היי ${j.name}, תודה רבה שבחרתם ב${state.settings.name}! ❄️\nההתקנה הסתיימה בהצלחה ואתם מכוסים ב-5 שנות אחריות מלאות על עבודת ההתקנה.\nאם הייתם מרוצים מהשירות ומהעבודה — אשמח ממש לדירוג קצר בגוגל שלוקח 15 שניות ועוזר לי המון:\n${state.settings.reviewLink}\nלכל שאלה אני תמיד כאן ב-${state.settings.phone} — קובי.`;
+        const brandName = state.settings.name.split(' — ')[0];
+        const msg = `היי ${j.name}, תודה רבה שבחרתם ב${brandName}! ❄️\nההתקנה הסתיימה בהצלחה ואתם מכוסים ב-5 שנות אחריות מלאות על עבודת ההתקנה.\nאם הייתם מרוצים מהשירות ומהעבודה — אשמח ממש לדירוג קצר בגוגל שלוקח 15 שניות ועוזר לי המון:\n${state.settings.reviewLink}\nלכל שאלה אני תמיד כאן ב-${state.settings.phone} — קובי.`;
         openWaModal(j.phone, msg);
       };
       document.getElementById('certModal').classList.remove('hidden');

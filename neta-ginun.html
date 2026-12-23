@@ -488,8 +488,9 @@
       saveState();
       renderAll();
       if (openWa) {
+        const brandName = state.settings.name.split(' — ')[0];
         const msg = [
-          `שלום ${name}, כאן שי מ${state.settings.name} 🌿`,
+          `שלום ${name}, כאן שי מ${brandName} 🌿`,
           `בהמשך לביקור / שיחתנו, מצרף הצעת מחיר מסודרת עבור הגינה שלכם (${city}):`,
           '',
           ...q.items.map(i => `• ${i}`),
@@ -540,14 +541,16 @@
     function sendFollowup(id) {
       const j = state.jobs.find(x => x.id === id);
       if (!j) return;
-      const msg = `היי ${j.name}, כאן שי מ${state.settings.name} 🌿\nבודק בעדינות אם הספקתם לעבור על ההצעה ששלחתי לגינה שלכם ב${j.city} (${j.total.toLocaleString('he-IL')} ₪ כולל הכל ומע״מ, עם אחריות ${j.warranty}).\nאם תרצו שנעבור על סוג הדשא או שנשריין לכם ימי עבודה בשבוע הקרוב — אני זמין כאן או ב-${state.settings.phone}.`;
+      const brandName = state.settings.name.split(' — ')[0];
+      const msg = `היי ${j.name}, כאן שי מ${brandName} 🌿\nבודק בעדינות אם הספקתם לעבור על ההצעה ששלחתי לגינה שלכם ב${j.city} (${j.total.toLocaleString('he-IL')} ₪ כולל הכל ומע״מ, עם אחריות ${j.warranty}).\nאם תרצו שנעבור על סוג הדשא או שנשריין לכם ימי עבודה בשבוע הקרוב — אני זמין כאן או ב-${state.settings.phone}.`;
       openWaModal(j.phone, msg);
     }
 
     function sendSeasonReminder(id) {
       const j = state.jobs.find(x => x.id === id);
       if (!j) return;
-      const msg = `היי ${j.name}, כאן שי מ${state.settings.name} 🌱\nמזכיר לך לקראת חילופי העונה — זה בדיוק הזמן לבדיקת מערכת ההשקיה, ניכוש עשבייה, גיזום וריענון הגינה ב${j.city} כדי שהיא תישאר ירוקה ומטופחת.\nתרצו שאשריין לכם ביקור צוות השבוע? זמין כאן או ב-${state.settings.phone}.`;
+      const brandName = state.settings.name.split(' — ')[0];
+      const msg = `היי ${j.name}, כאן שי מ${brandName} 🌱\nמזכיר לך לקראת חילופי העונה — זה בדיוק הזמן לבדיקת מערכת ההשקיה, ניכוש עשבייה, גיזום וריענון הגינה ב${j.city} כדי שהיא תישאר ירוקה ומטופחת.\nתרצו שאשריין לכם ביקור צוות השבוע? זמין כאן או ב-${state.settings.phone}.`;
       openWaModal(j.phone, msg);
     }
 
